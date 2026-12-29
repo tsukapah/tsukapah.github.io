@@ -14,8 +14,6 @@ params:
   qiita_id: dc193ef5825f45897898
 ---
 
-※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/)に移行しました
-
 Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。
 Docker Composeを使わないで個別に起動する方法は[こちら](http://qiita.com/tsukapah/items/24bab0f5ab9bb4e12309)です。
 

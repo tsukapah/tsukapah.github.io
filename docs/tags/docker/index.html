@@ -187,8 +187,7 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p>※この記事は個人ブログに移行しました
-Elasticsearchは公式でコンテナイメージを提供してくれているのでそれを利用してクラスタを組みたいと思います。 ドキュメントにはdocker-compose.ymlも公開されていますが、docker-composeということはコンテナホストはひとつになるから可用性的にNGだなー、と感じました。(Swarm modeとか使うと解決できるのかな？) コンテナホストは複数台に分散したいと考えたので、検証してみました。
+    <p>Elasticsearchは公式でコンテナイメージを提供してくれているのでそれを利用してクラスタを組みたいと思います。 ドキュメントにはdocker-compose.ymlも公開されていますが、docker-composeということはコンテナホストはひとつになるから可用性的にNGだなー、と感じました。(Swarm modeとか使うと解決できるのかな？) コンテナホストは複数台に分散したいと考えたので、検証してみました。
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2017-06-02 00:33:23 +0900 +0900'>2017年6月2日</span></footer>
@@ -229,8 +228,7 @@ Dockerで開発してみる ローカルにDockerを導入する Docker for Mac 
     </h2>
   </header>
   <div class="entry-content">
-    <p>※こちらの記事は個人ブログに移行しました
-ちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。
+    <p>ちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2017-01-24 19:39:34 +0900 +0900'>2017年1月24日</span></footer>
@@ -243,8 +241,7 @@ Dockerで開発してみる ローカルにDockerを導入する Docker for Mac 
     </h2>
   </header>
   <div class="entry-content">
-    <p>※こちらの記事は個人ブログに移行しました
-動作確認環境の定義 まずは同じブリッジ・ネットワークにコンテナを立ち上げるためのdocker-compose.ymlを定義します。 特になにかのサービスを動かす必要はないので雑な感じになってます。
+    <p>動作確認環境の定義 まずは同じブリッジ・ネットワークにコンテナを立ち上げるためのdocker-compose.ymlを定義します。 特になにかのサービスを動かす必要はないので雑な感じになってます。
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2016-12-12 21:05:19 +0900 +0900'>2016年12月12日</span></footer>
@@ -257,8 +254,7 @@ Dockerで開発してみる ローカルにDockerを導入する Docker for Mac 
     </h2>
   </header>
   <div class="entry-content">
-    <p>※当記事は個人ブログに移行しました
-Docker 1.8からはFluentd logging driverが実装されているのでFluentdでログをゴニョゴニョするのが簡単にできます。jsonのlog要素がソースコンテナのログになるようです。 そして、話は変わりますがNginxのアクセスログフォーマットをLTSVにしている人は結構多いのではないかと思います。 Fluentd logging driver経由で受け取ったjsonの1オブジェクトに入れられたLTSVのログをFluentdでパースして取り扱いがしやすいようにアウトプットしてみようと思います。 内容としてはFluentdでも紹介されている通りfluent-plugin-parserを使うだけです。
+    <p>Docker 1.8からはFluentd logging driverが実装されているのでFluentdでログをゴニョゴニョするのが簡単にできます。jsonのlog要素がソースコンテナのログになるようです。 そして、話は変わりますがNginxのアクセスログフォーマットをLTSVにしている人は結構多いのではないかと思います。 Fluentd logging driver経由で受け取ったjsonの1オブジェクトに入れられたLTSVのログをFluentdでパースして取り扱いがしやすいようにアウトプットしてみようと思います。 内容としてはFluentdでも紹介されている通りfluent-plugin-parserを使うだけです。
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2016-12-05 12:37:50 +0900 +0900'>2016年12月5日</span></footer>
@@ -271,8 +267,7 @@ Docker 1.8からはFluentd logging driverが実装されているのでFluentd�
     </h2>
   </header>
   <div class="entry-content">
-    <p>※当記事は個人ブログに移行しました
-最近ElasticMQというのを知りました。 Amazon SQS-compatible interface ということで、Amazon SQSを使ったアプリケーション開発が捗りそうです。 ちょうど試そうと思った今日(2016/11/23)にVersion 0.11.0になっていました。 java6以降が入ってれば動くようです。 今回はDockerで動かして、aws-cliで接続してみたいと思います。
+    <p>最近ElasticMQというのを知りました。 Amazon SQS-compatible interface ということで、Amazon SQSを使ったアプリケーション開発が捗りそうです。 ちょうど試そうと思った今日(2016/11/23)にVersion 0.11.0になっていました。 java6以降が入ってれば動くようです。 今回はDockerで動かして、aws-cliで接続してみたいと思います。
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2016-11-23 23:31:54 +0900 +0900'>2016年11月23日</span></footer>

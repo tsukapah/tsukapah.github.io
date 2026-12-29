@@ -7,8 +7,7 @@
 <meta name="robots" content="index, follow">
 <title>Docker&#43;Grafanaでアカウントを横断してCloudWatchを可視化する | tsukapah のブログ</title>
 <meta name="keywords" content="AWS, CloudWatch, Docker, aws-cli, grafana">
-<meta name="description" content="※こちらの記事は個人ブログに移行しました
-ちょっとしたモニタリングだったらCloudWatchでも十分。
+<meta name="description" content="ちょっとしたモニタリングだったらCloudWatchでも十分。
 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。
 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。">
 <meta name="author" content="tsukapah">
@@ -76,8 +75,7 @@
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2017-01-24-dockergrafanacloudwatch/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="Docker&#43;Grafanaでアカウントを横断してCloudWatchを可視化する">
-  <meta property="og:description" content="※こちらの記事は個人ブログに移行しました
-ちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。">
+  <meta property="og:description" content="ちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。">
   <meta property="og:locale" content="ja">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -93,8 +91,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="Docker&#43;Grafanaでアカウントを横断してCloudWatchを可視化する">
-  <meta name="twitter:description" content="※こちらの記事は個人ブログに移行しました
-ちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。">
+  <meta name="twitter:description" content="ちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。">
 
 
 <script type="application/ld+json">
@@ -123,12 +120,12 @@
   "@type": "BlogPosting",
   "headline": "Docker+Grafanaでアカウントを横断してCloudWatchを可視化する",
   "name": "Docker\u002bGrafanaでアカウントを横断してCloudWatchを可視化する",
-  "description": "※こちらの記事は個人ブログに移行しました\nちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。\n",
+  "description": "ちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。\n",
   "keywords": [
     "AWS", "CloudWatch", "Docker", "aws-cli", "grafana"
   ],
-  "articleBody": "※こちらの記事は個人ブログに移行しました\nちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。\n必要なもの AWSのIAM User aws-cli Docker for Mac(Docker Machineでも可) credentialsの登録 自分が普段使っているMacでは、aws-cliを使ってprofileをいくつも登録してある。 登録するときはこんな感じ。 profile名は適宜変更すること。 すでに作成済みの場合は実施不要。\n$ aws configure --profile hogehoge AWS Access Key ID [None]: aaaaa AWS Secret Access Key [None]: bbbbb Default region name [None]: Default output format [None]: すると、以下の感じで必要な情報が登録されているはず。\n$ cat ~/.aws/credentials [hogehoge] aws_access_key_id = aaaaa aws_secret_access_key = bbbbb credentialの取り扱いには気をつけること！\nDockerでGrafanaを起動 上記で作成したcredentialsを-vオプションでGrafanaコンテナに渡す。 公式イメージあるので捗る。 Grafanaは3000ポートでListenしているのでそれもあわせてマッピング。\n$ docker run -d -p 3000:3000 -v ~/.aws/credentials:/usr/share/grafana/.aws/credentials --name grafana grafana/grafana 3d7de10094f1d84dbedd8a77fb55ef5c997ccdde31722a114bcd25388b1a8b3d 起動した。\nGrafanaにデータを追加 接続してみる。\n$ open http://localhost:3000 デフォルトのログインID/PWはadmin/admin。 ログインするとこんな感じ。 なんか前見たときよりUIがよくなってるかも。 ちょっと目立つ感じになってるAdd data sourceボタンを押す。\nこんな画面になる。 Nameには任意のData Sourceの名前をつけてる。 TypeのプルダウンからCloudWatchを選択。 Auth ProviderはCredentials file以外にもAccess \u0026 secret keyやARNが選択できるが、変更せずにCredentials fileを指定する。 Default Regionは適宜選択すること。 Custom Metrics namespaceはなにかあれば入力するが、とりあえず空のままでOK。 左下のAddボタンを押して、Successと表示されれば登録できてるっぽい。\nこんな感じで登録できた。\nあとはdashboardでポチポチグラフを追加していい感じの画面を作ればOK。 Dockerで起動しているのでこのままだとデータの永続化とかはできてないけど、とりあえず簡単に起動できて便利。\n",
-  "wordCount" : "960",
+  "articleBody": "ちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。\n必要なもの AWSのIAM User aws-cli Docker for Mac(Docker Machineでも可) credentialsの登録 自分が普段使っているMacでは、aws-cliを使ってprofileをいくつも登録してある。 登録するときはこんな感じ。 profile名は適宜変更すること。 すでに作成済みの場合は実施不要。\n$ aws configure --profile hogehoge AWS Access Key ID [None]: aaaaa AWS Secret Access Key [None]: bbbbb Default region name [None]: Default output format [None]: すると、以下の感じで必要な情報が登録されているはず。\n$ cat ~/.aws/credentials [hogehoge] aws_access_key_id = aaaaa aws_secret_access_key = bbbbb credentialの取り扱いには気をつけること！\nDockerでGrafanaを起動 上記で作成したcredentialsを-vオプションでGrafanaコンテナに渡す。 公式イメージあるので捗る。 Grafanaは3000ポートでListenしているのでそれもあわせてマッピング。\n$ docker run -d -p 3000:3000 -v ~/.aws/credentials:/usr/share/grafana/.aws/credentials --name grafana grafana/grafana 3d7de10094f1d84dbedd8a77fb55ef5c997ccdde31722a114bcd25388b1a8b3d 起動した。\nGrafanaにデータを追加 接続してみる。\n$ open http://localhost:3000 デフォルトのログインID/PWはadmin/admin。 ログインするとこんな感じ。 なんか前見たときよりUIがよくなってるかも。 ちょっと目立つ感じになってるAdd data sourceボタンを押す。\nこんな画面になる。 Nameには任意のData Sourceの名前をつけてる。 TypeのプルダウンからCloudWatchを選択。 Auth ProviderはCredentials file以外にもAccess \u0026 secret keyやARNが選択できるが、変更せずにCredentials fileを指定する。 Default Regionは適宜選択すること。 Custom Metrics namespaceはなにかあれば入力するが、とりあえず空のままでOK。 左下のAddボタンを押して、Successと表示されれば登録できてるっぽい。\nこんな感じで登録できた。\nあとはdashboardでポチポチグラフを追加していい感じの画面を作ればOK。 Dockerで起動しているのでこのままだとデータの永続化とかはできてないけど、とりあえず簡単に起動できて便利。\n",
+  "wordCount" : "940",
   "inLanguage": "ja",
   "image": "https://tsukapah.github.io/og-image.png","datePublished": "2017-01-24T19:39:34+09:00",
   "dateModified": "2022-04-18T23:26:29+09:00",
@@ -230,8 +227,7 @@
     </details>
 </div>
 
-  <div class="post-content"><p>※こちらの記事は<a href="https://tech.tsukapah.com/docker-grafana/">個人ブログ</a>に移行しました</p>
-<p>ちょっとしたモニタリングだったらCloudWatchでも十分。
+  <div class="post-content"><p>ちょっとしたモニタリングだったらCloudWatchでも十分。
 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。
 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。</p>
 <h2 id="必要なもの">必要なもの<a hidden class="anchor" aria-hidden="true" href="#必要なもの">#</a></h2>

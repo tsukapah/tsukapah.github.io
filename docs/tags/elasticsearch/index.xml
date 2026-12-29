@@ -110,8 +110,7 @@ testインデックスのプライマリシャードは5、レプリカシャー
       <link>https://tsukapah.github.io/posts/2017-06-02-dockerelasticsearch/</link>
       <pubDate>Fri, 02 Jun 2017 00:33:23 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-06-02-dockerelasticsearch/</guid>
-      <description>&lt;p&gt;※この記事は&lt;a href=&#34;https://tech.tsukapah.com/elasticsearch-cluster-with-docker/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;p&gt;Elasticsearchは公式でコンテナイメージを提供してくれているのでそれを利用してクラスタを組みたいと思います。
+      <description>&lt;p&gt;Elasticsearchは公式でコンテナイメージを提供してくれているのでそれを利用してクラスタを組みたいと思います。
 &lt;a href=&#34;https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html&#34;&gt;ドキュメント&lt;/a&gt;には&lt;code&gt;docker-compose.yml&lt;/code&gt;も公開されていますが、docker-composeということはコンテナホストはひとつになるから可用性的にNGだなー、と感じました。(Swarm modeとか使うと解決できるのかな？)
 コンテナホストは複数台に分散したいと考えたので、検証してみました。&lt;/p&gt;</description>
     </item>
@@ -120,8 +119,7 @@ testインデックスのプライマリシャードは5、レプリカシャー
       <link>https://tsukapah.github.io/posts/2017-02-07-common-log-formatdateembulkelasticsearchdate/</link>
       <pubDate>Tue, 07 Feb 2017 21:53:46 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-02-07-common-log-formatdateembulkelasticsearchdate/</guid>
-      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/common-log-format-elasticsearch-embulk/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;p&gt;なんか苦労したのでメモ。&lt;/p&gt;
+      <description>&lt;p&gt;なんか苦労したのでメモ。&lt;/p&gt;
 &lt;h2 id=&#34;読み込むログ&#34;&gt;読み込むログ&lt;/h2&gt;
 &lt;div class=&#34;code-block&#34; data-title=&#34;log.json&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-json&#34; data-lang=&#34;json&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;&amp;#34;time_local&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;05/Feb/2017:03:38:34 +0900&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;&amp;#34;hoge&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;piyo&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;NginxやApacheでよく見かけるフォーマット。&lt;/p&gt;
@@ -133,8 +131,7 @@ testインデックスのプライマリシャードは5、レプリカシャー
       <link>https://tsukapah.github.io/posts/2017-02-06-elbembulkelasticsearch/</link>
       <pubDate>Mon, 06 Feb 2017 22:07:45 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-02-06-elbembulkelasticsearch/</guid>
-      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/elb-elasticsearch-with-embulk/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;h2 id=&#34;前提&#34;&gt;前提&lt;/h2&gt;
+      <description>&lt;h2 id=&#34;前提&#34;&gt;前提&lt;/h2&gt;
 &lt;p&gt;Elasticsearch : 5.2.0
 Embulk : v0.8.16&lt;/p&gt;
 &lt;p&gt;ELBのログについては&lt;a href=&#34;http://docs.aws.amazon.com/ja_jp/elasticloadbalancing/latest/classic/access-log-collection.html&#34;&gt;こちら&lt;/a&gt;を参照&lt;/p&gt;
@@ -212,17 +209,62 @@ Embulk : v0.8.16&lt;/p&gt;
       <link>https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/</link>
       <pubDate>Sun, 06 Nov 2016 23:24:01 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/</guid>
-      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;p&gt;Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。
-Docker Composeを使わないで個別に起動する方法は&lt;a href=&#34;http://qiita.com/tsukapah/items/24bab0f5ab9bb4e12309&#34;&gt;こちら&lt;/a&gt;です。&lt;/p&gt;</description>
+      <description>&lt;p&gt;Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。
+Docker Composeを使わないで個別に起動する方法は&lt;a href=&#34;http://qiita.com/tsukapah/items/24bab0f5ab9bb4e12309&#34;&gt;こちら&lt;/a&gt;です。&lt;/p&gt;
+&lt;h2 id=&#34;実行環境&#34;&gt;実行環境&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&#34;DockerEngine.png&#34; loading=&#34;lazy&#34; src=&#34;https://tsukapah.github.io/images/b1a56210-672a-88ea-e5cf-09ca1ee46c6c.png&#34; title=&#34;DockerEngine.png&#34;&gt;&lt;/p&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ uname -v
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Darwin Kernel Version 15.6.0: Thu Sep  &lt;span class=&#34;m&#34;&gt;1&lt;/span&gt; 15:01:16 PDT 2016&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; root:xnu-3248.60.11~2/RELEASE_X86_64
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ docker --version
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Docker version 1.12.1, build 6f9534c
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ docker-compose --version
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker-compose version 1.8.0, build f3628c7&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;クラスタの定義&#34;&gt;クラスタの定義&lt;/h2&gt;
+&lt;div class=&#34;code-block&#34; data-title=&#34;docker-compose.yml&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-yaml&#34; data-lang=&#34;yaml&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nt&#34;&gt;kibana&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;  &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;image&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;l&#34;&gt;kibana&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;  &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;links&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;    &lt;/span&gt;- &lt;span class=&#34;l&#34;&gt;elasticsearch:elasticsearch&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;  &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;ports&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;    &lt;/span&gt;- &lt;span class=&#34;m&#34;&gt;5601&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;5601&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nt&#34;&gt;elasticsearch&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;  &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;image&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;l&#34;&gt;elasticsearch&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;  &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;ports&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;    &lt;/span&gt;- &lt;span class=&#34;m&#34;&gt;9200&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;9200&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;    &lt;/span&gt;- &lt;span class=&#34;m&#34;&gt;9300&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;9300&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;クラスタ起動デタッチモード&#34;&gt;クラスタ起動(デタッチモード)&lt;/h2&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ docker-compose up -d
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Creating kibanacluster_elasticsearch_1
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Creating kibanacluster_kibana_1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;起動状態の確認&#34;&gt;起動状態の確認&lt;/h2&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ docker ps
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                            NAMES
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;eecb811cb144        kibana              &lt;span class=&#34;s2&#34;&gt;&amp;#34;/docker-entrypoint.s&amp;#34;&lt;/span&gt;   &lt;span class=&#34;m&#34;&gt;17&lt;/span&gt; minutes ago      Up &lt;span class=&#34;m&#34;&gt;17&lt;/span&gt; minutes       0.0.0.0:5601-&amp;gt;5601/tcp                           kibanacluster_kibana_1
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;1c60a47ffd10        elasticsearch       &lt;span class=&#34;s2&#34;&gt;&amp;#34;/docker-entrypoint.s&amp;#34;&lt;/span&gt;   &lt;span class=&#34;m&#34;&gt;17&lt;/span&gt; minutes ago      Up &lt;span class=&#34;m&#34;&gt;17&lt;/span&gt; minutes       0.0.0.0:9200-&amp;gt;9200/tcp, 0.0.0.0:9300-&amp;gt;9300/tcp   kibanacluster_elasticsearch_1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;接続確認&#34;&gt;接続確認&lt;/h2&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ curl localhost:9200
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;o&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;name&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;shyHA8G&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;cluster_name&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;elasticsearch&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;cluster_uuid&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;9I82GX3XSRCaPzRwXwD04A&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;version&amp;#34;&lt;/span&gt; : &lt;span class=&#34;o&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;number&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;5.0.0&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;build_hash&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;253032b&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;build_date&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;2016-10-26T05:11:34.737Z&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;build_snapshot&amp;#34;&lt;/span&gt; : false,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;lucene_version&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;6.2.0&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;o&#34;&gt;}&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;tagline&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;You Know, for Search&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;o&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ open http://localhost:5601&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;img alt=&#34;Kibana5.0.0.png&#34; loading=&#34;lazy&#34; src=&#34;https://tsukapah.github.io/images/4cd881d1-4e5d-6f27-4a28-a9fd1623f931.png&#34; title=&#34;Kibana5.0.0.png&#34;&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Kibanaの設定をまるっと別のElasticsearchに移したい(改訂版)</title>
       <link>https://tsukapah.github.io/posts/2016-03-04-kibanaelasticsearch/</link>
       <pubDate>Fri, 04 Mar 2016 19:24:33 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-03-04-kibanaelasticsearch/</guid>
-      <description>&lt;p&gt;※当記事は&lt;a href=&#34;https://tech.tsukapah.com/new-migrate-kibana-settings/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;p&gt;以前&lt;a href=&#34;http://qiita.com/tsukapah/items/307d05572fdb1cb356b5&#34;&gt;こんな&lt;/a&gt;記事を書いたんですが、
+      <description>&lt;p&gt;以前&lt;a href=&#34;http://qiita.com/tsukapah/items/307d05572fdb1cb356b5&#34;&gt;こんな&lt;/a&gt;記事を書いたんですが、
 そもそもKibana自身に設定をexport/importできる機能があることに気がついたので、
 使ってみたいと思います。&lt;/p&gt;
 &lt;h2 id=&#34;検証環境&#34;&gt;検証環境&lt;/h2&gt;
@@ -246,8 +288,7 @@ Docker Composeを使わないで個別に起動する方法は&lt;a href=&#34;ht
       <link>https://tsukapah.github.io/posts/2016-01-28-fluentdout-fileelasticsearchbulk/</link>
       <pubDate>Thu, 28 Jan 2016 15:07:03 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-01-28-fluentdout-fileelasticsearchbulk/</guid>
-      <description>&lt;p&gt;※当記事は&lt;a href=&#34;https://tech.tsukapah.com/bulk-import-with-bash/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;p&gt;bashのワンライナーで強引にbulkインポート用のフォーマットに書き換えちゃいます。
+      <description>&lt;p&gt;bashのワンライナーで強引にbulkインポート用のフォーマットに書き換えちゃいます。
 以下のコマンド結果をファイルにリダイレクトするとか、curlの引数にコマンド置換で渡すでもいいです。コマンドが長いのでたいていファイルに書きだしちゃいますが。
 全部同じインデックス、ドキュメントタイプにすることを前提にしてます。
 あと、時刻のフォーマットを書き換えてる正規表現については必要があれば変えてください。(3つ目の&lt;code&gt;-e&lt;/code&gt;のとこです)&lt;/p&gt;</description>
@@ -257,8 +298,7 @@ Docker Composeを使わないで個別に起動する方法は&lt;a href=&#34;ht
       <link>https://tsukapah.github.io/posts/2015-12-14-kibanaelasticsearch/</link>
       <pubDate>Mon, 14 Dec 2015 17:16:37 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2015-12-14-kibanaelasticsearch/</guid>
-      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/migrate-kibana-settings/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;p&gt;新しく&lt;a href=&#34;http://qiita.com/tsukapah/items/91cb093ddfa6ede10b02&#34;&gt;こちら&lt;/a&gt;の記事を書きましたのでそちらを参照することをオススメします。&lt;/p&gt;
+      <description>&lt;p&gt;新しく&lt;a href=&#34;http://qiita.com/tsukapah/items/91cb093ddfa6ede10b02&#34;&gt;こちら&lt;/a&gt;の記事を書きましたのでそちらを参照することをオススメします。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;Kibanaの設定は全部Elasticsearchの&lt;code&gt;.kibana&lt;/code&gt;というインデックスに入っているので、単純にインデックスのお引越しの手順になります。&lt;/p&gt;</description>
     </item>
@@ -267,8 +307,7 @@ Docker Composeを使わないで個別に起動する方法は&lt;a href=&#34;ht
       <link>https://tsukapah.github.io/posts/2015-12-11-docker-elasticsearch-kibana/</link>
       <pubDate>Fri, 11 Dec 2015 13:32:26 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2015-12-11-docker-elasticsearch-kibana/</guid>
-      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/docker-elasticsearch-kibana/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました。&lt;/p&gt;
-&lt;p&gt;&lt;del&gt;Docker HubにElasticsearchとKibanaの公式イメージがあるのでそれを使ってみました。&lt;/del&gt;
+      <description>&lt;p&gt;&lt;del&gt;Docker HubにElasticsearchとKibanaの公式イメージがあるのでそれを使ってみました。&lt;/del&gt;
 &lt;a href=&#34;https://github.com/docker-library/elasticsearch&#34;&gt;こちら&lt;/a&gt;のREADMEに以下の記載がありました。&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;This is the Git repo of the Docker Hub image for Elasticsearch. See the Docker Hub page for the full readme on how to use this Docker image and for information regarding contributing and issues. The Docker Hub image is not prepared in collaboration with nor supported by upstream Elastic which provides its own official image.&lt;/p&gt;</description>

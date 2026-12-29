@@ -18,8 +18,7 @@
       <link>https://tsukapah.github.io/posts/2016-07-05-codedeploy/</link>
       <pubDate>Tue, 05 Jul 2016 14:19:55 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-07-05-codedeploy/</guid>
-      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/limited-codedeploy/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました。&lt;/p&gt;
-&lt;p&gt;AutoScaleでEC2を100台にした後にデプロイしてみたらFailしました。
+      <description>&lt;p&gt;AutoScaleでEC2を100台にした後にデプロイしてみたらFailしました。
 &lt;img alt=&#34;codedeploy.jpg&#34; loading=&#34;lazy&#34; src=&#34;https://tsukapah.github.io/images/3e09aa5c-df76-5d69-5166-36c6e7ba35af.jpeg&#34; title=&#34;codedeploy.jpg&#34;&gt;
 どうやら&lt;a href=&#34;http://docs.aws.amazon.com/ja_jp/codedeploy/latest/userguide/limits.html&#34;&gt;Limit&lt;/a&gt;に引っかかったようです。&lt;/p&gt;
 &lt;p&gt;本番当日だったので泣きそうになりましたが、

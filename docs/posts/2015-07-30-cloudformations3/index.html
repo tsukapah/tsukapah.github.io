@@ -7,8 +7,7 @@
 <meta name="robots" content="index, follow">
 <title>CloudFormationを使ってS3で静的コンテンツを公開する | tsukapah のブログ</title>
 <meta name="keywords" content="AWS, S3, CloudFormation, aws-cli">
-<meta name="description" content="※こちらの記事は個人ブログに移行しました。
-これと同じ内容をCloudFormationで実現します
+<meta name="description" content="これと同じ内容をCloudFormationで実現します
 前提
 
 
@@ -85,8 +84,7 @@ Credentialがconfigureもしくは環境変数に設定されてること
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2015-07-30-cloudformations3/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="CloudFormationを使ってS3で静的コンテンツを公開する">
-  <meta property="og:description" content="※こちらの記事は個人ブログに移行しました。
-これと同じ内容をCloudFormationで実現します
+  <meta property="og:description" content="これと同じ内容をCloudFormationで実現します
 前提 aws-cliが入っていること
 IAMのパーミッションがいい感じに設定されていること
 Credentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです">
@@ -104,8 +102,7 @@ Credentialがconfigureもしくは環境変数に設定されてること ※ --
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="CloudFormationを使ってS3で静的コンテンツを公開する">
-  <meta name="twitter:description" content="※こちらの記事は個人ブログに移行しました。
-これと同じ内容をCloudFormationで実現します
+  <meta name="twitter:description" content="これと同じ内容をCloudFormationで実現します
 前提 aws-cliが入っていること
 IAMのパーミッションがいい感じに設定されていること
 Credentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです">
@@ -137,12 +134,12 @@ Credentialがconfigureもしくは環境変数に設定されてること ※ --
   "@type": "BlogPosting",
   "headline": "CloudFormationを使ってS3で静的コンテンツを公開する",
   "name": "CloudFormationを使ってS3で静的コンテンツを公開する",
-  "description": "※こちらの記事は個人ブログに移行しました。\nこれと同じ内容をCloudFormationで実現します\n前提 aws-cliが入っていること\nIAMのパーミッションがいい感じに設定されていること\nCredentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです\n",
+  "description": "これと同じ内容をCloudFormationで実現します\n前提 aws-cliが入っていること\nIAMのパーミッションがいい感じに設定されていること\nCredentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです\n",
   "keywords": [
     "AWS", "S3", "CloudFormation", "aws-cli"
   ],
-  "articleBody": "※こちらの記事は個人ブログに移行しました。\nこれと同じ内容をCloudFormationで実現します\n前提 aws-cliが入っていること\nIAMのパーミッションがいい感じに設定されていること\nCredentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです\ndefault region が ap-northeast-1 で設定してあること ※ 別にいいんだけど適宜いい感じに読み替えて下さい\nMac想定してるのでWindowsの人はEC2使うとかいい感じに読み替えるとかしてください\nloggingの設定はこの手順には含まれてません\n手順 CloudFormationTemplateの作成 Stackを作成するShellScriptの作成 Stackの作成 コンテンツの設置 CloudFormationTemplateの作成 { \"AWSTemplateFormatVersion\" : \"2010-09-09\", \"Mappings\" : { \"RegionMap\" : { \"us-east-1\" : { \"s3BucketDomain\" : \"us-east-1.amazonaws.com\" }, \"us-west-1\" : { \"s3BucketDomain\" : \"us-west-1.amazonaws.com\" }, \"us-west-2\" : { \"s3BucketDomain\" : \"us-west-2.amazonaws.com\" }, \"eu-west-1\" : { \"s3BucketDomain\" : \"eu-west-1.amazonaws.com\" }, \"sa-east-1\" : { \"s3BucketDomain\" : \"sa-east-1.amazonaws.com\" }, \"cu-north-1\" : { \"s3BucketDomain\" : \"cu-north-1.amazonaws.com\" }, \"ap-northeast-1\" : { \"s3BucketDomain\" : \"ap-northeast-1.amazonaws.com\" }, \"ap-southeast-1\" : { \"s3BucketDomain\" : \"ap-southeast-1.amazonaws.com\" }, \"ap-southeast-2\" : { \"s3BucketDomain\" : \"ap-southeast-2.amazonaws.com\" } } }, \"Parameters\" : { \"FQDN\" : { \"Type\" : \"String\", \"Description\" : \"The DNS name of service FQDN\" } }, \"Resources\" : { \"S3BucketForWebsite\" : { \"Type\" : \"AWS::S3::Bucket\", \"Properties\" : { \"AccessControl\" : \"PublicRead\", \"BucketName\" : { \"Ref\" : \"FQDN\" }, \"WebsiteConfiguration\" : { \"ErrorDocument\" : \"error.html\", \"IndexDocument\" : \"index.html\" } } }, \"BucketPolicyForWebsite\" : { \"Type\" : \"AWS::S3::BucketPolicy\", \"Properties\" : { \"Bucket\" : { \"Ref\" : \"S3BucketForWebsite\" }, \"PolicyDocument\" : { \"Id\" : \"PublicRead\", \"Version\": \"2012-10-17\", \"Statement\" : [ { \"Sid\" : \"ReadAccess\", \"Action\" : [ \"s3:GetObject\" ], \"Effect\" : \"Allow\", \"Resource\" : { \"Fn::Join\" : [\"\", [\"arn:aws:s3:::\", { \"Ref\" : \"S3BucketForWebsite\" } , \"/*\" ]]}, \"Principal\" : \"*\" } ] } } } }, \"Outputs\" : { \"WebsiteURL\" : { \"Value\" : { \"Fn::GetAtt\" : [ \"S3BucketForWebsite\", \"WebsiteURL\" ] }, \"Description\" : \"URL for website hosted on S3\" } } } Stackを作成するShellScriptの作成 BUCKETNAME=\"hogehogehoget\" aws cloudformation create-stack \\ --stack-name s3website \\ --parameters \\ ParameterKey=FQDN,ParameterValue=\"${BUCKETNAME}\" \\ --template-body \"`cat ./public.json`\" Stackの作成 $ bash s3hosting.sh { \"StackId\": \"arn:aws:cloudformation:ap-northeast-1:928303975683:stack/s3website/0e1b3520-bb1c-11e4-b04c-50a676d45896\" } Stackの進行状況確認 $ aws cloudformation describe-stacks StackStatusの値がCREATE_COMPLETEになれば環境は出来上がっています。\nコンテンツの設置 コンテンツはカレントディレクトリにあるものとして記載しています。 置いてあるファイルは/index.htmlと/css/index.cssの2つです。\n$ SC_DIR=$(pwd) $ BUCKETNAME=\"hogehogehoget\" $ aws s3 sync ${SC_DIR}/ s3://${BUCKETNAME}/ upload: css/index.css to s3://hogehogehoget/css/index.css upload: ./index.html to s3://hogehogehoget/index.html 表示確認 $ open http://${BUCKETNAME}.s3-website-ap-northeast-1.amazonaws.com ",
-  "wordCount" : "786",
+  "articleBody": "これと同じ内容をCloudFormationで実現します\n前提 aws-cliが入っていること\nIAMのパーミッションがいい感じに設定されていること\nCredentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです\ndefault region が ap-northeast-1 で設定してあること ※ 別にいいんだけど適宜いい感じに読み替えて下さい\nMac想定してるのでWindowsの人はEC2使うとかいい感じに読み替えるとかしてください\nloggingの設定はこの手順には含まれてません\n手順 CloudFormationTemplateの作成 Stackを作成するShellScriptの作成 Stackの作成 コンテンツの設置 CloudFormationTemplateの作成 { \"AWSTemplateFormatVersion\" : \"2010-09-09\", \"Mappings\" : { \"RegionMap\" : { \"us-east-1\" : { \"s3BucketDomain\" : \"us-east-1.amazonaws.com\" }, \"us-west-1\" : { \"s3BucketDomain\" : \"us-west-1.amazonaws.com\" }, \"us-west-2\" : { \"s3BucketDomain\" : \"us-west-2.amazonaws.com\" }, \"eu-west-1\" : { \"s3BucketDomain\" : \"eu-west-1.amazonaws.com\" }, \"sa-east-1\" : { \"s3BucketDomain\" : \"sa-east-1.amazonaws.com\" }, \"cu-north-1\" : { \"s3BucketDomain\" : \"cu-north-1.amazonaws.com\" }, \"ap-northeast-1\" : { \"s3BucketDomain\" : \"ap-northeast-1.amazonaws.com\" }, \"ap-southeast-1\" : { \"s3BucketDomain\" : \"ap-southeast-1.amazonaws.com\" }, \"ap-southeast-2\" : { \"s3BucketDomain\" : \"ap-southeast-2.amazonaws.com\" } } }, \"Parameters\" : { \"FQDN\" : { \"Type\" : \"String\", \"Description\" : \"The DNS name of service FQDN\" } }, \"Resources\" : { \"S3BucketForWebsite\" : { \"Type\" : \"AWS::S3::Bucket\", \"Properties\" : { \"AccessControl\" : \"PublicRead\", \"BucketName\" : { \"Ref\" : \"FQDN\" }, \"WebsiteConfiguration\" : { \"ErrorDocument\" : \"error.html\", \"IndexDocument\" : \"index.html\" } } }, \"BucketPolicyForWebsite\" : { \"Type\" : \"AWS::S3::BucketPolicy\", \"Properties\" : { \"Bucket\" : { \"Ref\" : \"S3BucketForWebsite\" }, \"PolicyDocument\" : { \"Id\" : \"PublicRead\", \"Version\": \"2012-10-17\", \"Statement\" : [ { \"Sid\" : \"ReadAccess\", \"Action\" : [ \"s3:GetObject\" ], \"Effect\" : \"Allow\", \"Resource\" : { \"Fn::Join\" : [\"\", [\"arn:aws:s3:::\", { \"Ref\" : \"S3BucketForWebsite\" } , \"/*\" ]]}, \"Principal\" : \"*\" } ] } } } }, \"Outputs\" : { \"WebsiteURL\" : { \"Value\" : { \"Fn::GetAtt\" : [ \"S3BucketForWebsite\", \"WebsiteURL\" ] }, \"Description\" : \"URL for website hosted on S3\" } } } Stackを作成するShellScriptの作成 BUCKETNAME=\"hogehogehoget\" aws cloudformation create-stack \\ --stack-name s3website \\ --parameters \\ ParameterKey=FQDN,ParameterValue=\"${BUCKETNAME}\" \\ --template-body \"`cat ./public.json`\" Stackの作成 $ bash s3hosting.sh { \"StackId\": \"arn:aws:cloudformation:ap-northeast-1:928303975683:stack/s3website/0e1b3520-bb1c-11e4-b04c-50a676d45896\" } Stackの進行状況確認 $ aws cloudformation describe-stacks StackStatusの値がCREATE_COMPLETEになれば環境は出来上がっています。\nコンテンツの設置 コンテンツはカレントディレクトリにあるものとして記載しています。 置いてあるファイルは/index.htmlと/css/index.cssの2つです。\n$ SC_DIR=$(pwd) $ BUCKETNAME=\"hogehogehoget\" $ aws s3 sync ${SC_DIR}/ s3://${BUCKETNAME}/ upload: css/index.css to s3://hogehogehoget/css/index.css upload: ./index.html to s3://hogehogehoget/index.html 表示確認 $ open http://${BUCKETNAME}.s3-website-ap-northeast-1.amazonaws.com ",
+  "wordCount" : "765",
   "inLanguage": "ja",
   "image": "https://tsukapah.github.io/og-image.png","datePublished": "2015-07-30T19:49:25+09:00",
   "dateModified": "2022-04-04T14:27:09+09:00",
@@ -257,8 +254,7 @@ Credentialがconfigureもしくは環境変数に設定されてること ※ --
     </details>
 </div>
 
-  <div class="post-content"><p>※こちらの記事は<a href="https://tech.tsukapah.com/publish-static-content-on-s3-using-cloudformation/">個人ブログ</a>に移行しました。</p>
-<p><a href="http://qiita.com/tsukapah/items/96e8402181609518fd3d" title="aws-cliを使ってS3で静的コンテンツを公開する">これ</a>と同じ内容をCloudFormationで実現します</p>
+  <div class="post-content"><p><a href="http://qiita.com/tsukapah/items/96e8402181609518fd3d" title="aws-cliを使ってS3で静的コンテンツを公開する">これ</a>と同じ内容をCloudFormationで実現します</p>
 <h2 id="前提">前提<a hidden class="anchor" aria-hidden="true" href="#前提">#</a></h2>
 <ul>
 <li>

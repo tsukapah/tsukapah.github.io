@@ -145,8 +145,7 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p>※こちらの記事は個人ブログに移行しました
-なんか苦労したのでメモ。
+    <p>なんか苦労したのでメモ。
 読み込むログ {&#34;time_local&#34;:&#34;05/Feb/2017:03:38:34 &#43;0900&#34;,&#34;hoge&#34;:&#34;piyo&#34;} NginxやApacheでよく見かけるフォーマット。
 Embulkの設定 Elasticsearch的にUTCで入れたほうが扱いやすいのでtimestamp型で取り込んでUTCに戻してあげる。
 ...</p>
@@ -161,8 +160,7 @@ Embulkの設定 Elasticsearch的にUTCで入れたほうが扱いやすいので
     </h2>
   </header>
   <div class="entry-content">
-    <p>※こちらの記事は個人ブログに移行しました
-前提 Elasticsearch : 5.2.0 Embulk : v0.8.16
+    <p>前提 Elasticsearch : 5.2.0 Embulk : v0.8.16
 ELBのログについてはこちらを参照
 Elasticsearch Mapping Elasticsearchのインデックステンプレートを定義する 以下をelblog.jsonとして保存
 { &#34;template&#34;: &#34;elblog&#34;, &#34;mappings&#34;: { &#34;log&#34;: { &#34;properties&#34;: { &#34;timestamp&#34;: { &#34;type&#34;: &#34;date&#34; }, &#34;elb&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;client_port&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;backend_port&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;request_processing_time&#34;: { &#34;type&#34;: &#34;float&#34; }, &#34;backend_processing_time&#34;: { &#34;type&#34;: &#34;float&#34; }, &#34;response_processing_time&#34;: { &#34;type&#34;: &#34;float&#34; }, &#34;elb_status_code&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;backend_status_code&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;received_bytes&#34;: { &#34;type&#34;: &#34;long&#34; }, &#34;sent_bytes&#34;: { &#34;type&#34;: &#34;long&#34; }, &#34;request&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;user_agent&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;ssl_cipher&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;ssl_protocol&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; } } } } } Elasticsearchにインデックステンプレートを登録する &lt;es_host&gt;は適宜自分の環境に合わせること

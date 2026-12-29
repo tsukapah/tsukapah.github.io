@@ -7,8 +7,7 @@
 <meta name="robots" content="index, follow">
 <title>Amazon AthenaでCloudFrontのログにクエリを投げたメモ | tsukapah のブログ</title>
 <meta name="keywords" content="AWS, CloudFront, Athena">
-<meta name="description" content="※当記事は個人ブログに移行しました
-AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。
+<meta name="description" content="AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。
 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。
 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。
 なお、CloudFrontのLogging設定はこの記事では触れません。">
@@ -77,8 +76,7 @@ S3にログを置いたままサーバレスでクエリが発行できるので
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2016-12-09-amazon-athenacloudfront/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="Amazon AthenaでCloudFrontのログにクエリを投げたメモ">
-  <meta property="og:description" content="※当記事は個人ブログに移行しました
-AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。">
+  <meta property="og:description" content="AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。">
   <meta property="og:locale" content="ja">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -92,8 +90,7 @@ AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)�
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="Amazon AthenaでCloudFrontのログにクエリを投げたメモ">
-  <meta name="twitter:description" content="※当記事は個人ブログに移行しました
-AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。">
+  <meta name="twitter:description" content="AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。">
 
 
 <script type="application/ld+json">
@@ -122,12 +119,12 @@ AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)�
   "@type": "BlogPosting",
   "headline": "Amazon AthenaでCloudFrontのログにクエリを投げたメモ",
   "name": "Amazon AthenaでCloudFrontのログにクエリを投げたメモ",
-  "description": "※当記事は個人ブログに移行しました\nAWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。\n",
+  "description": "AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。\n",
   "keywords": [
     "AWS", "CloudFront", "Athena"
   ],
-  "articleBody": "※当記事は個人ブログに移行しました\nAWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。\nDatabaseの作成 CREATE DATABASE CloudFrontLogs; Tableの作成 マネージメントコンソール上でも定義できますが、 DDL書くほうが楽な気がしたので、2つくらいカラム定義したあたりでそっとキャンセルしました。\nCREATE EXTERNAL TABLE IF NOT EXISTS \u003cTableName\u003e ( date DATE, time STRING, xEdgeLocation STRING, scBytes INT, cIp STRING, csMethod STRING, csHost STRING, csUriStem STRING, scStatus INT, csReferer STRING, csUserAgent STRING, csUriQuery STRING, csCookie STRING, xEdgeResultType STRING, xEdgeRequestId STRING, xHostHeader STRING, csProtocol STRING, csBytes INT, timeTaken INT, xForwardedFor STRING, sslProtocol STRING, sslCipher STRING, xEdgeResponseResultType STRING, csProtocolVersion STRING ) ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe' WITH SERDEPROPERTIES ( 'serialization.format' = \"\\t\", 'field.delim' = \"\\t\" ) LOCATION 's3:////' ; CloudFrontのログフォーマットはTSVです。 serialization.formatとfield.delimを' ' --タブ文字みたいに表記している記事がいくつかありましたが、ドキュメントを見たら普通に\"\\t\"でよいと書いてありました。 カラム名はお好みに合わせてよしなに変更してください。\nQueryの発行 SELECT * FROM \u003cTableName\u003e limit 10; 期待通りResultsが返ってくればOK。\n",
-  "wordCount" : "523",
+  "articleBody": "AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。\nDatabaseの作成 CREATE DATABASE CloudFrontLogs; Tableの作成 マネージメントコンソール上でも定義できますが、 DDL書くほうが楽な気がしたので、2つくらいカラム定義したあたりでそっとキャンセルしました。\nCREATE EXTERNAL TABLE IF NOT EXISTS \u003cTableName\u003e ( date DATE, time STRING, xEdgeLocation STRING, scBytes INT, cIp STRING, csMethod STRING, csHost STRING, csUriStem STRING, scStatus INT, csReferer STRING, csUserAgent STRING, csUriQuery STRING, csCookie STRING, xEdgeResultType STRING, xEdgeRequestId STRING, xHostHeader STRING, csProtocol STRING, csBytes INT, timeTaken INT, xForwardedFor STRING, sslProtocol STRING, sslCipher STRING, xEdgeResponseResultType STRING, csProtocolVersion STRING ) ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe' WITH SERDEPROPERTIES ( 'serialization.format' = \"\\t\", 'field.delim' = \"\\t\" ) LOCATION 's3:////' ; CloudFrontのログフォーマットはTSVです。 serialization.formatとfield.delimを' ' --タブ文字みたいに表記している記事がいくつかありましたが、ドキュメントを見たら普通に\"\\t\"でよいと書いてありました。 カラム名はお好みに合わせてよしなに変更してください。\nQueryの発行 SELECT * FROM \u003cTableName\u003e limit 10; 期待通りResultsが返ってくればOK。\n",
+  "wordCount" : "506",
   "inLanguage": "ja",
   "image": "https://tsukapah.github.io/og-image.png","datePublished": "2016-12-09T18:57:01+09:00",
   "dateModified": "2022-04-17T22:57:53+09:00",
@@ -227,8 +224,7 @@ AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)�
     </details>
 </div>
 
-  <div class="post-content"><p>※当記事は<a href="https://tech.tsukapah.com/athena-cloudfront/">個人ブログ</a>に移行しました</p>
-<p>AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。
+  <div class="post-content"><p>AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。
 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。
 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。
 なお、CloudFrontのLogging設定はこの記事では触れません。</p>

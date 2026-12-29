@@ -7,8 +7,7 @@
 <meta name="robots" content="index, follow">
 <title>CloudFormationでCodeDeploy | tsukapah のブログ</title>
 <meta name="keywords" content="AWS, CloudFormation, aws-cli, CodeDeploy">
-<meta name="description" content="こちらの記事は個人ブログに移行しました
-CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。
+<meta name="description" content="CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。
 PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。">
 <meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2016-06-07-cloudformationcodedeploy/">
@@ -75,8 +74,7 @@ PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待って
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2016-06-07-cloudformationcodedeploy/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="CloudFormationでCodeDeploy">
-  <meta property="og:description" content="こちらの記事は個人ブログに移行しました
-CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。
+  <meta property="og:description" content="CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。
 PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。">
   <meta property="og:locale" content="ja">
   <meta property="og:type" content="article">
@@ -92,8 +90,7 @@ PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待って
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="CloudFormationでCodeDeploy">
-  <meta name="twitter:description" content="こちらの記事は個人ブログに移行しました
-CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。
+  <meta name="twitter:description" content="CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。
 PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。">
 
 
@@ -123,12 +120,12 @@ PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待って
   "@type": "BlogPosting",
   "headline": "CloudFormationでCodeDeploy",
   "name": "CloudFormationでCodeDeploy",
-  "description": "こちらの記事は個人ブログに移行しました\nCloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。\nPackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。\n",
+  "description": "CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。\nPackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。\n",
   "keywords": [
     "AWS", "CloudFormation", "aws-cli", "CodeDeploy"
   ],
-  "articleBody": "こちらの記事は個人ブログに移行しました\nCloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。\nPackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。\n前提 デプロイ先のインスタンスにはCodeDeploy Agentのインストールをしておいて下さい。 また、S3からデプロイするので、適切にポリシーを定義したIAM Roleも割り当てておく必要があります。 参考までに、こちらで適用したポリシーが以下です。\n{ \"Version\": \"2012-10-17\", \"Statement\": [ { \"Action\": [ \"s3:Get*\", \"s3:List*\", \"s3:Put*\" ], \"Resource\": \"*\", \"Effect\": \"Allow\" } ] } このCloudFormation TemplateでできるAWSリソース IAM Role CodeDeploy:Application CodeDeploy:DeploymentGroup 手順 デプロイしたいものを用意する デプロイしたいからCodeDeployを使うので、まずはデプロイするものを用意します。 とりあえず以下の感じで試します。\n$ tree . ├── appspec.yml └── www └── index.html 1 directory, 2 files デプロイを定義する appspec.ymlにはデプロイの定義を記載します。\n$ cat appspec.yml version: 0.0 os: linux files: - source: / destination: /tmp/ appspec.ymlのあるディレクトリ以下を、/tmpにデプロイする定義にしてみました。 きっと/tmp/www/index.htmlができるはずです。 特に前処理も後処理もしないのであればこれだけです。\nデプロイするモジュールをアーカイブする デプロイしたいものを一式アーカイブします。 アーカイブの形式は、zip、tar、tar.gzのどれかです。\n$ zip -r example.zip ./ adding: appspec.yml (deflated 4%) adding: www/ (stored 0%) adding: www/index.html (stored 0%) S3にアップロード アーカイブをS3にアップロードします。 バケットは事前に作っておいて下さい。\n$ aws s3 cp ./example.zip s3://examplebucket/ upload: ./example.zip to s3://examplebucket/example.zip templateを書く とりあえずパラメータで渡さずベタ書きしてみます。\n{ \"AWSTemplateFormatVersion\": \"2010-09-09\", \"Resources\": { \"ExampleContentsDeployRole\": { \"Description\": \"Deploy example\", \"Type\": \"AWS::IAM::Role\", \"Properties\": { \"AssumeRolePolicyDocument\": { \"Version\": \"2012-10-17\", \"Statement\": [ { \"Sid\": \"\", \"Effect\": \"Allow\", \"Principal\": { \"Service\": \"codedeploy.amazonaws.com\" }, \"Action\": \"sts:AssumeRole\" } ] }, \"ManagedPolicyArns\": [ \"arn:aws:iam::aws:policy/service-role/AWSCodeDeployRole\" ] } }, \"ExampleContents\": { \"Type\": \"AWS::CodeDeploy::Application\" }, \"ExampleContentsDeployGroup\": { \"Type\": \"AWS::CodeDeploy::DeploymentGroup\", \"Properties\": { \"ApplicationName\": { \"Ref\": \"ExampleContents\" }, \"AutoScalingGroups\": [\"ExampleGroup\"], \"Deployment\": { \"Revision\": { \"RevisionType\": \"S3\", \"S3Location\": { \"Bucket\": \"examplebucket\", \"BundleType\": \"zip\", \"Key\": \"example.zip\" } } }, \"ServiceRoleArn\": { \"Fn::GetAtt\": [ \"ExampleContentsDeployRole\", \"Arn\" ] } } } } } validate-templateしてみる $ aws cloudformation validate-template --template-body \"`cat template.json`\" { \"CapabilitiesReason\": \"The following resource(s) require capabilities: [AWS::IAM::Role]\", \"Capabilities\": [ \"CAPABILITY_IAM\" ], \"Parameters\": [] } IAM Roleを作るのでCAPABILITY_IAMつけろよと注意してくれてますね。\nstackを作成する $ aws cloudformation create-stack \\ --stack-name testdeploy \\ --template-body \"`cat template.json`\" \\ --capabilities CAPABILITY_IAM { \"StackId\": \"arn:aws:cloudformation:ap-northeast-1:360022049035:stack/testdeploy/87076e00-2c6c-11e6-82ca-50a68656dc82\" } これでできたと思います。 初回のデプロイに失敗するとstackごとFailedになってしまうので要注意です。 なので、環境構築用のstackとは別にしたほうが失敗時にダメージが少ないかもしれないですね。\n",
-  "wordCount" : "1052",
+  "articleBody": "CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。\nPackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。\n前提 デプロイ先のインスタンスにはCodeDeploy Agentのインストールをしておいて下さい。 また、S3からデプロイするので、適切にポリシーを定義したIAM Roleも割り当てておく必要があります。 参考までに、こちらで適用したポリシーが以下です。\n{ \"Version\": \"2012-10-17\", \"Statement\": [ { \"Action\": [ \"s3:Get*\", \"s3:List*\", \"s3:Put*\" ], \"Resource\": \"*\", \"Effect\": \"Allow\" } ] } このCloudFormation TemplateでできるAWSリソース IAM Role CodeDeploy:Application CodeDeploy:DeploymentGroup 手順 デプロイしたいものを用意する デプロイしたいからCodeDeployを使うので、まずはデプロイするものを用意します。 とりあえず以下の感じで試します。\n$ tree . ├── appspec.yml └── www └── index.html 1 directory, 2 files デプロイを定義する appspec.ymlにはデプロイの定義を記載します。\n$ cat appspec.yml version: 0.0 os: linux files: - source: / destination: /tmp/ appspec.ymlのあるディレクトリ以下を、/tmpにデプロイする定義にしてみました。 きっと/tmp/www/index.htmlができるはずです。 特に前処理も後処理もしないのであればこれだけです。\nデプロイするモジュールをアーカイブする デプロイしたいものを一式アーカイブします。 アーカイブの形式は、zip、tar、tar.gzのどれかです。\n$ zip -r example.zip ./ adding: appspec.yml (deflated 4%) adding: www/ (stored 0%) adding: www/index.html (stored 0%) S3にアップロード アーカイブをS3にアップロードします。 バケットは事前に作っておいて下さい。\n$ aws s3 cp ./example.zip s3://examplebucket/ upload: ./example.zip to s3://examplebucket/example.zip templateを書く とりあえずパラメータで渡さずベタ書きしてみます。\n{ \"AWSTemplateFormatVersion\": \"2010-09-09\", \"Resources\": { \"ExampleContentsDeployRole\": { \"Description\": \"Deploy example\", \"Type\": \"AWS::IAM::Role\", \"Properties\": { \"AssumeRolePolicyDocument\": { \"Version\": \"2012-10-17\", \"Statement\": [ { \"Sid\": \"\", \"Effect\": \"Allow\", \"Principal\": { \"Service\": \"codedeploy.amazonaws.com\" }, \"Action\": \"sts:AssumeRole\" } ] }, \"ManagedPolicyArns\": [ \"arn:aws:iam::aws:policy/service-role/AWSCodeDeployRole\" ] } }, \"ExampleContents\": { \"Type\": \"AWS::CodeDeploy::Application\" }, \"ExampleContentsDeployGroup\": { \"Type\": \"AWS::CodeDeploy::DeploymentGroup\", \"Properties\": { \"ApplicationName\": { \"Ref\": \"ExampleContents\" }, \"AutoScalingGroups\": [\"ExampleGroup\"], \"Deployment\": { \"Revision\": { \"RevisionType\": \"S3\", \"S3Location\": { \"Bucket\": \"examplebucket\", \"BundleType\": \"zip\", \"Key\": \"example.zip\" } } }, \"ServiceRoleArn\": { \"Fn::GetAtt\": [ \"ExampleContentsDeployRole\", \"Arn\" ] } } } } } validate-templateしてみる $ aws cloudformation validate-template --template-body \"`cat template.json`\" { \"CapabilitiesReason\": \"The following resource(s) require capabilities: [AWS::IAM::Role]\", \"Capabilities\": [ \"CAPABILITY_IAM\" ], \"Parameters\": [] } IAM Roleを作るのでCAPABILITY_IAMつけろよと注意してくれてますね。\nstackを作成する $ aws cloudformation create-stack \\ --stack-name testdeploy \\ --template-body \"`cat template.json`\" \\ --capabilities CAPABILITY_IAM { \"StackId\": \"arn:aws:cloudformation:ap-northeast-1:360022049035:stack/testdeploy/87076e00-2c6c-11e6-82ca-50a68656dc82\" } これでできたと思います。 初回のデプロイに失敗するとstackごとFailedになってしまうので要注意です。 なので、環境構築用のstackとは別にしたほうが失敗時にダメージが少ないかもしれないですね。\n",
+  "wordCount" : "1033",
   "inLanguage": "ja",
   "image": "https://tsukapah.github.io/og-image.png","datePublished": "2016-06-07T19:42:52+09:00",
   "dateModified": "2022-04-10T17:46:13+09:00",
@@ -247,8 +244,7 @@ PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待って
     </details>
 </div>
 
-  <div class="post-content"><p>こちらの記事は<a href="https://tech.tsukapah.com/cloudformation-codedeploy/">個人ブログ</a>に移行しました</p>
-<p>CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。</p>
+  <div class="post-content"><p>CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。</p>
 <p>PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。</p>
 <h2 id="前提">前提<a hidden class="anchor" aria-hidden="true" href="#前提">#</a></h2>
 <p>デプロイ先のインスタンスには<a href="http://docs.aws.amazon.com/ja_jp/codedeploy/latest/userguide/how-to-run-agent.html">CodeDeploy Agentのインストール</a>をしておいて下さい。

@@ -18,8 +18,7 @@
       <link>https://tsukapah.github.io/posts/2016-12-12-docker/</link>
       <pubDate>Mon, 12 Dec 2016 21:05:19 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-12-12-docker/</guid>
-      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/docker-bridge-network/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;h2 id=&#34;動作確認環境の定義&#34;&gt;動作確認環境の定義&lt;/h2&gt;
+      <description>&lt;h2 id=&#34;動作確認環境の定義&#34;&gt;動作確認環境の定義&lt;/h2&gt;
 &lt;p&gt;まずは同じブリッジ・ネットワークにコンテナを立ち上げるためのdocker-compose.ymlを定義します。
 特になにかのサービスを動かす必要はないので雑な感じになってます。&lt;/p&gt;</description>
     </item>

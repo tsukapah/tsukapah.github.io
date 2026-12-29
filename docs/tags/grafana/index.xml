@@ -18,8 +18,7 @@
       <link>https://tsukapah.github.io/posts/2017-01-24-dockergrafanacloudwatch/</link>
       <pubDate>Tue, 24 Jan 2017 19:39:34 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-01-24-dockergrafanacloudwatch/</guid>
-      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/docker-grafana/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;p&gt;ちょっとしたモニタリングだったらCloudWatchでも十分。
+      <description>&lt;p&gt;ちょっとしたモニタリングだったらCloudWatchでも十分。
 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。
 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。&lt;/p&gt;</description>
     </item>

@@ -13,8 +13,6 @@ params:
   qiita_id: 598ef327ccc51b4955b6
 ---
 
-こちらの記事は[個人ブログ](https://tech.tsukapah.com/cloudformation-codedeploy/)に移行しました
-
 CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。
 
 PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。

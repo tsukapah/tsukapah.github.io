@@ -11,8 +11,6 @@ params:
   qiita_id: 307d05572fdb1cb356b5
 ---
 
-※こちらの記事は[個人ブログ](https://tech.tsukapah.com/migrate-kibana-settings/)に移行しました
-
 新しく[こちら](http://qiita.com/tsukapah/items/91cb093ddfa6ede10b02)の記事を書きましたのでそちらを参照することをオススメします。
 
 ---

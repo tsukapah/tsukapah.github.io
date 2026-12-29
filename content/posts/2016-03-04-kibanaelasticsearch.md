@@ -11,8 +11,6 @@ params:
   qiita_id: 91cb093ddfa6ede10b02
 ---
 
-※当記事は[個人ブログ](https://tech.tsukapah.com/new-migrate-kibana-settings/)に移行しました
-
 以前[こんな](http://qiita.com/tsukapah/items/307d05572fdb1cb356b5)記事を書いたんですが、
 そもそもKibana自身に設定をexport/importできる機能があることに気がついたので、
 使ってみたいと思います。

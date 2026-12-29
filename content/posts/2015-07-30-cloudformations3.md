@@ -13,8 +13,6 @@ params:
   qiita_id: b65ae3794cccad599b32
 ---
 
-※こちらの記事は[個人ブログ](https://tech.tsukapah.com/publish-static-content-on-s3-using-cloudformation/)に移行しました。
-
 [これ](http://qiita.com/tsukapah/items/96e8402181609518fd3d "aws-cliを使ってS3で静的コンテンツを公開する")と同じ内容をCloudFormationで実現します
 
 ## 前提

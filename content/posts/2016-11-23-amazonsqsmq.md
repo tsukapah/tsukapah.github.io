@@ -13,8 +13,6 @@ params:
   qiita_id: 0ba64ac734e885f6e8e8
 ---
 
-※当記事は[個人ブログ](https://tech.tsukapah.com/elasticmq/)に移行しました
-
 最近[ElasticMQ](https://github.com/adamw/elasticmq)というのを知りました。
 Amazon SQS-compatible interface ということで、Amazon SQSを使ったアプリケーション開発が捗りそうです。
 ちょうど試そうと思った今日(2016/11/23)にVersion 0.11.0になっていました。

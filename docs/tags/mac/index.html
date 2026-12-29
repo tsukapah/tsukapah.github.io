@@ -159,8 +159,7 @@ $ brew doctor Please note that these warnings are just used to help the Homebrew
     </h2>
   </header>
   <div class="entry-content">
-    <p>※当故事は個人ブログに移行しました
-Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。
+    <p>Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2016-11-08 15:47:05 +0900 +0900'>2016年11月8日</span></footer>
@@ -173,9 +172,8 @@ Macを新しくしたのでdocker-machineからDocker for Macに乗り換えて�
     </h2>
   </header>
   <div class="entry-content">
-    <p>※こちらの記事は個人ブログに移行しました
-Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。 Docker Composeを使わないで個別に起動する方法はこちらです。
-...</p>
+    <p>Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。 Docker Composeを使わないで個別に起動する方法はこちらです。
+実行環境 $ uname -v Darwin Kernel Version 15.6.0: Thu Sep 1 15:01:16 PDT 2016; root:xnu-3248.60.11~2/RELEASE_X86_64 $ docker --version Docker version 1.12.1, build 6f9534c $ docker-compose --version docker-compose version 1.8.0, build f3628c7 クラスタの定義 kibana: image: kibana links: - elasticsearch:elasticsearch ports: - 5601:5601 elasticsearch: image: elasticsearch ports: - 9200:9200 - 9300:9300 クラスタ起動(デタッチモード) $ docker-compose up -d Creating kibanacluster_elasticsearch_1 Creating kibanacluster_kibana_1 起動状態の確認 $ docker ps CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES eecb811cb144 kibana &#34;/docker-entrypoint.s&#34; 17 minutes ago Up 17 minutes 0.0.0.0:5601-&gt;5601/tcp kibanacluster_kibana_1 1c60a47ffd10 elasticsearch &#34;/docker-entrypoint.s&#34; 17 minutes ago Up 17 minutes 0.0.0.0:9200-&gt;9200/tcp, 0.0.0.0:9300-&gt;9300/tcp kibanacluster_elasticsearch_1 接続確認 $ curl localhost:9200 { &#34;name&#34; : &#34;shyHA8G&#34;, &#34;cluster_name&#34; : &#34;elasticsearch&#34;, &#34;cluster_uuid&#34; : &#34;9I82GX3XSRCaPzRwXwD04A&#34;, &#34;version&#34; : { &#34;number&#34; : &#34;5.0.0&#34;, &#34;build_hash&#34; : &#34;253032b&#34;, &#34;build_date&#34; : &#34;2016-10-26T05:11:34.737Z&#34;, &#34;build_snapshot&#34; : false, &#34;lucene_version&#34; : &#34;6.2.0&#34; }, &#34;tagline&#34; : &#34;You Know, for Search&#34; } $ open http://localhost:5601 ...</p>
   </div>
   <footer class="entry-footer"><span title='2016-11-06 23:24:01 +0900 +0900'>2016年11月6日</span></footer>
   <a class="entry-link" aria-label="post link to よく使うのでDocker ComposeでElasticsearchとKibanaを一撃で起動する" href="https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/"></a>

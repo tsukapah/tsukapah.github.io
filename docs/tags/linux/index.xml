@@ -18,8 +18,7 @@
       <link>https://tsukapah.github.io/posts/2016-08-26-sed/</link>
       <pubDate>Fri, 26 Aug 2016 16:18:00 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-08-26-sed/</guid>
-      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/sed-delimiter/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;p&gt;sedコマンドでファイルパスを置換したい時とか、
+      <description>&lt;p&gt;sedコマンドでファイルパスを置換したい時とか、
 たいてい以下みたいな感じに書くと思う。&lt;/p&gt;
 &lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ &lt;span class=&#34;nb&#34;&gt;echo&lt;/span&gt; /path/to/file &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; sed -e &lt;span class=&#34;s1&#34;&gt;&amp;#39;s/path\/to/path2/g&amp;#39;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;/path2/file&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;

@@ -110,8 +110,7 @@ testインデックスのプライマリシャードは5、レプリカシャー
       <link>https://tsukapah.github.io/posts/2017-06-02-dockerelasticsearch/</link>
       <pubDate>Fri, 02 Jun 2017 00:33:23 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-06-02-dockerelasticsearch/</guid>
-      <description>&lt;p&gt;※この記事は&lt;a href=&#34;https://tech.tsukapah.com/elasticsearch-cluster-with-docker/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;p&gt;Elasticsearchは公式でコンテナイメージを提供してくれているのでそれを利用してクラスタを組みたいと思います。
+      <description>&lt;p&gt;Elasticsearchは公式でコンテナイメージを提供してくれているのでそれを利用してクラスタを組みたいと思います。
 &lt;a href=&#34;https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html&#34;&gt;ドキュメント&lt;/a&gt;には&lt;code&gt;docker-compose.yml&lt;/code&gt;も公開されていますが、docker-composeということはコンテナホストはひとつになるから可用性的にNGだなー、と感じました。(Swarm modeとか使うと解決できるのかな？)
 コンテナホストは複数台に分散したいと考えたので、検証してみました。&lt;/p&gt;</description>
     </item>

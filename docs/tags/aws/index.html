@@ -184,8 +184,7 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p>※こちらの記事は個人ブログに移行しました
-前提 Elasticsearch : 5.2.0 Embulk : v0.8.16
+    <p>前提 Elasticsearch : 5.2.0 Embulk : v0.8.16
 ELBのログについてはこちらを参照
 Elasticsearch Mapping Elasticsearchのインデックステンプレートを定義する 以下をelblog.jsonとして保存
 { &#34;template&#34;: &#34;elblog&#34;, &#34;mappings&#34;: { &#34;log&#34;: { &#34;properties&#34;: { &#34;timestamp&#34;: { &#34;type&#34;: &#34;date&#34; }, &#34;elb&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;client_port&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;backend_port&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;request_processing_time&#34;: { &#34;type&#34;: &#34;float&#34; }, &#34;backend_processing_time&#34;: { &#34;type&#34;: &#34;float&#34; }, &#34;response_processing_time&#34;: { &#34;type&#34;: &#34;float&#34; }, &#34;elb_status_code&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;backend_status_code&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;received_bytes&#34;: { &#34;type&#34;: &#34;long&#34; }, &#34;sent_bytes&#34;: { &#34;type&#34;: &#34;long&#34; }, &#34;request&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;user_agent&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;ssl_cipher&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;ssl_protocol&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; } } } } } Elasticsearchにインデックステンプレートを登録する &lt;es_host&gt;は適宜自分の環境に合わせること
@@ -201,8 +200,7 @@ Elasticsearch Mapping Elasticsearchのインデックステンプレートを定
     </h2>
   </header>
   <div class="entry-content">
-    <p>※こちらの記事は個人ブログに移行しました
-ちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。
+    <p>ちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2017-01-24 19:39:34 +0900 +0900'>2017年1月24日</span></footer>
@@ -215,8 +213,7 @@ Elasticsearch Mapping Elasticsearchのインデックステンプレートを定
     </h2>
   </header>
   <div class="entry-content">
-    <p>※当記事は個人ブログに移行しました
-AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。
+    <p>AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2016-12-09 18:57:01 +0900 +0900'>2016年12月9日</span></footer>
@@ -229,8 +226,7 @@ AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)�
     </h2>
   </header>
   <div class="entry-content">
-    <p>※こちらの記事は個人ブログに移行しました。
-AutoScaleでEC2を100台にした後にデプロイしてみたらFailしました。 どうやらLimitに引っかかったようです。
+    <p>AutoScaleでEC2を100台にした後にデプロイしてみたらFailしました。 どうやらLimitに引っかかったようです。
 本番当日だったので泣きそうになりましたが、 まずは落ち着いてrequest a limit increaseしつつ、いったんEC2を50台まで減らしてからデプロイし、改めて100台に増やしました。 使うプロダクトの上限は把握したうえで計画的に利用しましょう。 もしくは、本番当日にデプロイしないでも済むように事前に調整しましょう。
 </p>
   </div>
@@ -244,8 +240,7 @@ AutoScaleでEC2を100台にした後にデプロイしてみたらFailしまし�
     </h2>
   </header>
   <div class="entry-content">
-    <p>こちらの記事は個人ブログに移行しました
-CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。
+    <p>CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。
 PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。
 ...</p>
   </div>
@@ -259,8 +254,7 @@ PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待って
     </h2>
   </header>
   <div class="entry-content">
-    <p>※こちらの記事は個人ブログに移行しました。
-これと同じ内容をCloudFormationで実現します
+    <p>これと同じ内容をCloudFormationで実現します
 前提 aws-cliが入っていること
 IAMのパーミッションがいい感じに設定されていること
 Credentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです
@@ -276,8 +270,7 @@ Credentialがconfigureもしくは環境変数に設定されてること ※ --
     </h2>
   </header>
   <div class="entry-content">
-    <p>※こちらの記事は個人ブログに移行しました。
-前提 aws-cliが入っていること
+    <p>前提 aws-cliが入っていること
 IAMのパーミッションがいい感じに設定されていること
 Credentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです
 ...</p>

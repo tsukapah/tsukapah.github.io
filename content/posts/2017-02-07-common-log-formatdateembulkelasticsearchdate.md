@@ -11,8 +11,6 @@ params:
   qiita_id: 66cdea20724f13513f9d
 ---
 
-※こちらの記事は[個人ブログ](https://tech.tsukapah.com/common-log-format-elasticsearch-embulk/)に移行しました
-
 なんか苦労したのでメモ。
 ## 読み込むログ
 

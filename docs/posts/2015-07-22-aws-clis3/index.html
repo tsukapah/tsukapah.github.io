@@ -7,8 +7,7 @@
 <meta name="robots" content="index, follow">
 <title>aws-cliを使ってS3で静的コンテンツを公開する | tsukapah のブログ</title>
 <meta name="keywords" content="AWS, S3, aws-cli">
-<meta name="description" content="※こちらの記事は個人ブログに移行しました。
-前提
+<meta name="description" content="前提
 
 
 aws-cliが入っていること
@@ -84,8 +83,7 @@ Credentialがconfigureもしくは環境変数に設定されてること
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2015-07-22-aws-clis3/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="aws-cliを使ってS3で静的コンテンツを公開する">
-  <meta property="og:description" content="※こちらの記事は個人ブログに移行しました。
-前提 aws-cliが入っていること
+  <meta property="og:description" content="前提 aws-cliが入っていること
 IAMのパーミッションがいい感じに設定されていること
 Credentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです">
   <meta property="og:locale" content="ja">
@@ -101,8 +99,7 @@ Credentialがconfigureもしくは環境変数に設定されてること ※ --
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="aws-cliを使ってS3で静的コンテンツを公開する">
-  <meta name="twitter:description" content="※こちらの記事は個人ブログに移行しました。
-前提 aws-cliが入っていること
+  <meta name="twitter:description" content="前提 aws-cliが入っていること
 IAMのパーミッションがいい感じに設定されていること
 Credentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです">
 
@@ -133,12 +130,12 @@ Credentialがconfigureもしくは環境変数に設定されてること ※ --
   "@type": "BlogPosting",
   "headline": "aws-cliを使ってS3で静的コンテンツを公開する",
   "name": "aws-cliを使ってS3で静的コンテンツを公開する",
-  "description": "※こちらの記事は個人ブログに移行しました。\n前提 aws-cliが入っていること\nIAMのパーミッションがいい感じに設定されていること\nCredentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです\n",
+  "description": "前提 aws-cliが入っていること\nIAMのパーミッションがいい感じに設定されていること\nCredentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです\n",
   "keywords": [
     "AWS", "S3", "aws-cli"
   ],
-  "articleBody": "※こちらの記事は個人ブログに移行しました。\n前提 aws-cliが入っていること\nIAMのパーミッションがいい感じに設定されていること\nCredentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです\ndefault region が ap-northeast-1 で設定してあること ※ 別にいいんだけど適宜いい感じに読み替えて下さい\nMac想定してるのでWindowsの人はEC2使うとかいい感じに読み替えるとかしてください\nloggingの設定はこの手順には含まれてません\n手順 バケットの作成 コンテンツの設置 Static Website Hostingを有効にする BucketPolicyを設定する バケットの作成 $ BUCKET_NAME=backetnonamae $ aws s3 mb s3://${BUCKET_NAME} make_bucket: s3://backetnonamae/ コンテンツの設置 コンテンツはカレントディレクトリにあるものとして記載しています。 置いてあるファイルは/index.htmlと/css/index.cssの2つです。\n$ SC_DIR=$(pwd) $ aws s3 sync ${SC_DIR}/ s3://${BUCKET_NAME}/ upload: css/index.css to s3://backetnonamae/css/index.css upload: ./index.html to s3://backetnonamae/index.html Static Website Hostingを有効にする $ aws s3 website s3://${BUCKET_NAME} --index-document index.html (なし) BucketPolicyを設定する このポリシーを適用することでアップロードしたファイルはすべてpublicになります。\nポリシー用のjson作成 $ PUBLIC_POLICY=public.json $ cat \u003c\u003c EOF \u003e ${PUBLIC_POLICY} { \"Version\": \"2012-10-17\", \"Id\": \"PublicRead\", \"Statement\": [ { \"Sid\": \"ReadAccess\", \"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::${BUCKET_NAME}/*\" } ] } EOF { \"Version\": \"2012-10-17\", \"Id\": \"PublicRead\", \"Statement\": [ { \"Sid\": \"ReadAccess\", \"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::backetnonamae/*\" } ] } ポリシーの適用 $ aws s3api put-bucket-policy --bucket ${BUCKET_NAME} --policy file://${PUBLIC_POLICY} (なし) 表示確認 $ open http://${BUCKET_NAME}.s3-website-ap-northeast-1.amazonaws.com ",
-  "wordCount" : "562",
+  "articleBody": "前提 aws-cliが入っていること\nIAMのパーミッションがいい感じに設定されていること\nCredentialがconfigureもしくは環境変数に設定されてること ※ --profile使ってもいいです\ndefault region が ap-northeast-1 で設定してあること ※ 別にいいんだけど適宜いい感じに読み替えて下さい\nMac想定してるのでWindowsの人はEC2使うとかいい感じに読み替えるとかしてください\nloggingの設定はこの手順には含まれてません\n手順 バケットの作成 コンテンツの設置 Static Website Hostingを有効にする BucketPolicyを設定する バケットの作成 $ BUCKET_NAME=backetnonamae $ aws s3 mb s3://${BUCKET_NAME} make_bucket: s3://backetnonamae/ コンテンツの設置 コンテンツはカレントディレクトリにあるものとして記載しています。 置いてあるファイルは/index.htmlと/css/index.cssの2つです。\n$ SC_DIR=$(pwd) $ aws s3 sync ${SC_DIR}/ s3://${BUCKET_NAME}/ upload: css/index.css to s3://backetnonamae/css/index.css upload: ./index.html to s3://backetnonamae/index.html Static Website Hostingを有効にする $ aws s3 website s3://${BUCKET_NAME} --index-document index.html (なし) BucketPolicyを設定する このポリシーを適用することでアップロードしたファイルはすべてpublicになります。\nポリシー用のjson作成 $ PUBLIC_POLICY=public.json $ cat \u003c\u003c EOF \u003e ${PUBLIC_POLICY} { \"Version\": \"2012-10-17\", \"Id\": \"PublicRead\", \"Statement\": [ { \"Sid\": \"ReadAccess\", \"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::${BUCKET_NAME}/*\" } ] } EOF { \"Version\": \"2012-10-17\", \"Id\": \"PublicRead\", \"Statement\": [ { \"Sid\": \"ReadAccess\", \"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::backetnonamae/*\" } ] } ポリシーの適用 $ aws s3api put-bucket-policy --bucket ${BUCKET_NAME} --policy file://${PUBLIC_POLICY} (なし) 表示確認 $ open http://${BUCKET_NAME}.s3-website-ap-northeast-1.amazonaws.com ",
+  "wordCount" : "541",
   "inLanguage": "ja",
   "image": "https://tsukapah.github.io/og-image.png","datePublished": "2015-07-22T12:39:04+09:00",
   "dateModified": "2022-04-04T13:54:55+09:00",
@@ -256,8 +253,7 @@ Credentialがconfigureもしくは環境変数に設定されてること ※ --
     </details>
 </div>
 
-  <div class="post-content"><p>※こちらの記事は<a href="https://tech.tsukapah.com/publish-your-site-on-s3-using-the-command-line/">個人ブログ</a>に移行しました。</p>
-<h2 id="前提">前提<a hidden class="anchor" aria-hidden="true" href="#前提">#</a></h2>
+  <div class="post-content"><h2 id="前提">前提<a hidden class="anchor" aria-hidden="true" href="#前提">#</a></h2>
 <ul>
 <li>
 <p>aws-cliが入っていること</p>

@@ -12,8 +12,6 @@ params:
   qiita_id: bbc750d7f2c92b29fe29
 ---
 
-※当記事は[個人ブログ](https://tech.tsukapah.com/athena-cloudfront/)に移行しました
-
 AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。
 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。
 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。

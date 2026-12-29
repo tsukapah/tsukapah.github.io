@@ -7,8 +7,7 @@
 <meta name="robots" content="index, follow">
 <title>Docker for Macでローカルの80番ポートにマッピングしたらつまづいた | tsukapah のブログ</title>
 <meta name="keywords" content="Mac, Docker">
-<meta name="description" content="※当故事は個人ブログに移行しました
-Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。
+<meta name="description" content="Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。
 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。">
 <meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2016-11-08-docker-for-mac80/">
@@ -75,8 +74,7 @@ nginxコンテナをローカルの80番にマッピングして動作確認し�
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2016-11-08-docker-for-mac80/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="Docker for Macでローカルの80番ポートにマッピングしたらつまづいた">
-  <meta property="og:description" content="※当故事は個人ブログに移行しました
-Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。">
+  <meta property="og:description" content="Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。">
   <meta property="og:locale" content="ja">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -89,8 +87,7 @@ Macを新しくしたのでdocker-machineからDocker for Macに乗り換えて�
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="Docker for Macでローカルの80番ポートにマッピングしたらつまづいた">
-  <meta name="twitter:description" content="※当故事は個人ブログに移行しました
-Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。">
+  <meta name="twitter:description" content="Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。">
 
 
 <script type="application/ld+json">
@@ -119,12 +116,12 @@ Macを新しくしたのでdocker-machineからDocker for Macに乗り換えて�
   "@type": "BlogPosting",
   "headline": "Docker for Macでローカルの80番ポートにマッピングしたらつまづいた",
   "name": "Docker for Macでローカルの80番ポートにマッピングしたらつまづいた",
-  "description": "※当故事は個人ブログに移行しました\nMacを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。\n",
+  "description": "Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。\n",
   "keywords": [
     "Mac", "Docker"
   ],
-  "articleBody": "※当故事は個人ブログに移行しました\nMacを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。\n$ docker run --name nginx -d -p 80:80 nginx 241b1dc789fe4d699af662c872ca3703053b77715e56ef307919fa4fb5457d6b $ curl localhost curl: (52) Empty reply from server おや？レスポンスが返ってこない。 リクエストヘッダを見てみる。\n$ curl -v localhost * Rebuilt URL to: localhost/ * Trying ::1... * Connected to localhost (::1) port 80 (#0) \u003e GET / HTTP/1.1 \u003e Host: localhost \u003e User-Agent: curl/7.43.0 \u003e Accept: */* \u003e * Empty reply from server * Connection #0 to host localhost left intact curl: (52) Empty reply from server * Connected to localhost (::1) port 80 (#0)とのことなのでIPv6アドレスにリクエスト投げてるっぽい。 hostsを確認。\n$ cat /etc/hosts ## # Host Database # # localhost is used to configure the loopback interface # when the system is booting. Do not change this entry. ## 127.0.0.1\tlocalhost 255.255.255.255\tbroadcasthost ::1 localhost IPv6アドレスをコメントアウトし再トライ。\n$ cat /etc/hosts ## # Host Database # # localhost is used to configure the loopback interface # when the system is booting. Do not change this entry. ## 127.0.0.1\tlocalhost 255.255.255.255\tbroadcasthost #::1 localhost $ curl -v localhost * Rebuilt URL to: localhost/ * Trying 127.0.0.1... * Connected to localhost (127.0.0.1) port 80 (#0) \u003e GET / HTTP/1.1 \u003e Host: localhost \u003e User-Agent: curl/7.43.0 \u003e Accept: */* \u003e \u003c HTTP/1.1 200 OK \u003c Server: nginx/1.11.5 \u003c Date: Tue, 08 Nov 2016 05:27:01 GMT \u003c Content-Type: text/html \u003c Content-Length: 612 \u003c Last-Modified: Tue, 11 Oct 2016 15:03:01 GMT \u003c Connection: keep-alive \u003c ETag: \"57fcff25-264\" \u003c Accept-Ranges: bytes \u003c \u003c!DOCTYPE html\u003e Welcome to nginx! Welcome to nginx! If you see this page, the nginx web server is successfully installed and working. Further configuration is required.\nFor online documentation and support please refer to ",
-  "wordCount" : "578",
+  "articleBody": "Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。\n$ docker run --name nginx -d -p 80:80 nginx 241b1dc789fe4d699af662c872ca3703053b77715e56ef307919fa4fb5457d6b $ curl localhost curl: (52) Empty reply from server おや？レスポンスが返ってこない。 リクエストヘッダを見てみる。\n$ curl -v localhost * Rebuilt URL to: localhost/ * Trying ::1... * Connected to localhost (::1) port 80 (#0) \u003e GET / HTTP/1.1 \u003e Host: localhost \u003e User-Agent: curl/7.43.0 \u003e Accept: */* \u003e * Empty reply from server * Connection #0 to host localhost left intact curl: (52) Empty reply from server * Connected to localhost (::1) port 80 (#0)とのことなのでIPv6アドレスにリクエスト投げてるっぽい。 hostsを確認。\n$ cat /etc/hosts ## # Host Database # # localhost is used to configure the loopback interface # when the system is booting. Do not change this entry. ## 127.0.0.1\tlocalhost 255.255.255.255\tbroadcasthost ::1 localhost IPv6アドレスをコメントアウトし再トライ。\n$ cat /etc/hosts ## # Host Database # # localhost is used to configure the loopback interface # when the system is booting. Do not change this entry. ## 127.0.0.1\tlocalhost 255.255.255.255\tbroadcasthost #::1 localhost $ curl -v localhost * Rebuilt URL to: localhost/ * Trying 127.0.0.1... * Connected to localhost (127.0.0.1) port 80 (#0) \u003e GET / HTTP/1.1 \u003e Host: localhost \u003e User-Agent: curl/7.43.0 \u003e Accept: */* \u003e \u003c HTTP/1.1 200 OK \u003c Server: nginx/1.11.5 \u003c Date: Tue, 08 Nov 2016 05:27:01 GMT \u003c Content-Type: text/html \u003c Content-Length: 612 \u003c Last-Modified: Tue, 11 Oct 2016 15:03:01 GMT \u003c Connection: keep-alive \u003c ETag: \"57fcff25-264\" \u003c Accept-Ranges: bytes \u003c \u003c!DOCTYPE html\u003e Welcome to nginx! Welcome to nginx! If you see this page, the nginx web server is successfully installed and working. Further configuration is required.\nFor online documentation and support please refer to ",
+  "wordCount" : "561",
   "inLanguage": "ja",
   "image": "https://tsukapah.github.io/og-image.png","datePublished": "2016-11-08T15:47:05+09:00",
   "dateModified": "2022-04-17T23:00:20+09:00",
@@ -207,8 +204,7 @@ Macを新しくしたのでdocker-machineからDocker for Macに乗り換えて�
 </div>
   </header> 
 
-  <div class="post-content"><p>※当故事は<a href="https://tech.tsukapah.com/docker-for-mac-port80/">個人ブログ</a>に移行しました</p>
-<p>Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。
+  <div class="post-content"><p>Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。
 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。</p>
 <div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ docker run --name nginx -d -p 80:80 nginx
 </span></span><span class="line"><span class="cl">241b1dc789fe4d699af662c872ca3703053b77715e56ef307919fa4fb5457d6b

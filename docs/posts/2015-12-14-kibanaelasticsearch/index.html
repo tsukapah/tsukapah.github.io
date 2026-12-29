@@ -7,8 +7,7 @@
 <meta name="robots" content="index, follow">
 <title>Kibanaの設定をまるっと別のElasticsearchに移したい！ | tsukapah のブログ</title>
 <meta name="keywords" content="Elasticsearch, Kibana">
-<meta name="description" content="※こちらの記事は個人ブログに移行しました
-新しくこちらの記事を書きましたのでそちらを参照することをオススメします。
+<meta name="description" content="新しくこちらの記事を書きましたのでそちらを参照することをオススメします。
 
 Kibanaの設定は全部Elasticsearchの.kibanaというインデックスに入っているので、単純にインデックスのお引越しの手順になります。">
 <meta name="author" content="tsukapah">
@@ -76,8 +75,7 @@ Kibanaの設定は全部Elasticsearchの.kibanaというインデックスに入
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2015-12-14-kibanaelasticsearch/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="Kibanaの設定をまるっと別のElasticsearchに移したい！">
-  <meta property="og:description" content="※こちらの記事は個人ブログに移行しました
-新しくこちらの記事を書きましたのでそちらを参照することをオススメします。
+  <meta property="og:description" content="新しくこちらの記事を書きましたのでそちらを参照することをオススメします。
 Kibanaの設定は全部Elasticsearchの.kibanaというインデックスに入っているので、単純にインデックスのお引越しの手順になります。">
   <meta property="og:locale" content="ja">
   <meta property="og:type" content="article">
@@ -91,8 +89,7 @@ Kibanaの設定は全部Elasticsearchの.kibanaというインデックスに入
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="Kibanaの設定をまるっと別のElasticsearchに移したい！">
-  <meta name="twitter:description" content="※こちらの記事は個人ブログに移行しました
-新しくこちらの記事を書きましたのでそちらを参照することをオススメします。
+  <meta name="twitter:description" content="新しくこちらの記事を書きましたのでそちらを参照することをオススメします。
 Kibanaの設定は全部Elasticsearchの.kibanaというインデックスに入っているので、単純にインデックスのお引越しの手順になります。">
 
 
@@ -122,12 +119,12 @@ Kibanaの設定は全部Elasticsearchの.kibanaというインデックスに入
   "@type": "BlogPosting",
   "headline": "Kibanaの設定をまるっと別のElasticsearchに移したい！",
   "name": "Kibanaの設定をまるっと別のElasticsearchに移したい！",
-  "description": "※こちらの記事は個人ブログに移行しました\n新しくこちらの記事を書きましたのでそちらを参照することをオススメします。\nKibanaの設定は全部Elasticsearchの.kibanaというインデックスに入っているので、単純にインデックスのお引越しの手順になります。\n",
+  "description": "新しくこちらの記事を書きましたのでそちらを参照することをオススメします。\nKibanaの設定は全部Elasticsearchの.kibanaというインデックスに入っているので、単純にインデックスのお引越しの手順になります。\n",
   "keywords": [
     "Elasticsearch", "Kibana"
   ],
-  "articleBody": "※こちらの記事は個人ブログに移行しました\n新しくこちらの記事を書きましたのでそちらを参照することをオススメします。\nKibanaの設定は全部Elasticsearchの.kibanaというインデックスに入っているので、単純にインデックスのお引越しの手順になります。\nSnapshot/Restoreを直接APIから実行するのもそんなにむずかしいことではありませんが、 もっと簡単にできそうだったのでESClientというツールを使ってみます。\n確認した環境 Elasticsearch 2.1.0 Kibana 4.3.0 手順 ESClientインストール $ pip install esclient ※必要に応じてsudoをつけてください .kibanaインデックスのエクスポート $ esdump --url http://:/ --indexes .kibana --bzip2 --file kibana.bz2 .kibanaインデックスのインポート $ esimport --url http://:/ --file kibana.bz2 補足 移行対象のデータに日本語が含まれていると、エンコードエラーが出るかもしれません。 その場合、pythonのデフォルトエンコードをUTF8にするなどで回避できます。\nとりあえず動作確認の環境が欲しければこちらもどうぞ。\n",
-  "wordCount" : "436",
+  "articleBody": "新しくこちらの記事を書きましたのでそちらを参照することをオススメします。\nKibanaの設定は全部Elasticsearchの.kibanaというインデックスに入っているので、単純にインデックスのお引越しの手順になります。\nSnapshot/Restoreを直接APIから実行するのもそんなにむずかしいことではありませんが、 もっと簡単にできそうだったのでESClientというツールを使ってみます。\n確認した環境 Elasticsearch 2.1.0 Kibana 4.3.0 手順 ESClientインストール $ pip install esclient ※必要に応じてsudoをつけてください .kibanaインデックスのエクスポート $ esdump --url http://:/ --indexes .kibana --bzip2 --file kibana.bz2 .kibanaインデックスのインポート $ esimport --url http://:/ --file kibana.bz2 補足 移行対象のデータに日本語が含まれていると、エンコードエラーが出るかもしれません。 その場合、pythonのデフォルトエンコードをUTF8にするなどで回避できます。\nとりあえず動作確認の環境が欲しければこちらもどうぞ。\n",
+  "wordCount" : "416",
   "inLanguage": "ja",
   "image": "https://tsukapah.github.io/og-image.png","datePublished": "2015-12-14T17:16:37+09:00",
   "dateModified": "2022-04-06T23:09:29+09:00",
@@ -235,8 +232,7 @@ Kibanaの設定は全部Elasticsearchの.kibanaというインデックスに入
     </details>
 </div>
 
-  <div class="post-content"><p>※こちらの記事は<a href="https://tech.tsukapah.com/migrate-kibana-settings/">個人ブログ</a>に移行しました</p>
-<p>新しく<a href="http://qiita.com/tsukapah/items/91cb093ddfa6ede10b02">こちら</a>の記事を書きましたのでそちらを参照することをオススメします。</p>
+  <div class="post-content"><p>新しく<a href="http://qiita.com/tsukapah/items/91cb093ddfa6ede10b02">こちら</a>の記事を書きましたのでそちらを参照することをオススメします。</p>
 <hr>
 <p>Kibanaの設定は全部Elasticsearchの<code>.kibana</code>というインデックスに入っているので、単純にインデックスのお引越しの手順になります。</p>
 <p>Snapshot/Restoreを直接APIから実行するのもそんなにむずかしいことではありませんが、

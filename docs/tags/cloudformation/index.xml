@@ -18,8 +18,7 @@
       <link>https://tsukapah.github.io/posts/2016-06-07-cloudformationcodedeploy/</link>
       <pubDate>Tue, 07 Jun 2016 19:42:52 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-06-07-cloudformationcodedeploy/</guid>
-      <description>&lt;p&gt;こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/cloudformation-codedeploy/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;p&gt;CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。&lt;/p&gt;
+      <description>&lt;p&gt;CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。&lt;/p&gt;
 &lt;p&gt;PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。&lt;/p&gt;</description>
     </item>
     <item>
@@ -27,8 +26,7 @@
       <link>https://tsukapah.github.io/posts/2015-07-30-cloudformations3/</link>
       <pubDate>Thu, 30 Jul 2015 19:49:25 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2015-07-30-cloudformations3/</guid>
-      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/publish-static-content-on-s3-using-cloudformation/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;http://qiita.com/tsukapah/items/96e8402181609518fd3d&#34; title=&#34;aws-cliを使ってS3で静的コンテンツを公開する&#34;&gt;これ&lt;/a&gt;と同じ内容をCloudFormationで実現します&lt;/p&gt;
+      <description>&lt;p&gt;&lt;a href=&#34;http://qiita.com/tsukapah/items/96e8402181609518fd3d&#34; title=&#34;aws-cliを使ってS3で静的コンテンツを公開する&#34;&gt;これ&lt;/a&gt;と同じ内容をCloudFormationで実現します&lt;/p&gt;
 &lt;h2 id=&#34;前提&#34;&gt;前提&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;

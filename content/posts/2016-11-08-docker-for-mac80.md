@@ -11,8 +11,6 @@ params:
   qiita_id: 3f0660ad7a27a4585bf3
 ---
 
-※当故事は[個人ブログ](https://tech.tsukapah.com/docker-for-mac-port80/)に移行しました
-
 Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。
 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。
 

@@ -12,8 +12,6 @@ params:
   qiita_id: 1df305026f55cdc77b4b
 ---
 
-※この記事は[個人ブログ](https://tech.tsukapah.com/elasticsearch-cluster-with-docker/)に移行しました
-
 Elasticsearchは公式でコンテナイメージを提供してくれているのでそれを利用してクラスタを組みたいと思います。
 [ドキュメント](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html)には`docker-compose.yml`も公開されていますが、docker-composeということはコンテナホストはひとつになるから可用性的にNGだなー、と感じました。(Swarm modeとか使うと解決できるのかな？)
 コンテナホストは複数台に分散したいと考えたので、検証してみました。

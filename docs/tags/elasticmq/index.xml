@@ -18,8 +18,7 @@
       <link>https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/</link>
       <pubDate>Wed, 23 Nov 2016 23:31:54 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/</guid>
-      <description>&lt;p&gt;※当記事は&lt;a href=&#34;https://tech.tsukapah.com/elasticmq/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;p&gt;最近&lt;a href=&#34;https://github.com/adamw/elasticmq&#34;&gt;ElasticMQ&lt;/a&gt;というのを知りました。
+      <description>&lt;p&gt;最近&lt;a href=&#34;https://github.com/adamw/elasticmq&#34;&gt;ElasticMQ&lt;/a&gt;というのを知りました。
 Amazon SQS-compatible interface ということで、Amazon SQSを使ったアプリケーション開発が捗りそうです。
 ちょうど試そうと思った今日(2016/11/23)にVersion 0.11.0になっていました。
 java6以降が入ってれば動くようです。

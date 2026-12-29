@@ -14,8 +14,6 @@ params:
   qiita_id: e04950c8e73d354efbfd
 ---
 
-※こちらの記事は[個人ブログ](https://tech.tsukapah.com/elb-elasticsearch-with-embulk/)に移行しました
-
 ## 前提
 
 Elasticsearch : 5.2.0

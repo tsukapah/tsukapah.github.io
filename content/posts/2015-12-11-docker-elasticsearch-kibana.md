@@ -12,8 +12,6 @@ params:
   qiita_id: 24bab0f5ab9bb4e12309
 ---
 
-※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-elasticsearch-kibana/)に移行しました。
-
 ~~Docker HubにElasticsearchとKibanaの公式イメージがあるのでそれを使ってみました。~~
 [こちら](https://github.com/docker-library/elasticsearch)のREADMEに以下の記載がありました。
 

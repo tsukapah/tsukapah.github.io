@@ -18,8 +18,7 @@
       <link>https://tsukapah.github.io/posts/2017-02-06-elbembulkelasticsearch/</link>
       <pubDate>Mon, 06 Feb 2017 22:07:45 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-02-06-elbembulkelasticsearch/</guid>
-      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/elb-elasticsearch-with-embulk/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
-&lt;h2 id=&#34;前提&#34;&gt;前提&lt;/h2&gt;
+      <description>&lt;h2 id=&#34;前提&#34;&gt;前提&lt;/h2&gt;
 &lt;p&gt;Elasticsearch : 5.2.0
 Embulk : v0.8.16&lt;/p&gt;
 &lt;p&gt;ELBのログについては&lt;a href=&#34;http://docs.aws.amazon.com/ja_jp/elasticloadbalancing/latest/classic/access-log-collection.html&#34;&gt;こちら&lt;/a&gt;を参照&lt;/p&gt;

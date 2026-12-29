@@ -7,8 +7,7 @@
 <meta name="robots" content="index, follow">
 <title>Common Log Formatのdate型ログをEmbulkでElasticsearchにdate型で入れたメモ | tsukapah のブログ</title>
 <meta name="keywords" content="Elasticsearch, Embulk">
-<meta name="description" content="※こちらの記事は個人ブログに移行しました
-なんか苦労したのでメモ。
+<meta name="description" content="なんか苦労したのでメモ。
 読み込むログ
 {&#34;time_local&#34;:&#34;05/Feb/2017:03:38:34 &#43;0900&#34;,&#34;hoge&#34;:&#34;piyo&#34;}
 NginxやApacheでよく見かけるフォーマット。
@@ -79,8 +78,7 @@ Elasticsearch的にUTCで入れたほうが扱いやすいのでtimestamp型で�
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2017-02-07-common-log-formatdateembulkelasticsearchdate/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="Common Log Formatのdate型ログをEmbulkでElasticsearchにdate型で入れたメモ">
-  <meta property="og:description" content="※こちらの記事は個人ブログに移行しました
-なんか苦労したのでメモ。
+  <meta property="og:description" content="なんか苦労したのでメモ。
 読み込むログ {&#34;time_local&#34;:&#34;05/Feb/2017:03:38:34 &#43;0900&#34;,&#34;hoge&#34;:&#34;piyo&#34;} NginxやApacheでよく見かけるフォーマット。
 Embulkの設定 Elasticsearch的にUTCで入れたほうが扱いやすいのでtimestamp型で取り込んでUTCに戻してあげる。">
   <meta property="og:locale" content="ja">
@@ -95,8 +93,7 @@ Embulkの設定 Elasticsearch的にUTCで入れたほうが扱いやすいので
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="Common Log Formatのdate型ログをEmbulkでElasticsearchにdate型で入れたメモ">
-  <meta name="twitter:description" content="※こちらの記事は個人ブログに移行しました
-なんか苦労したのでメモ。
+  <meta name="twitter:description" content="なんか苦労したのでメモ。
 読み込むログ {&#34;time_local&#34;:&#34;05/Feb/2017:03:38:34 &#43;0900&#34;,&#34;hoge&#34;:&#34;piyo&#34;} NginxやApacheでよく見かけるフォーマット。
 Embulkの設定 Elasticsearch的にUTCで入れたほうが扱いやすいのでtimestamp型で取り込んでUTCに戻してあげる。">
 
@@ -127,12 +124,12 @@ Embulkの設定 Elasticsearch的にUTCで入れたほうが扱いやすいので
   "@type": "BlogPosting",
   "headline": "Common Log Formatのdate型ログをEmbulkでElasticsearchにdate型で入れたメモ",
   "name": "Common Log Formatのdate型ログをEmbulkでElasticsearchにdate型で入れたメモ",
-  "description": "※こちらの記事は個人ブログに移行しました\nなんか苦労したのでメモ。\n読み込むログ {\u0026#34;time_local\u0026#34;:\u0026#34;05/Feb/2017:03:38:34 +0900\u0026#34;,\u0026#34;hoge\u0026#34;:\u0026#34;piyo\u0026#34;} NginxやApacheでよく見かけるフォーマット。\nEmbulkの設定 Elasticsearch的にUTCで入れたほうが扱いやすいのでtimestamp型で取り込んでUTCに戻してあげる。\n",
+  "description": "なんか苦労したのでメモ。\n読み込むログ {\u0026#34;time_local\u0026#34;:\u0026#34;05/Feb/2017:03:38:34 +0900\u0026#34;,\u0026#34;hoge\u0026#34;:\u0026#34;piyo\u0026#34;} NginxやApacheでよく見かけるフォーマット。\nEmbulkの設定 Elasticsearch的にUTCで入れたほうが扱いやすいのでtimestamp型で取り込んでUTCに戻してあげる。\n",
   "keywords": [
     "Elasticsearch", "Embulk"
   ],
-  "articleBody": "※こちらの記事は個人ブログに移行しました\nなんか苦労したのでメモ。\n読み込むログ {\"time_local\":\"05/Feb/2017:03:38:34 +0900\",\"hoge\":\"piyo\"} NginxやApacheでよく見かけるフォーマット。\nEmbulkの設定 Elasticsearch的にUTCで入れたほうが扱いやすいのでtimestamp型で取り込んでUTCに戻してあげる。\nin: type: file path_prefix: /path/to/json/ parser: type: jsonl charset: UTF-8 newline: LF columns: - { name: \"time_local\", type: \"timestamp\", format: \"%d/%b/%Y:%T %z\" } - { name: \"hoge\", type: \"string\" } out: type: elasticsearch_ruby cluster_name: elasticsearch mode: normal nodes: - {host: \"es_host\", port: 9200} index: jsonlog index_type: log このEmbulkの定義で読み込むとtime_localの値は以下の感じで出力される。\n2017-02-04 18:38:34 UTC Elasticsearchのインデックステンプレート EmbulkでUTCに戻すのはいいが、このまま突っ込むだけだとElasticsearchはdate型としては受け入れてくれない。 突っ込む前にフォーマットを定義してマッピングしておかないと、文字列としてドキュメントが登録されてしまう。\n{ \"template\": \"jsonlog\", \"mappings\": { \"log\": { \"properties\": { \"time_local\": { \"type\": \"date\", \"format\": \"YYYY-MM-dd HH:mm:ss' UTC'\" }, \"hoge\": { \"type\": \"string\", \"index\": \"not_analyzed\" } } } } } $ curl -XPUT es_host:9200/_template/jsonlog?pretty -d \"$(cat template.json)\" あとは上の設定でEmbulkを使ってbulkインポートしてあげれば時系列データとして意味のあるログになる。\n",
-  "wordCount" : "457",
+  "articleBody": "なんか苦労したのでメモ。\n読み込むログ {\"time_local\":\"05/Feb/2017:03:38:34 +0900\",\"hoge\":\"piyo\"} NginxやApacheでよく見かけるフォーマット。\nEmbulkの設定 Elasticsearch的にUTCで入れたほうが扱いやすいのでtimestamp型で取り込んでUTCに戻してあげる。\nin: type: file path_prefix: /path/to/json/ parser: type: jsonl charset: UTF-8 newline: LF columns: - { name: \"time_local\", type: \"timestamp\", format: \"%d/%b/%Y:%T %z\" } - { name: \"hoge\", type: \"string\" } out: type: elasticsearch_ruby cluster_name: elasticsearch mode: normal nodes: - {host: \"es_host\", port: 9200} index: jsonlog index_type: log このEmbulkの定義で読み込むとtime_localの値は以下の感じで出力される。\n2017-02-04 18:38:34 UTC Elasticsearchのインデックステンプレート EmbulkでUTCに戻すのはいいが、このまま突っ込むだけだとElasticsearchはdate型としては受け入れてくれない。 突っ込む前にフォーマットを定義してマッピングしておかないと、文字列としてドキュメントが登録されてしまう。\n{ \"template\": \"jsonlog\", \"mappings\": { \"log\": { \"properties\": { \"time_local\": { \"type\": \"date\", \"format\": \"YYYY-MM-dd HH:mm:ss' UTC'\" }, \"hoge\": { \"type\": \"string\", \"index\": \"not_analyzed\" } } } } } $ curl -XPUT es_host:9200/_template/jsonlog?pretty -d \"$(cat template.json)\" あとは上の設定でEmbulkを使ってbulkインポートしてあげれば時系列データとして意味のあるログになる。\n",
+  "wordCount" : "437",
   "inLanguage": "ja",
   "image": "https://tsukapah.github.io/og-image.png","datePublished": "2017-02-07T21:53:46+09:00",
   "dateModified": "2022-04-21T17:18:34+09:00",
@@ -232,8 +229,7 @@ Embulkの設定 Elasticsearch的にUTCで入れたほうが扱いやすいので
     </details>
 </div>
 
-  <div class="post-content"><p>※こちらの記事は<a href="https://tech.tsukapah.com/common-log-format-elasticsearch-embulk/">個人ブログ</a>に移行しました</p>
-<p>なんか苦労したのでメモ。</p>
+  <div class="post-content"><p>なんか苦労したのでメモ。</p>
 <h2 id="読み込むログ">読み込むログ<a hidden class="anchor" aria-hidden="true" href="#読み込むログ">#</a></h2>
 <div class="code-block" data-title="log.json"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span><span class="nt">&#34;time_local&#34;</span><span class="p">:</span><span class="s2">&#34;05/Feb/2017:03:38:34 +0900&#34;</span><span class="p">,</span><span class="nt">&#34;hoge&#34;</span><span class="p">:</span><span class="s2">&#34;piyo&#34;</span><span class="p">}</span></span></span></code></pre></div></div>
 <p>NginxやApacheでよく見かけるフォーマット。</p>

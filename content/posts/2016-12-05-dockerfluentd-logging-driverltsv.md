@@ -12,8 +12,6 @@ params:
   qiita_id: 7ebefb525a06aae61171
 ---
 
-※当記事は[個人ブログ](https://tech.tsukapah.com/docker-fluentd-logging-driver/)に移行しました
-
 Docker 1.8からは[Fluentd logging driver](https://docs.docker.com/engine/admin/logging/fluentd/)が実装されているのでFluentdでログをゴニョゴニョするのが簡単にできます。jsonの`log`要素がソースコンテナのログになるようです。
 そして、話は変わりますがNginxのアクセスログフォーマットをLTSVにしている人は結構多いのではないかと思います。
 Fluentd logging driver経由で受け取ったjsonの1オブジェクトに入れられたLTSVのログをFluentdでパースして取り扱いがしやすいようにアウトプットしてみようと思います。
