@@ -20,7 +20,7 @@ Credentialがconfigureもしくは環境変数に設定されてること
 ※ --profile使ってもいいです">
 <meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2015-07-22-aws-clis3/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.101e4754b3907455e2c1e3bb4b27f976ec5681d45ad6929385fdb80be068a795.css" integrity="sha256-EB5HVLOQdFXiweO7Syf5duxWgdRa1pKThf24C&#43;Bop5U=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -93,7 +93,7 @@ Credentialがconfigureもしくは環境変数に設定されてること ※ --
     <meta property="article:modified_time" content="2022-04-04T13:54:55+09:00">
     <meta property="article:tag" content="AWS">
     <meta property="article:tag" content="S3">
-    <meta property="article:tag" content="Aws-Cli">
+    <meta property="article:tag" content="aws-cli">
       <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -112,7 +112,7 @@ Credentialがconfigureもしくは環境変数に設定されてること ※ --
     {
       "@type": "ListItem",
       "position":  1 ,
-      "name": "Posts",
+      "name": "posts",
       "item": "https://tsukapah.github.io/posts/"
     }, 
     {
@@ -342,7 +342,7 @@ Credentialがconfigureもしくは環境変数に設定されてること ※ --
     <ul class="post-tags">
       <li><a href="https://tsukapah.github.io/tags/aws/">AWS</a></li>
       <li><a href="https://tsukapah.github.io/tags/s3/">S3</a></li>
-      <li><a href="https://tsukapah.github.io/tags/aws-cli/">Aws-Cli</a></li>
+      <li><a href="https://tsukapah.github.io/tags/aws-cli/">aws-cli</a></li>
     </ul>
 <nav class="paginav">
   <a class="prev" href="https://tsukapah.github.io/posts/2015-07-30-cloudformations3/">
@@ -375,6 +375,17 @@ Credentialがconfigureもしくは環境変数に設定されてること ※ --
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+<script>
+    (function () {
+        const nav = document.querySelector('.paginav');
+        const top = document.getElementById('top-link');
+        if (!nav || !top || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(function (entries) {
+            top.classList.toggle('is-hidden', entries[entries.length - 1].isIntersecting);
+        }).observe(nav);
+    })();
+</script>
+
 
 <script>
     let menu = document.getElementById('menu');

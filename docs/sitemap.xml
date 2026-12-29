@@ -2,12 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://tsukapah.github.io/tags/cd/</loc>
-    <lastmod>2020-01-03T00:52:03+09:00</lastmod>
-  </url><url>
-    <loc>https://tsukapah.github.io/tags/ci/</loc>
-    <lastmod>2020-01-03T00:52:03+09:00</lastmod>
-  </url><url>
     <loc>https://tsukapah.github.io/posts/2019-12-16-cicd/</loc>
     <lastmod>2020-01-03T00:52:03+09:00</lastmod>
   </url><url>
@@ -47,9 +41,6 @@
     <loc>https://tsukapah.github.io/posts/2018-03-05-bitbucket-pilelinesdeployments/</loc>
     <lastmod>2018-03-05T17:25:53+09:00</lastmod>
   </url><url>
-    <loc>https://tsukapah.github.io/tags/bitbucketpipelines/</loc>
-    <lastmod>2018-03-05T17:25:53+09:00</lastmod>
-  </url><url>
     <loc>https://tsukapah.github.io/tags/cloudfront/</loc>
     <lastmod>2022-04-17T22:57:53+09:00</lastmod>
   </url><url>
@@ -77,9 +68,6 @@
     <loc>https://tsukapah.github.io/tags/bash/</loc>
     <lastmod>2022-04-11T22:44:51+09:00</lastmod>
   </url><url>
-    <loc>https://tsukapah.github.io/tags/brew/</loc>
-    <lastmod>2017-08-14T15:39:37+09:00</lastmod>
-  </url><url>
     <loc>https://tsukapah.github.io/tags/homebrew/</loc>
     <lastmod>2017-08-14T15:39:37+09:00</lastmod>
   </url><url>
@@ -91,9 +79,6 @@
   </url><url>
     <loc>https://tsukapah.github.io/tags/pyenv/</loc>
     <lastmod>2017-08-14T15:39:37+09:00</lastmod>
-  </url><url>
-    <loc>https://tsukapah.github.io/tags/docker-machine/</loc>
-    <lastmod>2022-04-30T23:55:58+09:00</lastmod>
   </url><url>
     <loc>https://tsukapah.github.io/posts/2017-06-05-elasitcsearchreindex-api/</loc>
     <lastmod>2017-12-28T16:02:44+09:00</lastmod>
@@ -139,9 +124,6 @@
   </url><url>
     <loc>https://tsukapah.github.io/tags/grafana/</loc>
     <lastmod>2022-04-18T23:26:29+09:00</lastmod>
-  </url><url>
-    <loc>https://tsukapah.github.io/tags/docker-compose/</loc>
-    <lastmod>2022-04-17T23:07:53+09:00</lastmod>
   </url><url>
     <loc>https://tsukapah.github.io/posts/2016-12-12-docker/</loc>
     <lastmod>2022-04-17T23:07:53+09:00</lastmod>
@@ -194,25 +176,16 @@
     <loc>https://tsukapah.github.io/posts/2016-07-05-codedeploy/</loc>
     <lastmod>2022-04-10T17:55:53+09:00</lastmod>
   </url><url>
-    <loc>https://tsukapah.github.io/tags/limit/</loc>
-    <lastmod>2022-04-10T17:55:53+09:00</lastmod>
-  </url><url>
     <loc>https://tsukapah.github.io/tags/cloudformation/</loc>
     <lastmod>2022-04-10T17:46:13+09:00</lastmod>
   </url><url>
     <loc>https://tsukapah.github.io/posts/2016-06-07-cloudformationcodedeploy/</loc>
     <lastmod>2022-04-10T17:46:13+09:00</lastmod>
   </url><url>
-    <loc>https://tsukapah.github.io/tags/centos6/</loc>
-    <lastmod>2016-05-16T11:14:32+09:00</lastmod>
-  </url><url>
     <loc>https://tsukapah.github.io/posts/2016-05-12-nifty-cloudvm/</loc>
     <lastmod>2016-05-16T11:14:32+09:00</lastmod>
   </url><url>
     <loc>https://tsukapah.github.io/tags/niftycloud/</loc>
-    <lastmod>2016-05-16T11:14:32+09:00</lastmod>
-  </url><url>
-    <loc>https://tsukapah.github.io/tags/vm%E3%82%A4%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%88/</loc>
     <lastmod>2016-05-16T11:14:32+09:00</lastmod>
   </url><url>
     <loc>https://tsukapah.github.io/posts/2016-05-09-nifty-cloudweb/</loc>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Pyenv on tsukapah のブログ</title>
+    <title>pyenv on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/pyenv/</link>
-    <description>Recent content in Pyenv on tsukapah のブログ</description>
+    <description>Recent content in pyenv on tsukapah のブログ</description>
     <image>
       <title>tsukapah のブログ</title>
       <url>https://tsukapah.github.io/og-image.png</url>

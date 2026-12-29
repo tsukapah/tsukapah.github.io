@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>Docker&#43;Grafanaでアカウントを横断してCloudWatchを可視化する | tsukapah のブログ</title>
-<meta name="keywords" content="AWS, CloudWatch, Docker, aws-cli, grafana">
+<meta name="keywords" content="AWS, CloudWatch, Docker, aws-cli, Grafana">
 <meta name="description" content="ちょっとしたモニタリングだったらCloudWatchでも十分。
 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。
 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。">
 <meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2017-01-24-dockergrafanacloudwatch/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.101e4754b3907455e2c1e3bb4b27f976ec5681d45ad6929385fdb80be068a795.css" integrity="sha256-EB5HVLOQdFXiweO7Syf5duxWgdRa1pKThf24C&#43;Bop5U=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -84,7 +84,7 @@
     <meta property="article:tag" content="AWS">
     <meta property="article:tag" content="CloudWatch">
     <meta property="article:tag" content="Docker">
-    <meta property="article:tag" content="Aws-Cli">
+    <meta property="article:tag" content="aws-cli">
     <meta property="article:tag" content="Grafana">
       <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
@@ -102,7 +102,7 @@
     {
       "@type": "ListItem",
       "position":  1 ,
-      "name": "Posts",
+      "name": "posts",
       "item": "https://tsukapah.github.io/posts/"
     }, 
     {
@@ -122,7 +122,7 @@
   "name": "Docker\u002bGrafanaでアカウントを横断してCloudWatchを可視化する",
   "description": "ちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。\n",
   "keywords": [
-    "AWS", "CloudWatch", "Docker", "aws-cli", "grafana"
+    "AWS", "CloudWatch", "Docker", "aws-cli", "Grafana"
   ],
   "articleBody": "ちょっとしたモニタリングだったらCloudWatchでも十分。 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。\n必要なもの AWSのIAM User aws-cli Docker for Mac(Docker Machineでも可) credentialsの登録 自分が普段使っているMacでは、aws-cliを使ってprofileをいくつも登録してある。 登録するときはこんな感じ。 profile名は適宜変更すること。 すでに作成済みの場合は実施不要。\n$ aws configure --profile hogehoge AWS Access Key ID [None]: aaaaa AWS Secret Access Key [None]: bbbbb Default region name [None]: Default output format [None]: すると、以下の感じで必要な情報が登録されているはず。\n$ cat ~/.aws/credentials [hogehoge] aws_access_key_id = aaaaa aws_secret_access_key = bbbbb credentialの取り扱いには気をつけること！\nDockerでGrafanaを起動 上記で作成したcredentialsを-vオプションでGrafanaコンテナに渡す。 公式イメージあるので捗る。 Grafanaは3000ポートでListenしているのでそれもあわせてマッピング。\n$ docker run -d -p 3000:3000 -v ~/.aws/credentials:/usr/share/grafana/.aws/credentials --name grafana grafana/grafana 3d7de10094f1d84dbedd8a77fb55ef5c997ccdde31722a114bcd25388b1a8b3d 起動した。\nGrafanaにデータを追加 接続してみる。\n$ open http://localhost:3000 デフォルトのログインID/PWはadmin/admin。 ログインするとこんな感じ。 なんか前見たときよりUIがよくなってるかも。 ちょっと目立つ感じになってるAdd data sourceボタンを押す。\nこんな画面になる。 Nameには任意のData Sourceの名前をつけてる。 TypeのプルダウンからCloudWatchを選択。 Auth ProviderはCredentials file以外にもAccess \u0026 secret keyやARNが選択できるが、変更せずにCredentials fileを指定する。 Default Regionは適宜選択すること。 Custom Metrics namespaceはなにかあれば入力するが、とりあえず空のままでOK。 左下のAddボタンを押して、Successと表示されれば登録できてるっぽい。\nこんな感じで登録できた。\nあとはdashboardでポチポチグラフを追加していい感じの画面を作ればOK。 Dockerで起動しているのでこのままだとデータの永続化とかはできてないけど、とりあえず簡単に起動できて便利。\n",
   "wordCount" : "940",
@@ -291,7 +291,7 @@ Custom Metrics namespaceはなにかあれば入力するが、とりあえず�
       <li><a href="https://tsukapah.github.io/tags/aws/">AWS</a></li>
       <li><a href="https://tsukapah.github.io/tags/cloudwatch/">CloudWatch</a></li>
       <li><a href="https://tsukapah.github.io/tags/docker/">Docker</a></li>
-      <li><a href="https://tsukapah.github.io/tags/aws-cli/">Aws-Cli</a></li>
+      <li><a href="https://tsukapah.github.io/tags/aws-cli/">aws-cli</a></li>
       <li><a href="https://tsukapah.github.io/tags/grafana/">Grafana</a></li>
     </ul>
 <nav class="paginav">
@@ -325,6 +325,17 @@ Custom Metrics namespaceはなにかあれば入力するが、とりあえず�
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+<script>
+    (function () {
+        const nav = document.querySelector('.paginav');
+        const top = document.getElementById('top-link');
+        if (!nav || !top || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(function (entries) {
+            top.classList.toggle('is-hidden', entries[entries.length - 1].isIntersecting);
+        }).observe(nav);
+    })();
+</script>
+
 
 <script>
     let menu = document.getElementById('menu');

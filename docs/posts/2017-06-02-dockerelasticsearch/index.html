@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>Dockerを使用した複数ホストでのElasticsearchクラスタの構築検証 | tsukapah のブログ</title>
-<meta name="keywords" content="Elasticsearch, Docker, docker-machine">
+<meta name="keywords" content="Elasticsearch, Docker">
 <meta name="description" content="Elasticsearchは公式でコンテナイメージを提供してくれているのでそれを利用してクラスタを組みたいと思います。
 ドキュメントにはdocker-compose.ymlも公開されていますが、docker-composeということはコンテナホストはひとつになるから可用性的にNGだなー、と感じました。(Swarm modeとか使うと解決できるのかな？)
 コンテナホストは複数台に分散したいと考えたので、検証してみました。">
 <meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2017-06-02-dockerelasticsearch/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.101e4754b3907455e2c1e3bb4b27f976ec5681d45ad6929385fdb80be068a795.css" integrity="sha256-EB5HVLOQdFXiweO7Syf5duxWgdRa1pKThf24C&#43;Bop5U=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -83,7 +83,6 @@
     <meta property="article:modified_time" content="2022-04-30T23:55:58+09:00">
     <meta property="article:tag" content="Elasticsearch">
     <meta property="article:tag" content="Docker">
-    <meta property="article:tag" content="Docker-Machine">
       <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -100,7 +99,7 @@
     {
       "@type": "ListItem",
       "position":  1 ,
-      "name": "Posts",
+      "name": "posts",
       "item": "https://tsukapah.github.io/posts/"
     }, 
     {
@@ -120,7 +119,7 @@
   "name": "Dockerを使用した複数ホストでのElasticsearchクラスタの構築検証",
   "description": "Elasticsearchは公式でコンテナイメージを提供してくれているのでそれを利用してクラスタを組みたいと思います。 ドキュメントにはdocker-compose.ymlも公開されていますが、docker-composeということはコンテナホストはひとつになるから可用性的にNGだなー、と感じました。(Swarm modeとか使うと解決できるのかな？) コンテナホストは複数台に分散したいと考えたので、検証してみました。\n",
   "keywords": [
-    "Elasticsearch", "Docker", "docker-machine"
+    "Elasticsearch", "Docker"
   ],
   "articleBody": "Elasticsearchは公式でコンテナイメージを提供してくれているのでそれを利用してクラスタを組みたいと思います。 ドキュメントにはdocker-compose.ymlも公開されていますが、docker-composeということはコンテナホストはひとつになるから可用性的にNGだなー、と感じました。(Swarm modeとか使うと解決できるのかな？) コンテナホストは複数台に分散したいと考えたので、検証してみました。\n検証環境 Mac OS X El Capitan(10.11.6) docker-machine version 0.10.0, build 76ed2a6 VirtualBox 5.1.14 r112924 (Qt5.6.2) ポイント docker-machineを利用してVirtualBox上に3つのコンテナホストを起動 各コンテナホストに公式のコンテナイメージをデプロイ Dockerのネットワークドライバはhostモードを利用する 検証手順 コンテナホストの準備 コンテナホストの作成 VirtualBox上にコンテナホストを3つ起動します。\n$ docker-machine create --driver virtualbox elasticsearch1 $ docker-machine create --driver virtualbox elasticsearch2 $ docker-machine create --driver virtualbox elasticsearch3 コンテナホストのメモリマップ上限の引き上げ 公式にも書いてある通り、設定しないとコンテナが起動しない(開発者モードなら起動するかも)ので設定します。\n$ docker-machine ssh elasticsearch1 sudo sysctl -w vm.max_map_count=262144 $ docker-machine ssh elasticsearch2 sudo sysctl -w vm.max_map_count=262144 $ docker-machine ssh elasticsearch3 sudo sysctl -w vm.max_map_count=262144 Elaticsearchの起動〜動作確認 Elasticsearchコンテナの起動 Elasticが独自に公開しているコンテナレジストリよりイメージを取得して起動します。 環境変数(-e)でパラメータを渡すとElasticsearchの設定を上書きできるのでいきなり起動できます。 検証で渡したパラメータは以下の通り。\n環境変数名 パラメータに渡す値 説明 network.host _eth1:ipv4_ hostモードでコンテナを起動するとホストのNICが全部マッピングされますが、このオプションを指定しないとElasticsearchはeth0のIPアドレスをデフォルトで指定するようです。\neth0のIPアドレスはプライベートなIPアドレスが割り当てられていて外部と通信できないのでeth1を明示しています。 discovery.zen.ping.unicast.hosts 自分自身以外のコンテナホストのIPアドレスをカンマ区切り クラスタに参加させるホストを明示します。 discovery.zen.minimum_master_nodes 2 ノード数/2+1を設定するようドキュメントにも記載されているので従います。 xpack.security.enabled false 今回の検証には不要なのでX-PackのSecurityを無効化します。 xpack.monitoring.enabled false 今回の検証には不要なのでX-PackのMonitoringを無効化します。 xpack.watcher.enabled false 今回の検証には不要なのでX-PackのWatcherを無効化します。 xpack.graph.enabled false 今回の検証には不要なのでX-PackのGraphを無効化します。 xpack.ml.enabled false 今回の検証には不要なのでX-PackのMachine Learningを無効化します。 ES_JAVA_OPTS -Xms512m -Xmx512m Elasticsearchが使用するjavaのヒープサイズを指定します。\nコンテナホストのメモリを増やすという方法もありますが、3台も2GB以上のホストを起動したらこのMacがゲロ重になるのでこうしました。 その他にコンテナに渡したオプションは以下の通り\nオプション 説明 -d デタッチドモードでコンテナを起動。\n説明はいらないですよね？ –network=“host” コンテナのネットワークモードをhostに設定します。\nコンテナホストのネットワークインターフェースがそのままコンテナ上でも利用されます。 -p 9200:9200 Elasticsearchのサービスポートを公開します。\n-P(大文字)でもよかったかも。 -p 9300:9300 Elasticsearchがノード間のコミュニケーションで使用するポートを公開します。\n-P(大文字)でもよかったかも。 $ eval $(docker-machine env elasticsearch1) $ docker run -d \\ -e \"network.host=_eth1:ipv4_\" \\ -e \"discovery.zen.ping.unicast.hosts=$(docker-machine ip elasticsearch2),$(docker-machine ip elasticsearch3)\" \\ -e \"discovery.zen.minimum_master_nodes=2\" \\ -e \"xpack.security.enabled=false\" \\ -e \"xpack.monitoring.enabled=false\" \\ -e \"xpack.watcher.enabled=false\" \\ -e \"xpack.graph.enabled=false\" \\ -e \"xpack.ml.enabled=false\" \\ -e \"ES_JAVA_OPTS=-Xms512m -Xmx512m\" \\ --network=\"host\" \\ -p 9200:9200 \\ -p 9300:9300 \\ docker.elastic.co/elasticsearch/elasticsearch:5.4.0 $ eval $(docker-machine env elasticsearch2) $ docker run -d \\ -e \"network.host=_eth1:ipv4_\" \\ -e \"discovery.zen.ping.unicast.hosts=$(docker-machine ip elasticsearch1),$(docker-machine ip elasticsearch3)\" \\ -e \"discovery.zen.minimum_master_nodes=2\" \\ -e \"xpack.security.enabled=false\" \\ -e \"xpack.monitoring.enabled=false\" \\ -e \"xpack.watcher.enabled=false\" \\ -e \"xpack.graph.enabled=false\" \\ -e \"xpack.ml.enabled=false\" \\ -e \"ES_JAVA_OPTS=-Xms512m -Xmx512m\" \\ --network=\"host\" \\ -p 9200:9200 \\ -p 9300:9300 \\ docker.elastic.co/elasticsearch/elasticsearch:5.4.0 $ eval $(docker-machine env elasticsearch3) $ docker run -d \\ -e \"network.host=_eth1:ipv4_\" \\ -e \"discovery.zen.ping.unicast.hosts=$(docker-machine ip elasticsearch1),$(docker-machine ip elasticsearch2)\" \\ -e \"discovery.zen.minimum_master_nodes=2\" \\ -e \"xpack.security.enabled=false\" \\ -e \"xpack.monitoring.enabled=false\" \\ -e \"xpack.watcher.enabled=false\" \\ -e \"xpack.graph.enabled=false\" \\ -e \"xpack.ml.enabled=false\" \\ -e \"ES_JAVA_OPTS=-Xms512m -Xmx512m\" \\ --network=\"host\" \\ -p 9200:9200 \\ -p 9300:9300 \\ docker.elastic.co/elasticsearch/elasticsearch:5.4.0 Clusterのステータスを確認する 3台起動したのでクラスタのステータスを確認してみます。\n$ curl $(docker-machine ip elasticsearch1):9200/_cat/health?v epoch timestamp cluster status node.total node.data shards pri relo init unassign pending_tasks max_task_wait_time active_shards_percent 1496326996 14:23:16 docker-cluster green 3 3 0 0 0 0 0 0 - 100.0% $ curl $(docker-machine ip elasticsearch1):9200/_cluster/health?pretty { \"cluster_name\" : \"docker-cluster\", \"status\" : \"green\", \"timed_out\" : false, \"number_of_nodes\" : 3, \"number_of_data_nodes\" : 3, \"active_primary_shards\" : 0, \"active_shards\" : 0, \"relocating_shards\" : 0, \"initializing_shards\" : 0, \"unassigned_shards\" : 0, \"delayed_unassigned_shards\" : 0, \"number_of_pending_tasks\" : 0, \"number_of_in_flight_fetch\" : 0, \"task_max_waiting_in_queue_millis\" : 0, \"active_shards_percent_as_number\" : 100.0 } 以下の点が確認できればよいと思います。\nstatusがgreen ノードの数が3 データノードの数が3 インデックスを作って確認してみる クラスタが組めてそうなのでインデックスを作ってみます。\n$ curl -XPUT $(docker-machine ip elasticsearch1):9200/test?pretty { \"acknowledged\" : true, \"shards_acknowledged\" : true } クラスタなので、どのIPアドレスに問い合わせても上記で作成したインデックスができていれば問題ないでしょう。 確認してみます。\n$ curl $(docker-machine ip elasticsearch1):9200/_cat/indices?v health status index uuid pri rep docs.count docs.deleted store.size pri.store.size green open test 0iOZud02QHqPMkcDemgdWg 5 1 0 0 1.2kb 650b 1台目はできてます。ここはインデックスを作ったときに指定したホストなので当然ですね。\n$ curl $(docker-machine ip elasticsearch2):9200/_cat/indices?v health status index uuid pri rep docs.count docs.deleted store.size pri.store.size green open test 0iOZud02QHqPMkcDemgdWg 5 1 0 0 1.2kb 650b 2台目でもできてますね。順調。\n$ curl $(docker-machine ip elasticsearch3):9200/_cat/indices?v health status index uuid pri rep docs.count docs.deleted store.size pri.store.size green open test 0iOZud02QHqPMkcDemgdWg 5 1 0 0 1.2kb 650b 3台目にもありました。バッチリ。\nまとめ 以上で複数ホストにまたがった可用性のあるElasticsearchクラスタをコンテナで起動することができました。 このあとはcloud-awsプラグインを使用してEC2上にデプロイする方法などを検証してみようかなーと思っています。(コンテナでもできるのかな？) Amazon Elasticsearch ServiceはVPCに対応してないのが残念ですよね。 1\nお気づきの点とかあれば優しくご指摘頂ければと思います。\nサポートしましたね ↩︎\n",
   "wordCount" : "2257",
@@ -476,7 +475,6 @@
     <ul class="post-tags">
       <li><a href="https://tsukapah.github.io/tags/elasticsearch/">Elasticsearch</a></li>
       <li><a href="https://tsukapah.github.io/tags/docker/">Docker</a></li>
-      <li><a href="https://tsukapah.github.io/tags/docker-machine/">Docker-Machine</a></li>
     </ul>
 <nav class="paginav">
   <a class="prev" href="https://tsukapah.github.io/posts/2017-06-02-elasticsearch/">
@@ -509,6 +507,17 @@
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+<script>
+    (function () {
+        const nav = document.querySelector('.paginav');
+        const top = document.getElementById('top-link');
+        if (!nav || !top || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(function (entries) {
+            top.classList.toggle('is-hidden', entries[entries.length - 1].isIntersecting);
+        }).observe(nav);
+    })();
+</script>
+
 
 <script>
     let menu = document.getElementById('menu');

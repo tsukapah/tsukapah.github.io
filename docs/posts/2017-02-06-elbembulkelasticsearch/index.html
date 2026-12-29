@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>ELBのログをEmbulkでElasticsearchに入れたメモ | tsukapah のブログ</title>
-<meta name="keywords" content="AWS, S3, elb, Elasticsearch, Embulk">
+<meta name="keywords" content="AWS, S3, ELB, Elasticsearch, Embulk">
 <meta name="description" content="前提
 Elasticsearch : 5.2.0
 Embulk : v0.8.16
@@ -81,7 +81,7 @@ Elasticsearchにインデックステンプレートを登録する
 &lt;es_host&gt;は適宜自分の環境に合わせること">
 <meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2017-02-06-elbembulkelasticsearch/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.101e4754b3907455e2c1e3bb4b27f976ec5681d45ad6929385fdb80be068a795.css" integrity="sha256-EB5HVLOQdFXiweO7Syf5duxWgdRa1pKThf24C&#43;Bop5U=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -155,7 +155,7 @@ Elasticsearch Mapping Elasticsearchのインデックステンプレートを定
     <meta property="article:modified_time" content="2022-04-21T17:13:35+09:00">
     <meta property="article:tag" content="AWS">
     <meta property="article:tag" content="S3">
-    <meta property="article:tag" content="Elb">
+    <meta property="article:tag" content="ELB">
     <meta property="article:tag" content="Elasticsearch">
     <meta property="article:tag" content="Embulk">
       <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
@@ -177,7 +177,7 @@ Elasticsearch Mapping Elasticsearchのインデックステンプレートを定
     {
       "@type": "ListItem",
       "position":  1 ,
-      "name": "Posts",
+      "name": "posts",
       "item": "https://tsukapah.github.io/posts/"
     }, 
     {
@@ -197,7 +197,7 @@ Elasticsearch Mapping Elasticsearchのインデックステンプレートを定
   "name": "ELBのログをEmbulkでElasticsearchに入れたメモ",
   "description": "前提 Elasticsearch : 5.2.0 Embulk : v0.8.16\nELBのログについてはこちらを参照\nElasticsearch Mapping Elasticsearchのインデックステンプレートを定義する 以下をelblog.jsonとして保存\n{ \u0026#34;template\u0026#34;: \u0026#34;elblog\u0026#34;, \u0026#34;mappings\u0026#34;: { \u0026#34;log\u0026#34;: { \u0026#34;properties\u0026#34;: { \u0026#34;timestamp\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;date\u0026#34; }, \u0026#34;elb\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;string\u0026#34;, \u0026#34;index\u0026#34;: \u0026#34;not_analyzed\u0026#34; }, \u0026#34;client_port\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;string\u0026#34;, \u0026#34;index\u0026#34;: \u0026#34;not_analyzed\u0026#34; }, \u0026#34;backend_port\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;string\u0026#34;, \u0026#34;index\u0026#34;: \u0026#34;not_analyzed\u0026#34; }, \u0026#34;request_processing_time\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;float\u0026#34; }, \u0026#34;backend_processing_time\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;float\u0026#34; }, \u0026#34;response_processing_time\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;float\u0026#34; }, \u0026#34;elb_status_code\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;string\u0026#34;, \u0026#34;index\u0026#34;: \u0026#34;not_analyzed\u0026#34; }, \u0026#34;backend_status_code\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;string\u0026#34;, \u0026#34;index\u0026#34;: \u0026#34;not_analyzed\u0026#34; }, \u0026#34;received_bytes\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;long\u0026#34; }, \u0026#34;sent_bytes\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;long\u0026#34; }, \u0026#34;request\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;string\u0026#34;, \u0026#34;index\u0026#34;: \u0026#34;not_analyzed\u0026#34; }, \u0026#34;user_agent\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;string\u0026#34;, \u0026#34;index\u0026#34;: \u0026#34;not_analyzed\u0026#34; }, \u0026#34;ssl_cipher\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;string\u0026#34;, \u0026#34;index\u0026#34;: \u0026#34;not_analyzed\u0026#34; }, \u0026#34;ssl_protocol\u0026#34;: { \u0026#34;type\u0026#34;: \u0026#34;string\u0026#34;, \u0026#34;index\u0026#34;: \u0026#34;not_analyzed\u0026#34; } } } } } Elasticsearchにインデックステンプレートを登録する \u0026lt;es_host\u0026gt;は適宜自分の環境に合わせること\n",
   "keywords": [
-    "AWS", "S3", "elb", "Elasticsearch", "Embulk"
+    "AWS", "S3", "ELB", "Elasticsearch", "Embulk"
   ],
   "articleBody": "前提 Elasticsearch : 5.2.0 Embulk : v0.8.16\nELBのログについてはこちらを参照\nElasticsearch Mapping Elasticsearchのインデックステンプレートを定義する 以下をelblog.jsonとして保存\n{ \"template\": \"elblog\", \"mappings\": { \"log\": { \"properties\": { \"timestamp\": { \"type\": \"date\" }, \"elb\": { \"type\": \"string\", \"index\": \"not_analyzed\" }, \"client_port\": { \"type\": \"string\", \"index\": \"not_analyzed\" }, \"backend_port\": { \"type\": \"string\", \"index\": \"not_analyzed\" }, \"request_processing_time\": { \"type\": \"float\" }, \"backend_processing_time\": { \"type\": \"float\" }, \"response_processing_time\": { \"type\": \"float\" }, \"elb_status_code\": { \"type\": \"string\", \"index\": \"not_analyzed\" }, \"backend_status_code\": { \"type\": \"string\", \"index\": \"not_analyzed\" }, \"received_bytes\": { \"type\": \"long\" }, \"sent_bytes\": { \"type\": \"long\" }, \"request\": { \"type\": \"string\", \"index\": \"not_analyzed\" }, \"user_agent\": { \"type\": \"string\", \"index\": \"not_analyzed\" }, \"ssl_cipher\": { \"type\": \"string\", \"index\": \"not_analyzed\" }, \"ssl_protocol\": { \"type\": \"string\", \"index\": \"not_analyzed\" } } } } } Elasticsearchにインデックステンプレートを登録する は適宜自分の環境に合わせること\n$ curl -XPUT :9200/_template/elblog -d \"$(cat elblog.json)\" Embulkでデータの投入 Embulkのプラグイン導入 $ embulk gem install embulk-input-s3 $ embulk gem install embulk-output-elasticsearch_ruby Embulkの設定ファイル作成 以下をconfig.ymlとして保存 などは適宜自分の環境に合わせること\nin: type: s3 bucket: path_prefix: hogehoge/AWSLogs/123456789012/elasticloadbalancing/ap-northeast-1/2017/02/05/ endpoint: s3-ap-northeast-1.amazonaws.com access_key_id: HOGEHOGEHOGEHOGE secret_access_key: HOGEHOGEHOGEHOGE parser: charset: UTF-8 newline: LF type: csv delimiter: ' ' quote: '' escape: '' trim_if_not_quoted: false skip_header_lines: 0 allow_extra_columns: true allow_optional_columns: false columns: - name: timestamp type: string - name: elb type: string - name: client_port type: string - name: backend_port type: string - name: request_processing_time type: double - name: backend_processing_time type: double - name: response_processing_time type: double - name: elb_status_code type: string - name: backend_status_code type: string - name: received_bytes type: double - name: sent_bytes type: double - name: request type: string - name: user_agent type: string - name: ssl_cipher type: string - name: ssl_protocol type: string out: type: elasticsearch_ruby mode: normal nodes: - {host: \"\", port: 9200} index: elb_log index_type: log データの投入 $ embulk run ./config.yml ",
   "wordCount" : "493",
@@ -461,7 +461,7 @@ Embulk : v0.8.16</p>
     <ul class="post-tags">
       <li><a href="https://tsukapah.github.io/tags/aws/">AWS</a></li>
       <li><a href="https://tsukapah.github.io/tags/s3/">S3</a></li>
-      <li><a href="https://tsukapah.github.io/tags/elb/">Elb</a></li>
+      <li><a href="https://tsukapah.github.io/tags/elb/">ELB</a></li>
       <li><a href="https://tsukapah.github.io/tags/elasticsearch/">Elasticsearch</a></li>
       <li><a href="https://tsukapah.github.io/tags/embulk/">Embulk</a></li>
     </ul>
@@ -496,6 +496,17 @@ Embulk : v0.8.16</p>
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+<script>
+    (function () {
+        const nav = document.querySelector('.paginav');
+        const top = document.getElementById('top-link');
+        if (!nav || !top || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(function (entries) {
+            top.classList.toggle('is-hidden', entries[entries.length - 1].isIntersecting);
+        }).observe(nav);
+    })();
+</script>
+
 
 <script>
     let menu = document.getElementById('menu');
