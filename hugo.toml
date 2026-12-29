@@ -8,13 +8,15 @@ publishDir = 'docs'
 hasCJKLanguage = true
 enableRobotsTXT = true
 enableEmoji = true
+# タグ名の大文字・小文字を書いたとおりに表示する
+capitalizeListTitles = false
 
 [outputs]
 # JSON はサイト内検索で使う
 home = ['HTML', 'RSS', 'JSON']
 
 [params]
-description = 'AWS、Docker、Elasticsearchなどを扱う、tsukapahの技術ブログです。'
+description = 'AWSやDocker、Elasticsearchなど、インフラとクラウドの話を中心に書いているtsukapahの技術ブログです。'
 author = 'tsukapah'
 hideAuthor = true
 DateFormat = '2006年1月2日'
@@ -24,8 +26,8 @@ ShowCodeCopyButtons = true
 ShowPostNavLinks = true
 
 [params.homeInfoParams]
-Title = 'tsukapah のブログ'
-Content = 'AWS、Docker、Elasticsearchなどを扱う技術ブログです。'
+Title = 'インフラとクラウドの技術ブログ'
+Content = 'AWSやDocker、Elasticsearchを中心に、構築や運用で試したことを書いています。'
 
 # 検索語を含む記事だけを、出現位置に関係なく表示する
 [params.fuseOpts]

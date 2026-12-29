@@ -84,3 +84,104 @@
         font-size: 16px;
     }
 }
+
+/* コピーボタンを常に表示する */
+.copy-code {
+    display: block;
+    line-height: 24px;
+    padding: 0 8px;
+}
+
+.code-block[data-title] .copy-code {
+    top: -28px;
+    right: 0;
+}
+
+.code-block:not([data-title]) .highlight pre code {
+    padding-inline-end: 72px;
+}
+
+.top-link.is-hidden {
+    display: none;
+}
+
+/* 記事一覧 */
+.archive-year:not(:last-of-type) {
+    border-bottom: 0;
+}
+
+.archive-year-header {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+.archive-year .archive-count {
+    margin-inline-start: 10px;
+    font-weight: 400;
+}
+
+.archive-list {
+    list-style: none;
+    padding: 0;
+}
+
+.archive-list a {
+    display: grid;
+    grid-template-columns: 3.2em minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 0;
+    line-height: 1.5;
+}
+
+.archive-list a:hover span {
+    text-decoration: underline;
+}
+
+.archive-list time {
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* タグ一覧 */
+.terms-tags li {
+    margin: 5px 6px 5px 0;
+}
+
+.terms-tags a {
+    padding: 6px 12px;
+}
+
+/* 404 */
+.page-404 {
+    padding: 48px 0;
+    text-align: center;
+}
+
+.page-404-code {
+    color: var(--secondary);
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.page-404 h1 {
+    margin: 8px 0 12px;
+    font-size: 26px;
+}
+
+.page-404 ul {
+    display: grid;
+    gap: 12px;
+    max-width: 300px;
+    margin: 32px auto 0;
+    padding: 0;
+    list-style: none;
+}
+
+.page-404 li a {
+    display: block;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+}
