@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto" data-theme="auto">
+<html lang="ja" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,10 +7,14 @@
 <meta name="robots" content="index, follow">
 <title>Amazon AthenaでCloudFrontのログにクエリを投げたメモ | tsukapah のブログ</title>
 <meta name="keywords" content="AWS, CloudFront, Athena">
-<meta name="description" content="※当記事は[個人ブログ](https://tech.tsukapah.com/athena-cloudfront/)に移行しました">
-<meta name="author" content="">
+<meta name="description" content="※当記事は個人ブログに移行しました
+AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。
+S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。
+すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。
+なお、CloudFrontのLogging設定はこの記事では触れません。">
+<meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2016-12-09-amazon-athenacloudfront/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.199042e659bc7245f5609d333d6c044eb554a0640849bb874e1dff8eb0f57209.css" integrity="sha256-GZBC5lm8ckX1YJ0zPWwETrVUoGQISbuHTh3/jrD1cgk=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -18,7 +22,7 @@
 <link rel="mask-icon" href="https://tsukapah.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://tsukapah.github.io/posts/2016-12-09-amazon-athenacloudfront/">
+<link rel="alternate" hreflang="ja" href="https://tsukapah.github.io/posts/2016-12-09-amazon-athenacloudfront/">
 <noscript>
     <style>
         #theme-toggle,
@@ -73,7 +77,8 @@
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2016-12-09-amazon-athenacloudfront/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="Amazon AthenaでCloudFrontのログにクエリを投げたメモ">
-  <meta property="og:description" content="※当記事は[個人ブログ](https://tech.tsukapah.com/athena-cloudfront/)に移行しました">
+  <meta property="og:description" content="※当記事は個人ブログに移行しました
+AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。">
   <meta property="og:locale" content="ja">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -82,10 +87,13 @@
     <meta property="article:tag" content="AWS">
     <meta property="article:tag" content="CloudFront">
     <meta property="article:tag" content="Athena">
+      <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="Amazon AthenaでCloudFrontのログにクエリを投げたメモ">
-  <meta name="twitter:description" content="※当記事は[個人ブログ](https://tech.tsukapah.com/athena-cloudfront/)に移行しました">
+  <meta name="twitter:description" content="※当記事は個人ブログに移行しました
+AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。">
 
 
 <script type="application/ld+json">
@@ -114,15 +122,19 @@
   "@type": "BlogPosting",
   "headline": "Amazon AthenaでCloudFrontのログにクエリを投げたメモ",
   "name": "Amazon AthenaでCloudFrontのログにクエリを投げたメモ",
-  "description": "※当記事は[個人ブログ](https://tech.tsukapah.com/athena-cloudfront/)に移行しました",
+  "description": "※当記事は個人ブログに移行しました\nAWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。\n",
   "keywords": [
     "AWS", "CloudFront", "Athena"
   ],
   "articleBody": "※当記事は個人ブログに移行しました\nAWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。 なお、CloudFrontのLogging設定はこの記事では触れません。\nDatabaseの作成 CREATE DATABASE CloudFrontLogs; Tableの作成 マネージメントコンソール上でも定義できますが、 DDL書くほうが楽な気がしたので、2つくらいカラム定義したあたりでそっとキャンセルしました。\nCREATE EXTERNAL TABLE IF NOT EXISTS \u003cTableName\u003e ( date DATE, time STRING, xEdgeLocation STRING, scBytes INT, cIp STRING, csMethod STRING, csHost STRING, csUriStem STRING, scStatus INT, csReferer STRING, csUserAgent STRING, csUriQuery STRING, csCookie STRING, xEdgeResultType STRING, xEdgeRequestId STRING, xHostHeader STRING, csProtocol STRING, csBytes INT, timeTaken INT, xForwardedFor STRING, sslProtocol STRING, sslCipher STRING, xEdgeResponseResultType STRING, csProtocolVersion STRING ) ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe' WITH SERDEPROPERTIES ( 'serialization.format' = \"\\t\", 'field.delim' = \"\\t\" ) LOCATION 's3:////' ; CloudFrontのログフォーマットはTSVです。 serialization.formatとfield.delimを' ' --タブ文字みたいに表記している記事がいくつかありましたが、ドキュメントを見たら普通に\"\\t\"でよいと書いてありました。 カラム名はお好みに合わせてよしなに変更してください。\nQueryの発行 SELECT * FROM \u003cTableName\u003e limit 10; 期待通りResultsが返ってくればOK。\n",
-  "wordCount" : "104",
-  "inLanguage": "en",
-  "datePublished": "2016-12-09T18:57:01+09:00",
+  "wordCount" : "523",
+  "inLanguage": "ja",
+  "image": "https://tsukapah.github.io/og-image.png","datePublished": "2016-12-09T18:57:01+09:00",
   "dateModified": "2022-04-17T22:57:53+09:00",
+  "author":{
+    "@type": "Person",
+    "name": "tsukapah"
+  },
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://tsukapah.github.io/posts/2016-12-09-amazon-athenacloudfront/"
@@ -167,6 +179,21 @@
             </div>
         </div>
         <ul id="menu">
+            <li>
+                <a href="https://tsukapah.github.io/archives/" title="記事一覧">
+                    <span>記事一覧</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/tags/" title="タグ">
+                    <span>タグ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/search/" title="検索">
+                    <span>検索</span>
+                </a>
+            </li>
         </ul>
     </nav>
 </header>
@@ -178,61 +205,76 @@
     <h1 class="post-title entry-hint-parent">
       Amazon AthenaでCloudFrontのログにクエリを投げたメモ
     </h1>
-    <div class="post-description">
-      ※当記事は[個人ブログ](https://tech.tsukapah.com/athena-cloudfront/)に移行しました
-    </div>
-    <div class="post-meta"><span title='2016-12-09 18:57:01 +0900 +0900'>December 9, 2016</span>
+    <div class="post-meta"><span title='2016-12-09 18:57:01 +0900 +0900'>2016年12月9日</span>
 
 </div>
-  </header> 
+  </header> <div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">目次</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#database%e3%81%ae%e4%bd%9c%e6%88%90" aria-label="Databaseの作成">Databaseの作成</a></li>
+                <li>
+                    <a href="#table%e3%81%ae%e4%bd%9c%e6%88%90" aria-label="Tableの作成">Tableの作成</a></li>
+                <li>
+                    <a href="#query%e3%81%ae%e7%99%ba%e8%a1%8c" aria-label="Queryの発行">Queryの発行</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
   <div class="post-content"><p>※当記事は<a href="https://tech.tsukapah.com/athena-cloudfront/">個人ブログ</a>に移行しました</p>
 <p>AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。
 S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。
 すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。
 なお、CloudFrontのLogging設定はこの記事では触れません。</p>
-<h1 id="databaseの作成">Databaseの作成<a hidden class="anchor" aria-hidden="true" href="#databaseの作成">#</a></h1>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">DATABASE</span> CloudFrontLogs;
-</span></span></code></pre></div><h1 id="tableの作成">Tableの作成<a hidden class="anchor" aria-hidden="true" href="#tableの作成">#</a></h1>
+<h2 id="databaseの作成">Databaseの作成<a hidden class="anchor" aria-hidden="true" href="#databaseの作成">#</a></h2>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">CloudFrontLogs</span><span class="p">;</span></span></span></code></pre></div></div>
+<h2 id="tableの作成">Tableの作成<a hidden class="anchor" aria-hidden="true" href="#tableの作成">#</a></h2>
 <p>マネージメントコンソール上でも定義できますが、
 DDL書くほうが楽な気がしたので、2つくらいカラム定義したあたりでそっとキャンセルしました。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">EXTERNAL</span> <span style="color:#66d9ef">TABLE</span> <span style="color:#66d9ef">IF</span> <span style="color:#66d9ef">NOT</span> <span style="color:#66d9ef">EXISTS</span> <span style="color:#f92672">&lt;</span>TableName<span style="color:#f92672">&gt;</span> (
-</span></span><span style="display:flex;"><span>  date DATE,
-</span></span><span style="display:flex;"><span>  time STRING,
-</span></span><span style="display:flex;"><span>  xEdgeLocation STRING,
-</span></span><span style="display:flex;"><span>  scBytes INT,
-</span></span><span style="display:flex;"><span>  cIp STRING,
-</span></span><span style="display:flex;"><span>  csMethod STRING,
-</span></span><span style="display:flex;"><span>  csHost STRING,
-</span></span><span style="display:flex;"><span>  csUriStem STRING,
-</span></span><span style="display:flex;"><span>  scStatus INT,
-</span></span><span style="display:flex;"><span>  csReferer STRING,
-</span></span><span style="display:flex;"><span>  csUserAgent STRING,
-</span></span><span style="display:flex;"><span>  csUriQuery STRING,
-</span></span><span style="display:flex;"><span>  csCookie STRING,
-</span></span><span style="display:flex;"><span>  xEdgeResultType STRING,
-</span></span><span style="display:flex;"><span>  xEdgeRequestId STRING,
-</span></span><span style="display:flex;"><span>  xHostHeader STRING,
-</span></span><span style="display:flex;"><span>  csProtocol STRING,
-</span></span><span style="display:flex;"><span>  csBytes INT,
-</span></span><span style="display:flex;"><span>  timeTaken INT,
-</span></span><span style="display:flex;"><span>  xForwardedFor STRING,
-</span></span><span style="display:flex;"><span>  sslProtocol STRING,
-</span></span><span style="display:flex;"><span>  sslCipher STRING,
-</span></span><span style="display:flex;"><span>  xEdgeResponseResultType STRING,
-</span></span><span style="display:flex;"><span>  csProtocolVersion STRING
-</span></span><span style="display:flex;"><span>)
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">ROW</span> FORMAT SERDE <span style="color:#e6db74">&#39;org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe&#39;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">WITH</span> SERDEPROPERTIES (
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;serialization.format&#39;</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;\t&#34;</span>,
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;field.delim&#39;</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;\t&#34;</span>
-</span></span><span style="display:flex;"><span>) <span style="color:#66d9ef">LOCATION</span> <span style="color:#e6db74">&#39;s3://&lt;LogBacketName&gt;/&lt;LogPrefix&gt;/&#39;</span>
-</span></span><span style="display:flex;"><span>;
-</span></span></code></pre></div><p>CloudFrontのログフォーマットはTSVです。
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="o">&lt;</span><span class="n">TableName</span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nb">date</span><span class="w"> </span><span class="nb">DATE</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">time</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">xEdgeLocation</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">scBytes</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">cIp</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">csMethod</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">csHost</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">csUriStem</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">scStatus</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">csReferer</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">csUserAgent</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">csUriQuery</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">csCookie</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">xEdgeResultType</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">xEdgeRequestId</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">xHostHeader</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">csProtocol</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">csBytes</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">timeTaken</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">xForwardedFor</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">sslProtocol</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">sslCipher</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">xEdgeResponseResultType</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">csProtocolVersion</span><span class="w"> </span><span class="n">STRING</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">ROW</span><span class="w"> </span><span class="n">FORMAT</span><span class="w"> </span><span class="n">SERDE</span><span class="w"> </span><span class="s1">&#39;org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WITH</span><span class="w"> </span><span class="n">SERDEPROPERTIES</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="s1">&#39;serialization.format&#39;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&#34;\t&#34;</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="s1">&#39;field.delim&#39;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&#34;\t&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">)</span><span class="w"> </span><span class="k">LOCATION</span><span class="w"> </span><span class="s1">&#39;s3://&lt;LogBacketName&gt;/&lt;LogPrefix&gt;/&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">;</span></span></span></code></pre></div></div>
+<p>CloudFrontのログフォーマットはTSVです。
 <code>serialization.format</code>と<code>field.delim</code>を<code>'  ' --タブ文字</code>みたいに表記している記事がいくつかありましたが、<a href="http://docs.aws.amazon.com/athena/latest/ug/ddl/create-table.html">ドキュメント</a>を見たら普通に<code>&quot;\t&quot;</code>でよいと書いてありました。
 カラム名はお好みに合わせてよしなに変更してください。</p>
-<h1 id="queryの発行">Queryの発行<a hidden class="anchor" aria-hidden="true" href="#queryの発行">#</a></h1>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> <span style="color:#f92672">&lt;</span>TableName<span style="color:#f92672">&gt;</span> <span style="color:#66d9ef">limit</span> <span style="color:#ae81ff">10</span>;
-</span></span></code></pre></div><p>期待通りResultsが返ってくればOK。</p>
+<h2 id="queryの発行">Queryの発行<a hidden class="anchor" aria-hidden="true" href="#queryの発行">#</a></h2>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="o">&lt;</span><span class="n">TableName</span><span class="o">&gt;</span><span class="w"> </span><span class="k">limit</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span></span></span></code></pre></div></div>
+<p>期待通りResultsが返ってくればOK。</p>
 
 
   </div>
@@ -243,6 +285,19 @@ DDL書くほうが楽な気がしたので、2つくらいカラム定義した�
       <li><a href="https://tsukapah.github.io/tags/cloudfront/">CloudFront</a></li>
       <li><a href="https://tsukapah.github.io/tags/athena/">Athena</a></li>
     </ul>
+<nav class="paginav">
+  <a class="prev" href="https://tsukapah.github.io/posts/2016-12-12-docker/">
+    <span class="title">« 前へ</span>
+    <br>
+    <span>Dockerのブリッジ・ネットワークでのコンテナ間名前解決がどうなっているのか見てみた</span>
+  </a>
+  <a class="next" href="https://tsukapah.github.io/posts/2016-12-05-dockerfluentd-logging-driverltsv/">
+    <span class="title">次へ »</span>
+    <br>
+    <span>DockerのFluentd logging driverを通したltsv形式アクセスログをパースする</span>
+  </a>
+</nav>
+
   </footer>
 </article>
     </main>
@@ -321,6 +376,53 @@ DDL書くほうが楽な気がしたので、2つくらいカラム定義した�
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'コピー';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'コピーされました!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'コピー';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 

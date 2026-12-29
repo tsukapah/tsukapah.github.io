@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto" data-theme="auto">
+<html lang="ja" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,10 +7,10 @@
 <meta name="robots" content="index, follow">
 <title>Elb | tsukapah のブログ</title>
 <meta name="keywords" content="">
-<meta name="description" content="">
-<meta name="author" content="">
+<meta name="description" content="AWS、Docker、Elasticsearchなどを扱う、tsukapahの技術ブログです。">
+<meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/tags/elb/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.199042e659bc7245f5609d333d6c044eb554a0640849bb874e1dff8eb0f57209.css" integrity="sha256-GZBC5lm8ckX1YJ0zPWwETrVUoGQISbuHTh3/jrD1cgk=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="https://tsukapah.github.io/tags/elb/index.xml" title="rss">
-<link rel="alternate" hreflang="en" href="https://tsukapah.github.io/tags/elb/">
+<link rel="alternate" hreflang="ja" href="https://tsukapah.github.io/tags/elb/">
 <noscript>
     <style>
         #theme-toggle,
@@ -74,11 +74,15 @@
 </script><meta property="og:url" content="https://tsukapah.github.io/tags/elb/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="Elb">
+  <meta property="og:description" content="AWS、Docker、Elasticsearchなどを扱う、tsukapahの技術ブログです。">
   <meta property="og:locale" content="ja">
   <meta property="og:type" content="website">
+      <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="Elb">
+  <meta name="twitter:description" content="AWS、Docker、Elasticsearchなどを扱う、tsukapahの技術ブログです。">
 
 </head>
 <body class="list" id="top">
@@ -110,6 +114,21 @@
             </div>
         </div>
         <ul id="menu">
+            <li>
+                <a href="https://tsukapah.github.io/archives/" title="記事一覧">
+                    <span>記事一覧</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/tags/" title="タグ">
+                    <span>タグ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/search/" title="検索">
+                    <span>検索</span>
+                </a>
+            </li>
         </ul>
     </nav>
 </header>
@@ -133,7 +152,7 @@ Elasticsearch Mapping Elasticsearchのインデックステンプレートを定
 { &#34;template&#34;: &#34;elblog&#34;, &#34;mappings&#34;: { &#34;log&#34;: { &#34;properties&#34;: { &#34;timestamp&#34;: { &#34;type&#34;: &#34;date&#34; }, &#34;elb&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;client_port&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;backend_port&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;request_processing_time&#34;: { &#34;type&#34;: &#34;float&#34; }, &#34;backend_processing_time&#34;: { &#34;type&#34;: &#34;float&#34; }, &#34;response_processing_time&#34;: { &#34;type&#34;: &#34;float&#34; }, &#34;elb_status_code&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;backend_status_code&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;received_bytes&#34;: { &#34;type&#34;: &#34;long&#34; }, &#34;sent_bytes&#34;: { &#34;type&#34;: &#34;long&#34; }, &#34;request&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;user_agent&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;ssl_cipher&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; }, &#34;ssl_protocol&#34;: { &#34;type&#34;: &#34;string&#34;, &#34;index&#34;: &#34;not_analyzed&#34; } } } } } Elasticsearchにインデックステンプレートを登録する &lt;es_host&gt;は適宜自分の環境に合わせること
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2017-02-06 22:07:45 +0900 +0900'>February 6, 2017</span></footer>
+  <footer class="entry-footer"><span title='2017-02-06 22:07:45 +0900 +0900'>2017年2月6日</span></footer>
   <a class="entry-link" aria-label="post link to ELBのログをEmbulkでElasticsearchに入れたメモ" href="https://tsukapah.github.io/posts/2017-02-06-elbembulkelasticsearch/"></a>
 </article>
     </main>

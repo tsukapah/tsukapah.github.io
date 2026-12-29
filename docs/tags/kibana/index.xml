@@ -4,6 +4,11 @@
     <title>Kibana on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/kibana/</link>
     <description>Recent content in Kibana on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Tue, 12 Apr 2022 22:28:25 +0900</lastBuildDate>
@@ -13,28 +18,55 @@
       <link>https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/</link>
       <pubDate>Sun, 06 Nov 2016 23:24:01 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/)に移行しました</description>
+      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
+&lt;p&gt;Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。
+Docker Composeを使わないで個別に起動する方法は&lt;a href=&#34;http://qiita.com/tsukapah/items/24bab0f5ab9bb4e12309&#34;&gt;こちら&lt;/a&gt;です。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Kibanaの設定をまるっと別のElasticsearchに移したい(改訂版)</title>
       <link>https://tsukapah.github.io/posts/2016-03-04-kibanaelasticsearch/</link>
       <pubDate>Fri, 04 Mar 2016 19:24:33 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-03-04-kibanaelasticsearch/</guid>
-      <description>※当記事は[個人ブログ](https://tech.tsukapah.com/new-migrate-kibana-settings/)に移行しました</description>
+      <description>&lt;p&gt;※当記事は&lt;a href=&#34;https://tech.tsukapah.com/new-migrate-kibana-settings/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
+&lt;p&gt;以前&lt;a href=&#34;http://qiita.com/tsukapah/items/307d05572fdb1cb356b5&#34;&gt;こんな&lt;/a&gt;記事を書いたんですが、
+そもそもKibana自身に設定をexport/importできる機能があることに気がついたので、
+使ってみたいと思います。&lt;/p&gt;
+&lt;h2 id=&#34;検証環境&#34;&gt;検証環境&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&#34;http://qiita.com/tsukapah/items/24bab0f5ab9bb4e12309&#34;&gt;これ&lt;/a&gt;で用意。&lt;/p&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;{
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &amp;#34;name&amp;#34; : &amp;#34;Zarek&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &amp;#34;cluster_name&amp;#34; : &amp;#34;elasticsearch&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &amp;#34;version&amp;#34; : {
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &amp;#34;number&amp;#34; : &amp;#34;2.1.0&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &amp;#34;build_hash&amp;#34; : &amp;#34;72cd1f1a3eee09505e036106146dc1949dc5dc87&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &amp;#34;build_timestamp&amp;#34; : &amp;#34;2015-11-18T22:40:03Z&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &amp;#34;build_snapshot&amp;#34; : false,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &amp;#34;lucene_version&amp;#34; : &amp;#34;5.3.1&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  },
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &amp;#34;tagline&amp;#34; : &amp;#34;You Know, for Search&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;img alt=&#34;Kibana Version&#34; loading=&#34;lazy&#34; src=&#34;https://tsukapah.github.io/images/a461fec4-1fce-277b-4988-713d488c4ed4.png&#34;&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Kibanaの設定をまるっと別のElasticsearchに移したい！</title>
       <link>https://tsukapah.github.io/posts/2015-12-14-kibanaelasticsearch/</link>
       <pubDate>Mon, 14 Dec 2015 17:16:37 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2015-12-14-kibanaelasticsearch/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/migrate-kibana-settings/)に移行しました</description>
+      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/migrate-kibana-settings/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
+&lt;p&gt;新しく&lt;a href=&#34;http://qiita.com/tsukapah/items/91cb093ddfa6ede10b02&#34;&gt;こちら&lt;/a&gt;の記事を書きましたのでそちらを参照することをオススメします。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Kibanaの設定は全部Elasticsearchの&lt;code&gt;.kibana&lt;/code&gt;というインデックスに入っているので、単純にインデックスのお引越しの手順になります。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Dockerで Elasticsearch &#43; Kibana を動かしてみた</title>
       <link>https://tsukapah.github.io/posts/2015-12-11-docker-elasticsearch-kibana/</link>
       <pubDate>Fri, 11 Dec 2015 13:32:26 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2015-12-11-docker-elasticsearch-kibana/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-elasticsearch-kibana/)に移行しました。</description>
+      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/docker-elasticsearch-kibana/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました。&lt;/p&gt;
+&lt;p&gt;&lt;del&gt;Docker HubにElasticsearchとKibanaの公式イメージがあるのでそれを使ってみました。&lt;/del&gt;
+&lt;a href=&#34;https://github.com/docker-library/elasticsearch&#34;&gt;こちら&lt;/a&gt;のREADMEに以下の記載がありました。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;This is the Git repo of the Docker Hub image for Elasticsearch. See the Docker Hub page for the full readme on how to use this Docker image and for information regarding contributing and issues. The Docker Hub image is not prepared in collaboration with nor supported by upstream Elastic which provides its own official image.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

@@ -4,6 +4,11 @@
     <title>Terraform on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/terraform/</link>
     <description>Recent content in Terraform on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Sat, 06 Apr 2019 00:16:08 +0900</lastBuildDate>
@@ -13,7 +18,12 @@
       <link>https://tsukapah.github.io/posts/2019-04-06-apexterraform/</link>
       <pubDate>Sat, 06 Apr 2019 00:16:08 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2019-04-06-apexterraform/</guid>
-      <description>私のチームではAWSにおけるインフラの構成管理にTerraformを利用しています。</description>
+      <description>&lt;p&gt;私のチームではAWSにおけるインフラの構成管理にTerraformを利用しています。
+ただ、最近は性能がそれほど求められないバッチ処理やAPI等はサーバレスアーキテクチャを採用することが多くなってきました。
+しかし、Lambdaファンクションのコード自体のデプロイをTerraformに任せるのがしんどかったりするので、
+Lambdaのデプロイは開発チームが利用していたServerless Frameworkに切り分けています。
+これには大きな課題があって、&lt;code&gt;Terraformで作ったS3のイベントをトリガーにするLambdaファンクションを作りたい&lt;/code&gt;、みたいな、後からLambdaを追加する要件に対応しきれずに悩んでいました。
+そんなときに&lt;code&gt;Apex&lt;/code&gt;はTerraformをWrapできるらしいと天から声が降りてきたので試してみることにしてみました。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

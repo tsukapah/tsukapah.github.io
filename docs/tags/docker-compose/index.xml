@@ -4,6 +4,11 @@
     <title>Docker-Compose on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/docker-compose/</link>
     <description>Recent content in Docker-Compose on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Sun, 17 Apr 2022 23:07:53 +0900</lastBuildDate>
@@ -13,14 +18,19 @@
       <link>https://tsukapah.github.io/posts/2016-12-12-docker/</link>
       <pubDate>Mon, 12 Dec 2016 21:05:19 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-12-12-docker/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-bridge-network/)に移行しました</description>
+      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/docker-bridge-network/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
+&lt;h2 id=&#34;動作確認環境の定義&#34;&gt;動作確認環境の定義&lt;/h2&gt;
+&lt;p&gt;まずは同じブリッジ・ネットワークにコンテナを立ち上げるためのdocker-compose.ymlを定義します。
+特になにかのサービスを動かす必要はないので雑な感じになってます。&lt;/p&gt;</description>
     </item>
     <item>
       <title>よく使うのでDocker ComposeでElasticsearchとKibanaを一撃で起動する</title>
       <link>https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/</link>
       <pubDate>Sun, 06 Nov 2016 23:24:01 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/)に移行しました</description>
+      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
+&lt;p&gt;Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。
+Docker Composeを使わないで個別に起動する方法は&lt;a href=&#34;http://qiita.com/tsukapah/items/24bab0f5ab9bb4e12309&#34;&gt;こちら&lt;/a&gt;です。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

@@ -4,6 +4,11 @@
     <title>Mac on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/mac/</link>
     <description>Recent content in Mac on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Sun, 17 Apr 2022 23:00:20 +0900</lastBuildDate>
@@ -13,21 +18,42 @@
       <link>https://tsukapah.github.io/posts/2017-08-14-macpyenvbrew-doctor/</link>
       <pubDate>Mon, 14 Aug 2017 15:39:37 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-08-14-macpyenvbrew-doctor/</guid>
-      <description>Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。</description>
+      <description>&lt;p&gt;Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。&lt;/p&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ brew doctor
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Please note that these warnings are just used to &lt;span class=&#34;nb&#34;&gt;help&lt;/span&gt; the Homebrew maintainers
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;with debugging &lt;span class=&#34;k&#34;&gt;if&lt;/span&gt; you file an issue. If everything you use Homebrew &lt;span class=&#34;k&#34;&gt;for&lt;/span&gt; is
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;working fine: please don&lt;span class=&#34;err&#34;&gt;&amp;#39;&lt;/span&gt;t worry and just ignore them. Thanks!
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Warning: &lt;span class=&#34;s2&#34;&gt;&amp;#34;config&amp;#34;&lt;/span&gt; scripts exist outside your system or Homebrew directories.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;sb&#34;&gt;`&lt;/span&gt;./configure&lt;span class=&#34;sb&#34;&gt;`&lt;/span&gt; scripts often look &lt;span class=&#34;k&#34;&gt;for&lt;/span&gt; *-config scripts to determine &lt;span class=&#34;k&#34;&gt;if&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;software packages are installed, and what additional flags to use when
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;compiling and linking.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Having additional scripts in your path can confuse software installed via
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Homebrew &lt;span class=&#34;k&#34;&gt;if&lt;/span&gt; the config script overrides a system or Homebrew provided
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;script of the same name. We found the following &lt;span class=&#34;s2&#34;&gt;&amp;#34;config&amp;#34;&lt;/span&gt; scripts:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  /Users/tsukapah/.pyenv/shims/python-config
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  /Users/tsukapah/.pyenv/shims/python2-config
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  /Users/tsukapah/.pyenv/shims/python2.7-config&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;PATHが通ってるところとかHomebrew関連のディレクトリに管理外の&lt;code&gt;*-config&lt;/code&gt;が悪影響及ぼすかもしれないからどうにかしてねー、って感じでしょうか。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Docker for Macでローカルの80番ポートにマッピングしたらつまづいた</title>
       <link>https://tsukapah.github.io/posts/2016-11-08-docker-for-mac80/</link>
       <pubDate>Tue, 08 Nov 2016 15:47:05 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-11-08-docker-for-mac80/</guid>
-      <description>※当故事は[個人ブログ](https://tech.tsukapah.com/docker-for-mac-port80/)に移行しました</description>
+      <description>&lt;p&gt;※当故事は&lt;a href=&#34;https://tech.tsukapah.com/docker-for-mac-port80/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
+&lt;p&gt;Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。
+nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。&lt;/p&gt;</description>
     </item>
     <item>
       <title>よく使うのでDocker ComposeでElasticsearchとKibanaを一撃で起動する</title>
       <link>https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/</link>
       <pubDate>Sun, 06 Nov 2016 23:24:01 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/)に移行しました</description>
+      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
+&lt;p&gt;Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。
+Docker Composeを使わないで個別に起動する方法は&lt;a href=&#34;http://qiita.com/tsukapah/items/24bab0f5ab9bb4e12309&#34;&gt;こちら&lt;/a&gt;です。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

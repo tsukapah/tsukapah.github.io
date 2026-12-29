@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto" data-theme="auto">
+<html lang="ja" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,10 +7,17 @@
 <meta name="robots" content="index, follow">
 <title>CodeDeployの上限に引っかかった話 | tsukapah のブログ</title>
 <meta name="keywords" content="AWS, limit, CodeDeploy">
-<meta name="description" content="※こちらの記事は[個人ブログ](https://tech.tsukapah.com/limited-codedeploy/)に移行しました。">
-<meta name="author" content="">
+<meta name="description" content="※こちらの記事は個人ブログに移行しました。
+AutoScaleでEC2を100台にした後にデプロイしてみたらFailしました。
+
+どうやらLimitに引っかかったようです。
+本番当日だったので泣きそうになりましたが、
+まずは落ち着いてrequest a limit increaseしつつ、いったんEC2を50台まで減らしてからデプロイし、改めて100台に増やしました。
+使うプロダクトの上限は把握したうえで計画的に利用しましょう。
+もしくは、本番当日にデプロイしないでも済むように事前に調整しましょう。">
+<meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2016-07-05-codedeploy/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.199042e659bc7245f5609d333d6c044eb554a0640849bb874e1dff8eb0f57209.css" integrity="sha256-GZBC5lm8ckX1YJ0zPWwETrVUoGQISbuHTh3/jrD1cgk=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -18,7 +25,7 @@
 <link rel="mask-icon" href="https://tsukapah.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://tsukapah.github.io/posts/2016-07-05-codedeploy/">
+<link rel="alternate" hreflang="ja" href="https://tsukapah.github.io/posts/2016-07-05-codedeploy/">
 <noscript>
     <style>
         #theme-toggle,
@@ -73,7 +80,9 @@
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2016-07-05-codedeploy/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="CodeDeployの上限に引っかかった話">
-  <meta property="og:description" content="※こちらの記事は[個人ブログ](https://tech.tsukapah.com/limited-codedeploy/)に移行しました。">
+  <meta property="og:description" content="※こちらの記事は個人ブログに移行しました。
+AutoScaleでEC2を100台にした後にデプロイしてみたらFailしました。 どうやらLimitに引っかかったようです。
+本番当日だったので泣きそうになりましたが、 まずは落ち着いてrequest a limit increaseしつつ、いったんEC2を50台まで減らしてからデプロイし、改めて100台に増やしました。 使うプロダクトの上限は把握したうえで計画的に利用しましょう。 もしくは、本番当日にデプロイしないでも済むように事前に調整しましょう。">
   <meta property="og:locale" content="ja">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -82,10 +91,14 @@
     <meta property="article:tag" content="AWS">
     <meta property="article:tag" content="Limit">
     <meta property="article:tag" content="CodeDeploy">
+      <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="CodeDeployの上限に引っかかった話">
-  <meta name="twitter:description" content="※こちらの記事は[個人ブログ](https://tech.tsukapah.com/limited-codedeploy/)に移行しました。">
+  <meta name="twitter:description" content="※こちらの記事は個人ブログに移行しました。
+AutoScaleでEC2を100台にした後にデプロイしてみたらFailしました。 どうやらLimitに引っかかったようです。
+本番当日だったので泣きそうになりましたが、 まずは落ち着いてrequest a limit increaseしつつ、いったんEC2を50台まで減らしてからデプロイし、改めて100台に増やしました。 使うプロダクトの上限は把握したうえで計画的に利用しましょう。 もしくは、本番当日にデプロイしないでも済むように事前に調整しましょう。">
 
 
 <script type="application/ld+json">
@@ -114,15 +127,19 @@
   "@type": "BlogPosting",
   "headline": "CodeDeployの上限に引っかかった話",
   "name": "CodeDeployの上限に引っかかった話",
-  "description": "※こちらの記事は[個人ブログ](https://tech.tsukapah.com/limited-codedeploy/)に移行しました。",
+  "description": "※こちらの記事は個人ブログに移行しました。\nAutoScaleでEC2を100台にした後にデプロイしてみたらFailしました。 どうやらLimitに引っかかったようです。\n本番当日だったので泣きそうになりましたが、 まずは落ち着いてrequest a limit increaseしつつ、いったんEC2を50台まで減らしてからデプロイし、改めて100台に増やしました。 使うプロダクトの上限は把握したうえで計画的に利用しましょう。 もしくは、本番当日にデプロイしないでも済むように事前に調整しましょう。\n",
   "keywords": [
     "AWS", "limit", "CodeDeploy"
   ],
   "articleBody": "※こちらの記事は個人ブログに移行しました。\nAutoScaleでEC2を100台にした後にデプロイしてみたらFailしました。 どうやらLimitに引っかかったようです。\n本番当日だったので泣きそうになりましたが、 まずは落ち着いてrequest a limit increaseしつつ、いったんEC2を50台まで減らしてからデプロイし、改めて100台に増やしました。 使うプロダクトの上限は把握したうえで計画的に利用しましょう。 もしくは、本番当日にデプロイしないでも済むように事前に調整しましょう。\n",
-  "wordCount" : "10",
-  "inLanguage": "en",
-  "datePublished": "2016-07-05T14:19:55+09:00",
+  "wordCount" : "238",
+  "inLanguage": "ja",
+  "image": "https://tsukapah.github.io/og-image.png","datePublished": "2016-07-05T14:19:55+09:00",
   "dateModified": "2022-04-10T17:55:53+09:00",
+  "author":{
+    "@type": "Person",
+    "name": "tsukapah"
+  },
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://tsukapah.github.io/posts/2016-07-05-codedeploy/"
@@ -167,6 +184,21 @@
             </div>
         </div>
         <ul id="menu">
+            <li>
+                <a href="https://tsukapah.github.io/archives/" title="記事一覧">
+                    <span>記事一覧</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/tags/" title="タグ">
+                    <span>タグ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/search/" title="検索">
+                    <span>検索</span>
+                </a>
+            </li>
         </ul>
     </nav>
 </header>
@@ -178,13 +210,11 @@
     <h1 class="post-title entry-hint-parent">
       CodeDeployの上限に引っかかった話
     </h1>
-    <div class="post-description">
-      ※こちらの記事は[個人ブログ](https://tech.tsukapah.com/limited-codedeploy/)に移行しました。
-    </div>
-    <div class="post-meta"><span title='2016-07-05 14:19:55 +0900 +0900'>July 5, 2016</span>
+    <div class="post-meta"><span title='2016-07-05 14:19:55 +0900 +0900'>2016年7月5日</span>
 
 </div>
   </header> 
+
   <div class="post-content"><p>※こちらの記事は<a href="https://tech.tsukapah.com/limited-codedeploy/">個人ブログ</a>に移行しました。</p>
 <p>AutoScaleでEC2を100台にした後にデプロイしてみたらFailしました。
 <img alt="codedeploy.jpg" loading="lazy" src="/images/3e09aa5c-df76-5d69-5166-36c6e7ba35af.jpeg" title="codedeploy.jpg">
@@ -203,6 +233,19 @@
       <li><a href="https://tsukapah.github.io/tags/limit/">Limit</a></li>
       <li><a href="https://tsukapah.github.io/tags/codedeploy/">CodeDeploy</a></li>
     </ul>
+<nav class="paginav">
+  <a class="prev" href="https://tsukapah.github.io/posts/2016-08-26-sed/">
+    <span class="title">« 前へ</span>
+    <br>
+    <span>sedの区切り文字</span>
+  </a>
+  <a class="next" href="https://tsukapah.github.io/posts/2016-06-07-cloudformationcodedeploy/">
+    <span class="title">次へ »</span>
+    <br>
+    <span>CloudFormationでCodeDeploy</span>
+  </a>
+</nav>
+
   </footer>
 </article>
     </main>
@@ -281,6 +324,53 @@
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'コピー';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'コピーされました!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'コピー';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 

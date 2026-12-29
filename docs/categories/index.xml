@@ -4,6 +4,11 @@
     <title>Categories on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/categories/</link>
     <description>Recent content in Categories on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <atom:link href="https://tsukapah.github.io/categories/index.xml" rel="self" type="application/rss+xml" />

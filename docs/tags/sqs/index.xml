@@ -4,6 +4,11 @@
     <title>Sqs on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/sqs/</link>
     <description>Recent content in Sqs on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Sun, 17 Apr 2022 22:59:05 +0900</lastBuildDate>
@@ -13,7 +18,12 @@
       <link>https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/</link>
       <pubDate>Wed, 23 Nov 2016 23:31:54 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/</guid>
-      <description>※当記事は[個人ブログ](https://tech.tsukapah.com/elasticmq/)に移行しました</description>
+      <description>&lt;p&gt;※当記事は&lt;a href=&#34;https://tech.tsukapah.com/elasticmq/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
+&lt;p&gt;最近&lt;a href=&#34;https://github.com/adamw/elasticmq&#34;&gt;ElasticMQ&lt;/a&gt;というのを知りました。
+Amazon SQS-compatible interface ということで、Amazon SQSを使ったアプリケーション開発が捗りそうです。
+ちょうど試そうと思った今日(2016/11/23)にVersion 0.11.0になっていました。
+java6以降が入ってれば動くようです。
+今回はDockerで動かして、aws-cliで接続してみたいと思います。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

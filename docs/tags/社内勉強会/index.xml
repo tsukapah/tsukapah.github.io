@@ -4,6 +4,11 @@
     <title>社内勉強会 on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/%E7%A4%BE%E5%86%85%E5%8B%89%E5%BC%B7%E4%BC%9A/</link>
     <description>Recent content in 社内勉強会 on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Thu, 18 May 2017 22:07:46 +0900</lastBuildDate>
@@ -13,14 +18,27 @@
       <link>https://tsukapah.github.io/posts/2017-05-18-docker/</link>
       <pubDate>Thu, 18 May 2017 22:07:46 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-05-18-docker/</guid>
-      <description>[前回](http://qiita.com/tsukapah/items/79a3ba40395b6d691b06)で、コンテナを使ってアプリケーションを実行するキホンは伝わったと信じてます。</description>
+      <description>&lt;p&gt;&lt;a href=&#34;http://qiita.com/tsukapah/items/79a3ba40395b6d691b06&#34;&gt;前回&lt;/a&gt;で、コンテナを使ってアプリケーションを実行するキホンは伝わったと信じてます。&lt;/p&gt;
+&lt;h2 id=&#34;コンテナの通信&#34;&gt;コンテナの通信&lt;/h2&gt;
+&lt;p&gt;アプリケーションを実行できるようになってくると、自然と別のコンテナと通信したいケースに出くわします。
+コンテナ間の通信には大きく別けて2種類存在しています。&lt;/p&gt;</description>
     </item>
     <item>
       <title>[社内向け]Docker勉強会(入門)</title>
       <link>https://tsukapah.github.io/posts/2017-04-24-docker/</link>
       <pubDate>Mon, 24 Apr 2017 20:15:58 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-04-24-docker/</guid>
-      <description>@IT [超入門Docker:第1回　Dockerとは](http://www.atmarkit.co.jp/ait/articles/1701/30/news037.html) 参照</description>
+      <description>&lt;h2 id=&#34;dockerってなによ&#34;&gt;Dockerってなによ？&lt;/h2&gt;
+&lt;p&gt;@IT &lt;a href=&#34;http://www.atmarkit.co.jp/ait/articles/1701/30/news037.html&#34;&gt;超入門Docker:第1回　Dockerとは&lt;/a&gt; 参照&lt;/p&gt;
+&lt;h2 id=&#34;dockerで開発してみる&#34;&gt;Dockerで開発してみる&lt;/h2&gt;
+&lt;h3 id=&#34;ローカルにdockerを導入する&#34;&gt;ローカルにDockerを導入する&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://docs.docker.com/docker-for-mac/install/&#34;&gt;Docker for Mac&lt;/a&gt; -&amp;gt; ネットワーク周りが微妙に特殊&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://docs.docker.com/docker-for-windows/install/&#34;&gt;Docker for Windows&lt;/a&gt; -&amp;gt; Windows10からなのが残念&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://docs.docker.com/toolbox/overview/&#34;&gt;Docker Toolbox&lt;/a&gt; -&amp;gt; Windows7は64bitOSである必要あり&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;http://qiita.com/mikoski01/items/7ed36ac9e402658bb93e&#34;&gt;VirtualBox+Vagrant&lt;/a&gt; -&amp;gt; たぶんいちばん汎用的&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;ほかにもあるけどこの辺がおそらく主流&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

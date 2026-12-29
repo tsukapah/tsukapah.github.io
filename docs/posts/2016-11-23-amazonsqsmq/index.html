@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto" data-theme="auto">
+<html lang="ja" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,10 +7,15 @@
 <meta name="robots" content="index, follow">
 <title>ローカルにAmazonSQS互換のMQを起動して使ってみる | tsukapah のブログ</title>
 <meta name="keywords" content="Docker, aws-cli, sqs, ElasticMQ">
-<meta name="description" content="※当記事は[個人ブログ](https://tech.tsukapah.com/elasticmq/)に移行しました">
-<meta name="author" content="">
+<meta name="description" content="※当記事は個人ブログに移行しました
+最近ElasticMQというのを知りました。
+Amazon SQS-compatible interface ということで、Amazon SQSを使ったアプリケーション開発が捗りそうです。
+ちょうど試そうと思った今日(2016/11/23)にVersion 0.11.0になっていました。
+java6以降が入ってれば動くようです。
+今回はDockerで動かして、aws-cliで接続してみたいと思います。">
+<meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.199042e659bc7245f5609d333d6c044eb554a0640849bb874e1dff8eb0f57209.css" integrity="sha256-GZBC5lm8ckX1YJ0zPWwETrVUoGQISbuHTh3/jrD1cgk=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -18,7 +23,7 @@
 <link rel="mask-icon" href="https://tsukapah.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/">
+<link rel="alternate" hreflang="ja" href="https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/">
 <noscript>
     <style>
         #theme-toggle,
@@ -73,7 +78,8 @@
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="ローカルにAmazonSQS互換のMQを起動して使ってみる">
-  <meta property="og:description" content="※当記事は[個人ブログ](https://tech.tsukapah.com/elasticmq/)に移行しました">
+  <meta property="og:description" content="※当記事は個人ブログに移行しました
+最近ElasticMQというのを知りました。 Amazon SQS-compatible interface ということで、Amazon SQSを使ったアプリケーション開発が捗りそうです。 ちょうど試そうと思った今日(2016/11/23)にVersion 0.11.0になっていました。 java6以降が入ってれば動くようです。 今回はDockerで動かして、aws-cliで接続してみたいと思います。">
   <meta property="og:locale" content="ja">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -83,10 +89,13 @@
     <meta property="article:tag" content="Aws-Cli">
     <meta property="article:tag" content="Sqs">
     <meta property="article:tag" content="ElasticMQ">
+      <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="ローカルにAmazonSQS互換のMQを起動して使ってみる">
-  <meta name="twitter:description" content="※当記事は[個人ブログ](https://tech.tsukapah.com/elasticmq/)に移行しました">
+  <meta name="twitter:description" content="※当記事は個人ブログに移行しました
+最近ElasticMQというのを知りました。 Amazon SQS-compatible interface ということで、Amazon SQSを使ったアプリケーション開発が捗りそうです。 ちょうど試そうと思った今日(2016/11/23)にVersion 0.11.0になっていました。 java6以降が入ってれば動くようです。 今回はDockerで動かして、aws-cliで接続してみたいと思います。">
 
 
 <script type="application/ld+json">
@@ -115,15 +124,19 @@
   "@type": "BlogPosting",
   "headline": "ローカルにAmazonSQS互換のMQを起動して使ってみる",
   "name": "ローカルにAmazonSQS互換のMQを起動して使ってみる",
-  "description": "※当記事は[個人ブログ](https://tech.tsukapah.com/elasticmq/)に移行しました",
+  "description": "※当記事は個人ブログに移行しました\n最近ElasticMQというのを知りました。 Amazon SQS-compatible interface ということで、Amazon SQSを使ったアプリケーション開発が捗りそうです。 ちょうど試そうと思った今日(2016/11/23)にVersion 0.11.0になっていました。 java6以降が入ってれば動くようです。 今回はDockerで動かして、aws-cliで接続してみたいと思います。\n",
   "keywords": [
     "Docker", "aws-cli", "sqs", "ElasticMQ"
   ],
   "articleBody": "※当記事は個人ブログに移行しました\n最近ElasticMQというのを知りました。 Amazon SQS-compatible interface ということで、Amazon SQSを使ったアプリケーション開発が捗りそうです。 ちょうど試そうと思った今日(2016/11/23)にVersion 0.11.0になっていました。 java6以降が入ってれば動くようです。 今回はDockerで動かして、aws-cliで接続してみたいと思います。\nDockerfileの作成 FROM java:8 ADD https://s3-eu-west-1.amazonaws.com/softwaremill-public/elasticmq-server-0.11.0.jar /elasticmq/elasticmq-server-0.11.0.jar EXPOSE 9324 ENTRYPOINT [\"java\",\"-jar\",\"/elasticmq/elasticmq-server-0.11.0.jar\"] コンテナイメージのビルド $ docker build -t tsukapah/elasticmq:0.11.0 . Sending build context to Docker daemon 2.048 kB Step 1 : FROM java:8 8: Pulling from library/java 386a066cd84a: Pull complete 75ea84187083: Pull complete 88b459c9f665: Pull complete 690dbea0e4ca: Pull complete 7e401cdd6f18: Pull complete a58186ddf9a0: Pull complete 49999ed55bc4: Pull complete eb40561aad8f: Pull complete Digest: sha256:dd0fc686a5584c0c7f3e50dd84ddc42fae400c27a21d8ca98dad190aff5e9d52 Status: Downloaded newer image for java:8 ---\u003e 861e95c114d6 Step 2 : ADD https://s3-eu-west-1.amazonaws.com/softwaremill-public/elasticmq-server-0.11.0.jar /elasticmq/elasticmq-server-0.11.0.jar Downloading 30.2 MB/30.2 MB ---\u003e 55fa5752ace4 Removing intermediate container 2529a37411e1 Step 3 : EXPOSE 9324 ---\u003e Running in 0465d32da4e8 ---\u003e 052963c601f8 Removing intermediate container 0465d32da4e8 Step 4 : ENTRYPOINT java -jar /elasticmq/elasticmq-server-0.11.0.jar ---\u003e Running in e283caeeb0b2 ---\u003e 3f6b0738e570 Removing intermediate container e283caeeb0b2 Successfully built 3f6b0738e570 コンテナの起動 docker run -d --name=elasticmq -p 9324:9324 tsukapah/elasticmq:0.11.0 082c9ffb6c1048615b72fabf1440241f77f9decbf74adb142fae75b0bcacfd2c どうやら起動したみたいです。\naws-cliを使って接続してみる $ aws sqs list-queues --endpoint-url http://localhost:9324 なんも出力されない。まぁQueueがないので当然なんだけど。 ちなみにCredentialやDefaultRegionが設定されていないと以下の感じでエラーが出ます。 ダミーでもいいので設定しましょう。\n$ aws sqs list-queues --endpoint-url http://localhost:9324 You must specify a region. You can also configure your region by running \"aws configure\". Queueの作成 $ aws sqs create-queue --queue-name test --endpoint-url http://localhost:9324 { \"QueueUrl\": \"http://localhost:9324/queue/test\" } お、どうやらできたっぽい。\nQueueの確認 $ aws sqs list-queues --endpoint-url http://localhost:9324 { \"QueueUrls\": [ \"http://localhost:9324/queue/test\" ] } メッセージの投入 $ aws sqs send-message --queue-url http://localhost:9324/queue/test --message-body \"Information about the largest city in Any Region.\" --endpoint-url http://localhost:9324 { \"MD5OfMessageBody\": \"51b0a3256d59467f973009b739163aa0\", \"MD5OfMessageAttributes\": \"d41d8cd98f00b204e9800998ecf8427e\", \"MessageId\": \"8df11eeb-e83c-4076-8b63-1edec5265402\" } 入ったみたいです。 --queue-urlと--endpoint-urlが冗長な感じで気持ち悪いですが、どっちも必要です。\nメッセージの取得 $ aws sqs receive-message --queue-url http://localhost:9324/queue/test --endpoint-url http://localhost:9324 { \"Messages\": [ { \"Body\": \"Information about the largest city in Any Region.\", \"MD5OfMessageAttributes\": \"d41d8cd98f00b204e9800998ecf8427e\", \"ReceiptHandle\": \"8df11eeb-e83c-4076-8b63-1edec5265402#0f0d12eb-dd37-4ac8-a11d-a8c41420eca0\", \"MD5OfBody\": \"51b0a3256d59467f973009b739163aa0\", \"MessageId\": \"8df11eeb-e83c-4076-8b63-1edec5265402\" } ] } 無事取り出せました。\n簡単でした。\n",
-  "wordCount" : "261",
-  "inLanguage": "en",
-  "datePublished": "2016-11-23T23:31:54+09:00",
+  "wordCount" : "700",
+  "inLanguage": "ja",
+  "image": "https://tsukapah.github.io/og-image.png","datePublished": "2016-11-23T23:31:54+09:00",
   "dateModified": "2022-04-17T22:59:05+09:00",
+  "author":{
+    "@type": "Person",
+    "name": "tsukapah"
+  },
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/"
@@ -168,6 +181,21 @@
             </div>
         </div>
         <ul id="menu">
+            <li>
+                <a href="https://tsukapah.github.io/archives/" title="記事一覧">
+                    <span>記事一覧</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/tags/" title="タグ">
+                    <span>タグ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/search/" title="検索">
+                    <span>検索</span>
+                </a>
+            </li>
         </ul>
     </nav>
 </header>
@@ -179,101 +207,129 @@
     <h1 class="post-title entry-hint-parent">
       ローカルにAmazonSQS互換のMQを起動して使ってみる
     </h1>
-    <div class="post-description">
-      ※当記事は[個人ブログ](https://tech.tsukapah.com/elasticmq/)に移行しました
-    </div>
-    <div class="post-meta"><span title='2016-11-23 23:31:54 +0900 +0900'>November 23, 2016</span>
+    <div class="post-meta"><span title='2016-11-23 23:31:54 +0900 +0900'>2016年11月23日</span>
 
 </div>
-  </header> 
+  </header> <div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">目次</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#dockerfile%e3%81%ae%e4%bd%9c%e6%88%90" aria-label="Dockerfileの作成">Dockerfileの作成</a></li>
+                <li>
+                    <a href="#%e3%82%b3%e3%83%b3%e3%83%86%e3%83%8a%e3%82%a4%e3%83%a1%e3%83%bc%e3%82%b8%e3%81%ae%e3%83%93%e3%83%ab%e3%83%89" aria-label="コンテナイメージのビルド">コンテナイメージのビルド</a></li>
+                <li>
+                    <a href="#%e3%82%b3%e3%83%b3%e3%83%86%e3%83%8a%e3%81%ae%e8%b5%b7%e5%8b%95" aria-label="コンテナの起動">コンテナの起動</a></li>
+                <li>
+                    <a href="#aws-cli%e3%82%92%e4%bd%bf%e3%81%a3%e3%81%a6%e6%8e%a5%e7%b6%9a%e3%81%97%e3%81%a6%e3%81%bf%e3%82%8b" aria-label="aws-cliを使って接続してみる">aws-cliを使って接続してみる</a><ul>
+                        
+                <li>
+                    <a href="#queue%e3%81%ae%e4%bd%9c%e6%88%90" aria-label="Queueの作成">Queueの作成</a></li>
+                <li>
+                    <a href="#queue%e3%81%ae%e7%a2%ba%e8%aa%8d" aria-label="Queueの確認">Queueの確認</a></li>
+                <li>
+                    <a href="#%e3%83%a1%e3%83%83%e3%82%bb%e3%83%bc%e3%82%b8%e3%81%ae%e6%8a%95%e5%85%a5" aria-label="メッセージの投入">メッセージの投入</a></li>
+                <li>
+                    <a href="#%e3%83%a1%e3%83%83%e3%82%bb%e3%83%bc%e3%82%b8%e3%81%ae%e5%8f%96%e5%be%97" aria-label="メッセージの取得">メッセージの取得</a>
+                </li>
+            </ul>
+            </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
   <div class="post-content"><p>※当記事は<a href="https://tech.tsukapah.com/elasticmq/">個人ブログ</a>に移行しました</p>
 <p>最近<a href="https://github.com/adamw/elasticmq">ElasticMQ</a>というのを知りました。
 Amazon SQS-compatible interface ということで、Amazon SQSを使ったアプリケーション開発が捗りそうです。
 ちょうど試そうと思った今日(2016/11/23)にVersion 0.11.0になっていました。
 java6以降が入ってれば動くようです。
 今回はDockerで動かして、aws-cliで接続してみたいと思います。</p>
-<h1 id="dockerfileの作成">Dockerfileの作成<a hidden class="anchor" aria-hidden="true" href="#dockerfileの作成">#</a></h1>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-Dockerfile" data-lang="Dockerfile"><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> <span style="color:#e6db74">java:8</span><span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">ADD</span> https://s3-eu-west-1.amazonaws.com/softwaremill-public/elasticmq-server-0.11.0.jar /elasticmq/elasticmq-server-0.11.0.jar<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">EXPOSE</span> <span style="color:#e6db74">9324</span><span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">ENTRYPOINT</span> [<span style="color:#e6db74">&#34;java&#34;</span>,<span style="color:#e6db74">&#34;-jar&#34;</span>,<span style="color:#e6db74">&#34;/elasticmq/elasticmq-server-0.11.0.jar&#34;</span>]<span style="color:#960050;background-color:#1e0010">
-</span></span></span></code></pre></div><h1 id="コンテナイメージのビルド">コンテナイメージのビルド<a hidden class="anchor" aria-hidden="true" href="#コンテナイメージのビルド">#</a></h1>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ docker build -t tsukapah/elasticmq:0.11.0 .
-</span></span><span style="display:flex;"><span>Sending build context to Docker daemon 2.048 kB
-</span></span><span style="display:flex;"><span>Step <span style="color:#ae81ff">1</span> : FROM java:8
-</span></span><span style="display:flex;"><span>8: Pulling from library/java
-</span></span><span style="display:flex;"><span>386a066cd84a: Pull complete
-</span></span><span style="display:flex;"><span>75ea84187083: Pull complete
-</span></span><span style="display:flex;"><span>88b459c9f665: Pull complete
-</span></span><span style="display:flex;"><span>690dbea0e4ca: Pull complete
-</span></span><span style="display:flex;"><span>7e401cdd6f18: Pull complete
-</span></span><span style="display:flex;"><span>a58186ddf9a0: Pull complete
-</span></span><span style="display:flex;"><span>49999ed55bc4: Pull complete
-</span></span><span style="display:flex;"><span>eb40561aad8f: Pull complete
-</span></span><span style="display:flex;"><span>Digest: sha256:dd0fc686a5584c0c7f3e50dd84ddc42fae400c27a21d8ca98dad190aff5e9d52
-</span></span><span style="display:flex;"><span>Status: Downloaded newer image <span style="color:#66d9ef">for</span> java:8
-</span></span><span style="display:flex;"><span> ---&gt; 861e95c114d6
-</span></span><span style="display:flex;"><span>Step <span style="color:#ae81ff">2</span> : ADD https://s3-eu-west-1.amazonaws.com/softwaremill-public/elasticmq-server-0.11.0.jar /elasticmq/elasticmq-server-0.11.0.jar
-</span></span><span style="display:flex;"><span>Downloading  30.2 MB/30.2 MB
-</span></span><span style="display:flex;"><span> ---&gt; 55fa5752ace4
-</span></span><span style="display:flex;"><span>Removing intermediate container 2529a37411e1
-</span></span><span style="display:flex;"><span>Step <span style="color:#ae81ff">3</span> : EXPOSE <span style="color:#ae81ff">9324</span>
-</span></span><span style="display:flex;"><span> ---&gt; Running in 0465d32da4e8
-</span></span><span style="display:flex;"><span> ---&gt; 052963c601f8
-</span></span><span style="display:flex;"><span>Removing intermediate container 0465d32da4e8
-</span></span><span style="display:flex;"><span>Step <span style="color:#ae81ff">4</span> : ENTRYPOINT java -jar /elasticmq/elasticmq-server-0.11.0.jar
-</span></span><span style="display:flex;"><span> ---&gt; Running in e283caeeb0b2
-</span></span><span style="display:flex;"><span> ---&gt; 3f6b0738e570
-</span></span><span style="display:flex;"><span>Removing intermediate container e283caeeb0b2
-</span></span><span style="display:flex;"><span>Successfully built 3f6b0738e570
-</span></span></code></pre></div><h1 id="コンテナの起動">コンテナの起動<a hidden class="anchor" aria-hidden="true" href="#コンテナの起動">#</a></h1>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d --name<span style="color:#f92672">=</span>elasticmq -p 9324:9324 tsukapah/elasticmq:0.11.0
-</span></span><span style="display:flex;"><span>082c9ffb6c1048615b72fabf1440241f77f9decbf74adb142fae75b0bcacfd2c
-</span></span></code></pre></div><p>どうやら起動したみたいです。</p>
-<h1 id="aws-cliを使って接続してみる">aws-cliを使って接続してみる<a hidden class="anchor" aria-hidden="true" href="#aws-cliを使って接続してみる">#</a></h1>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ aws sqs list-queues --endpoint-url http://localhost:9324
-</span></span></code></pre></div><p>なんも出力されない。まぁQueueがないので当然なんだけど。
+<h2 id="dockerfileの作成">Dockerfileの作成<a hidden class="anchor" aria-hidden="true" href="#dockerfileの作成">#</a></h2>
+<div class="code-block" data-title="Dockerfile"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-docker" data-lang="docker"><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="s">java:8</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">ADD</span> https://s3-eu-west-1.amazonaws.com/softwaremill-public/elasticmq-server-0.11.0.jar /elasticmq/elasticmq-server-0.11.0.jar<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">EXPOSE</span><span class="w"> </span><span class="s">9324</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">ENTRYPOINT</span> <span class="p">[</span><span class="s2">&#34;java&#34;</span><span class="p">,</span><span class="s2">&#34;-jar&#34;</span><span class="p">,</span><span class="s2">&#34;/elasticmq/elasticmq-server-0.11.0.jar&#34;</span><span class="p">]</span></span></span></code></pre></div></div>
+<h2 id="コンテナイメージのビルド">コンテナイメージのビルド<a hidden class="anchor" aria-hidden="true" href="#コンテナイメージのビルド">#</a></h2>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ docker build -t tsukapah/elasticmq:0.11.0 .
+</span></span><span class="line"><span class="cl">Sending build context to Docker daemon 2.048 kB
+</span></span><span class="line"><span class="cl">Step <span class="m">1</span> : FROM java:8
+</span></span><span class="line"><span class="cl">8: Pulling from library/java
+</span></span><span class="line"><span class="cl">386a066cd84a: Pull <span class="nb">complete</span>
+</span></span><span class="line"><span class="cl">75ea84187083: Pull <span class="nb">complete</span>
+</span></span><span class="line"><span class="cl">88b459c9f665: Pull <span class="nb">complete</span>
+</span></span><span class="line"><span class="cl">690dbea0e4ca: Pull <span class="nb">complete</span>
+</span></span><span class="line"><span class="cl">7e401cdd6f18: Pull <span class="nb">complete</span>
+</span></span><span class="line"><span class="cl">a58186ddf9a0: Pull <span class="nb">complete</span>
+</span></span><span class="line"><span class="cl">49999ed55bc4: Pull <span class="nb">complete</span>
+</span></span><span class="line"><span class="cl">eb40561aad8f: Pull <span class="nb">complete</span>
+</span></span><span class="line"><span class="cl">Digest: sha256:dd0fc686a5584c0c7f3e50dd84ddc42fae400c27a21d8ca98dad190aff5e9d52
+</span></span><span class="line"><span class="cl">Status: Downloaded newer image <span class="k">for</span> java:8
+</span></span><span class="line"><span class="cl"> ---&gt; 861e95c114d6
+</span></span><span class="line"><span class="cl">Step <span class="m">2</span> : ADD https://s3-eu-west-1.amazonaws.com/softwaremill-public/elasticmq-server-0.11.0.jar /elasticmq/elasticmq-server-0.11.0.jar
+</span></span><span class="line"><span class="cl">Downloading  30.2 MB/30.2 MB
+</span></span><span class="line"><span class="cl"> ---&gt; 55fa5752ace4
+</span></span><span class="line"><span class="cl">Removing intermediate container 2529a37411e1
+</span></span><span class="line"><span class="cl">Step <span class="m">3</span> : EXPOSE <span class="m">9324</span>
+</span></span><span class="line"><span class="cl"> ---&gt; Running in 0465d32da4e8
+</span></span><span class="line"><span class="cl"> ---&gt; 052963c601f8
+</span></span><span class="line"><span class="cl">Removing intermediate container 0465d32da4e8
+</span></span><span class="line"><span class="cl">Step <span class="m">4</span> : ENTRYPOINT java -jar /elasticmq/elasticmq-server-0.11.0.jar
+</span></span><span class="line"><span class="cl"> ---&gt; Running in e283caeeb0b2
+</span></span><span class="line"><span class="cl"> ---&gt; 3f6b0738e570
+</span></span><span class="line"><span class="cl">Removing intermediate container e283caeeb0b2
+</span></span><span class="line"><span class="cl">Successfully built 3f6b0738e570</span></span></code></pre></div></div>
+<h2 id="コンテナの起動">コンテナの起動<a hidden class="anchor" aria-hidden="true" href="#コンテナの起動">#</a></h2>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker run -d --name<span class="o">=</span>elasticmq -p 9324:9324 tsukapah/elasticmq:0.11.0
+</span></span><span class="line"><span class="cl">082c9ffb6c1048615b72fabf1440241f77f9decbf74adb142fae75b0bcacfd2c</span></span></code></pre></div></div>
+<p>どうやら起動したみたいです。</p>
+<h2 id="aws-cliを使って接続してみる">aws-cliを使って接続してみる<a hidden class="anchor" aria-hidden="true" href="#aws-cliを使って接続してみる">#</a></h2>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ aws sqs list-queues --endpoint-url http://localhost:9324</span></span></code></pre></div></div>
+<p>なんも出力されない。まぁQueueがないので当然なんだけど。
 ちなみにCredentialやDefaultRegionが設定されていないと以下の感じでエラーが出ます。
 ダミーでもいいので設定しましょう。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ aws sqs list-queues --endpoint-url http://localhost:9324
-</span></span><span style="display:flex;"><span>You must specify a region. You can also configure your region by running <span style="color:#e6db74">&#34;aws configure&#34;</span>.
-</span></span></code></pre></div><h2 id="queueの作成">Queueの作成<a hidden class="anchor" aria-hidden="true" href="#queueの作成">#</a></h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ aws sqs create-queue --queue-name test --endpoint-url http://localhost:9324
-</span></span><span style="display:flex;"><span><span style="color:#f92672">{</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;QueueUrl&#34;</span>: <span style="color:#e6db74">&#34;http://localhost:9324/queue/test&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
-</span></span></code></pre></div><p>お、どうやらできたっぽい。</p>
-<h2 id="queueの確認">Queueの確認<a hidden class="anchor" aria-hidden="true" href="#queueの確認">#</a></h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ aws sqs list-queues --endpoint-url http://localhost:9324
-</span></span><span style="display:flex;"><span><span style="color:#f92672">{</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;QueueUrls&#34;</span>: <span style="color:#f92672">[</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;http://localhost:9324/queue/test&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">]</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
-</span></span></code></pre></div><h2 id="メッセージの投入">メッセージの投入<a hidden class="anchor" aria-hidden="true" href="#メッセージの投入">#</a></h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ aws sqs send-message --queue-url http://localhost:9324/queue/test --message-body <span style="color:#e6db74">&#34;Information about the largest city in Any Region.&#34;</span> --endpoint-url http://localhost:9324
-</span></span><span style="display:flex;"><span><span style="color:#f92672">{</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;MD5OfMessageBody&#34;</span>: <span style="color:#e6db74">&#34;51b0a3256d59467f973009b739163aa0&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;MD5OfMessageAttributes&#34;</span>: <span style="color:#e6db74">&#34;d41d8cd98f00b204e9800998ecf8427e&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;MessageId&#34;</span>: <span style="color:#e6db74">&#34;8df11eeb-e83c-4076-8b63-1edec5265402&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
-</span></span></code></pre></div><p>入ったみたいです。
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ aws sqs list-queues --endpoint-url http://localhost:9324
+</span></span><span class="line"><span class="cl">You must specify a region. You can also configure your region by running <span class="s2">&#34;aws configure&#34;</span>.</span></span></code></pre></div></div>
+<h3 id="queueの作成">Queueの作成<a hidden class="anchor" aria-hidden="true" href="#queueの作成">#</a></h3>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ aws sqs create-queue --queue-name <span class="nb">test</span> --endpoint-url http://localhost:9324
+</span></span><span class="line"><span class="cl"><span class="o">{</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;QueueUrl&#34;</span>: <span class="s2">&#34;http://localhost:9324/queue/test&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span></span></span></code></pre></div></div>
+<p>お、どうやらできたっぽい。</p>
+<h3 id="queueの確認">Queueの確認<a hidden class="anchor" aria-hidden="true" href="#queueの確認">#</a></h3>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ aws sqs list-queues --endpoint-url http://localhost:9324
+</span></span><span class="line"><span class="cl"><span class="o">{</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;QueueUrls&#34;</span>: <span class="o">[</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;http://localhost:9324/queue/test&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="o">]</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span></span></span></code></pre></div></div>
+<h3 id="メッセージの投入">メッセージの投入<a hidden class="anchor" aria-hidden="true" href="#メッセージの投入">#</a></h3>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ aws sqs send-message --queue-url http://localhost:9324/queue/test --message-body <span class="s2">&#34;Information about the largest city in Any Region.&#34;</span> --endpoint-url http://localhost:9324
+</span></span><span class="line"><span class="cl"><span class="o">{</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;MD5OfMessageBody&#34;</span>: <span class="s2">&#34;51b0a3256d59467f973009b739163aa0&#34;</span>,
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;MD5OfMessageAttributes&#34;</span>: <span class="s2">&#34;d41d8cd98f00b204e9800998ecf8427e&#34;</span>,
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;MessageId&#34;</span>: <span class="s2">&#34;8df11eeb-e83c-4076-8b63-1edec5265402&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span></span></span></code></pre></div></div>
+<p>入ったみたいです。
 <code>--queue-url</code>と<code>--endpoint-url</code>が冗長な感じで気持ち悪いですが、どっちも必要です。</p>
-<h2 id="メッセージの取得">メッセージの取得<a hidden class="anchor" aria-hidden="true" href="#メッセージの取得">#</a></h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ aws sqs receive-message --queue-url http://localhost:9324/queue/test --endpoint-url http://localhost:9324
-</span></span><span style="display:flex;"><span><span style="color:#f92672">{</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Messages&#34;</span>: <span style="color:#f92672">[</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">{</span>
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;Body&#34;</span>: <span style="color:#e6db74">&#34;Information about the largest city in Any Region.&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;MD5OfMessageAttributes&#34;</span>: <span style="color:#e6db74">&#34;d41d8cd98f00b204e9800998ecf8427e&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ReceiptHandle&#34;</span>: <span style="color:#e6db74">&#34;8df11eeb-e83c-4076-8b63-1edec5265402#0f0d12eb-dd37-4ac8-a11d-a8c41420eca0&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;MD5OfBody&#34;</span>: <span style="color:#e6db74">&#34;51b0a3256d59467f973009b739163aa0&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;MessageId&#34;</span>: <span style="color:#e6db74">&#34;8df11eeb-e83c-4076-8b63-1edec5265402&#34;</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">}</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">]</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
-</span></span></code></pre></div><p>無事取り出せました。</p>
+<h3 id="メッセージの取得">メッセージの取得<a hidden class="anchor" aria-hidden="true" href="#メッセージの取得">#</a></h3>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ aws sqs receive-message --queue-url http://localhost:9324/queue/test --endpoint-url http://localhost:9324
+</span></span><span class="line"><span class="cl"><span class="o">{</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;Messages&#34;</span>: <span class="o">[</span>
+</span></span><span class="line"><span class="cl">        <span class="o">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;Body&#34;</span>: <span class="s2">&#34;Information about the largest city in Any Region.&#34;</span>,
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;MD5OfMessageAttributes&#34;</span>: <span class="s2">&#34;d41d8cd98f00b204e9800998ecf8427e&#34;</span>,
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;ReceiptHandle&#34;</span>: <span class="s2">&#34;8df11eeb-e83c-4076-8b63-1edec5265402#0f0d12eb-dd37-4ac8-a11d-a8c41420eca0&#34;</span>,
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;MD5OfBody&#34;</span>: <span class="s2">&#34;51b0a3256d59467f973009b739163aa0&#34;</span>,
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;MessageId&#34;</span>: <span class="s2">&#34;8df11eeb-e83c-4076-8b63-1edec5265402&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="o">}</span>
+</span></span><span class="line"><span class="cl">    <span class="o">]</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span></span></span></code></pre></div></div>
+<p>無事取り出せました。</p>
 <hr>
 <p>簡単でした。</p>
 
@@ -287,6 +343,19 @@ java6以降が入ってれば動くようです。
       <li><a href="https://tsukapah.github.io/tags/sqs/">Sqs</a></li>
       <li><a href="https://tsukapah.github.io/tags/elasticmq/">ElasticMQ</a></li>
     </ul>
+<nav class="paginav">
+  <a class="prev" href="https://tsukapah.github.io/posts/2016-12-05-dockerfluentd-logging-driverltsv/">
+    <span class="title">« 前へ</span>
+    <br>
+    <span>DockerのFluentd logging driverを通したltsv形式アクセスログをパースする</span>
+  </a>
+  <a class="next" href="https://tsukapah.github.io/posts/2016-11-08-docker-for-mac80/">
+    <span class="title">次へ »</span>
+    <br>
+    <span>Docker for Macでローカルの80番ポートにマッピングしたらつまづいた</span>
+  </a>
+</nav>
+
   </footer>
 </article>
     </main>
@@ -365,6 +434,53 @@ java6以降が入ってれば動くようです。
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'コピー';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'コピーされました!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'コピー';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 

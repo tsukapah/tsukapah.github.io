@@ -4,6 +4,11 @@
     <title>Athena on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/athena/</link>
     <description>Recent content in Athena on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Sun, 17 Apr 2022 22:57:53 +0900</lastBuildDate>
@@ -13,7 +18,11 @@
       <link>https://tsukapah.github.io/posts/2016-12-09-amazon-athenacloudfront/</link>
       <pubDate>Fri, 09 Dec 2016 18:57:01 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-12-09-amazon-athenacloudfront/</guid>
-      <description>※当記事は[個人ブログ](https://tech.tsukapah.com/athena-cloudfront/)に移行しました</description>
+      <description>&lt;p&gt;※当記事は&lt;a href=&#34;https://tech.tsukapah.com/athena-cloudfront/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
+&lt;p&gt;AWS re:Invent 2016 で発表された新サービス Amazon Athenaを早速(?)使ってみました。
+S3にログを置いたままサーバレスでクエリが発行できるので集計等が捗ります。
+すでに同様の記事も見かけましたが、デリミタの指定でうまくいかずにハマったのでメモ。
+なお、CloudFrontのLogging設定はこの記事では触れません。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

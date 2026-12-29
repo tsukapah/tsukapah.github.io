@@ -4,6 +4,11 @@
     <title>Sed on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/sed/</link>
     <description>Recent content in Sed on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Mon, 11 Apr 2022 22:44:51 +0900</lastBuildDate>
@@ -13,14 +18,33 @@
       <link>https://tsukapah.github.io/posts/2018-02-08-sedpython/</link>
       <pubDate>Thu, 08 Feb 2018 22:13:00 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2018-02-08-sedpython/</guid>
-      <description>```before.txt</description>
+      <description>&lt;h2 id=&#34;やりたいこと&#34;&gt;やりたいこと&lt;/h2&gt;
+&lt;div class=&#34;code-block&#34; data-title=&#34;before.txt&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;aiueo
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;kakikukeko
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sashisuseso
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;tachitsuteto
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;naninuneno
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;hahifuheho
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;mamimumemo
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;yayuyo
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;wawon&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;例えば上記のようなファイルがあったとして、以下のように置換したいとします。&lt;/p&gt;
+&lt;div class=&#34;code-block&#34; data-title=&#34;after.txt&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;aiueo
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;gagigugeko
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;wawon&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;つまり、&lt;code&gt;kakikukeko&lt;/code&gt;の行から&lt;code&gt;yayuyo&lt;/code&gt;の行までを&lt;code&gt;gagigugego&lt;/code&gt;に置き換えたいわけです。&lt;/p&gt;</description>
     </item>
     <item>
       <title>sedの区切り文字</title>
       <link>https://tsukapah.github.io/posts/2016-08-26-sed/</link>
       <pubDate>Fri, 26 Aug 2016 16:18:00 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-08-26-sed/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/sed-delimiter/)に移行しました</description>
+      <description>&lt;p&gt;※こちらの記事は&lt;a href=&#34;https://tech.tsukapah.com/sed-delimiter/&#34;&gt;個人ブログ&lt;/a&gt;に移行しました&lt;/p&gt;
+&lt;p&gt;sedコマンドでファイルパスを置換したい時とか、
+たいてい以下みたいな感じに書くと思う。&lt;/p&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ &lt;span class=&#34;nb&#34;&gt;echo&lt;/span&gt; /path/to/file &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; sed -e &lt;span class=&#34;s1&#34;&gt;&amp;#39;s/path\/to/path2/g&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;/path2/file&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;code&gt;/&lt;/code&gt;をエスケープしなければいけないのでそのままコピペできなかったり見づらかったりいろいろ面倒。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>
