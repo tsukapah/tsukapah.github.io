@@ -7,7 +7,6 @@ aliases:
 - /limited-codedeploy/
 tags:
 - AWS
-- limit
 - CodeDeploy
 params:
   qiita_url: https://qiita.com/tsukapah/items/5e72ac521a20b0619208

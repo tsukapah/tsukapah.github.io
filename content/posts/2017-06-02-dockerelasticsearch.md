@@ -8,7 +8,6 @@ aliases:
 tags:
 - Elasticsearch
 - Docker
-- docker-machine
 params:
   qiita_url: https://qiita.com/tsukapah/items/1df305026f55cdc77b4b
   qiita_id: 1df305026f55cdc77b4b

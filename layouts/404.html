@@ -1,0 +1,12 @@
+{{- define "main" }}
+<div class="page-404">
+  <p class="page-404-code" aria-hidden="true">404</p>
+  <h1>ページが見つかりません</h1>
+  <p>URLが変わったか、ページが削除された可能性があります。</p>
+  <ul>
+    <li><a href="{{ "/" | absURL }}">トップへ戻る</a></li>
+    <li><a href="{{ "/search/" | absURL }}">記事を検索する</a></li>
+    <li><a href="{{ "/archives/" | absURL }}">記事一覧を見る</a></li>
+  </ul>
+</div>
+{{- end }}

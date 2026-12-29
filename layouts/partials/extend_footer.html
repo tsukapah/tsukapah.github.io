@@ -1,0 +1,13 @@
+{{- /* 前後の記事へのリンクが見えている間は「上へ戻る」を隠し、重ならないようにする */ -}}
+{{- if .IsPage }}
+<script>
+    (function () {
+        const nav = document.querySelector('.paginav');
+        const top = document.getElementById('top-link');
+        if (!nav || !top || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(function (entries) {
+            top.classList.toggle('is-hidden', entries[entries.length - 1].isIntersecting);
+        }).observe(nav);
+    })();
+</script>
+{{- end }}

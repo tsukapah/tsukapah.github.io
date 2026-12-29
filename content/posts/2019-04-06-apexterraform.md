@@ -6,7 +6,7 @@ draft: false
 tags:
 - AWS
 - Apex
-- lambda
+- Lambda
 - Terraform
 - APIGateway
 params:

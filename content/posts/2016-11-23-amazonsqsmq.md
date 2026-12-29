@@ -8,7 +8,7 @@ aliases:
 tags:
 - Docker
 - aws-cli
-- sqs
+- SQS
 - ElasticMQ
 params:
   qiita_url: https://qiita.com/tsukapah/items/0ba64ac734e885f6e8e8

@@ -6,8 +6,7 @@ draft: false
 tags:
 - Bash
 - Mac
-- homebrew
-- brew
+- Homebrew
 - pyenv
 params:
   qiita_url: https://qiita.com/tsukapah/items/40462aa2311ce6269571

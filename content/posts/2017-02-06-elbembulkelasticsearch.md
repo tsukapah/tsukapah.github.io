@@ -8,7 +8,7 @@ aliases:
 tags:
 - AWS
 - S3
-- elb
+- ELB
 - Elasticsearch
 - Embulk
 params:

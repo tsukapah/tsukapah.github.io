@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>Bitbucket Pilelines/Deployments入門 | tsukapah のブログ</title>
-<meta name="keywords" content="AWS, S3, Bitbucket, CloudFront, BitbucketPipelines">
+<meta name="keywords" content="AWS, S3, Bitbucket, CloudFront">
 <meta name="description" content="はじめに
 Amazon S3とCloudFrontを使用してスタティックなWebコンテンツを配信・運用しているんですが、
 「AWSのコンソールポチポチするのストレス更新時の運用を楽にしたいんじゃ！」というディレクターやデザイナーの要望に答えるためにBitbucket Pipelinesを使用して自動化してみました。
 スタティックなファイルのデプロイなので、PipelinesとしてもDeploymentsとしても入門レベルの内容だと思います。">
 <meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2018-03-05-bitbucket-pilelinesdeployments/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.416bb702c3e637d8e881a0609bc8be1c30cd66103ddca0f5a1a9f6f884dd52d6.css" integrity="sha256-QWu3AsPmN9jogaBgm8i&#43;HDDNZhA93KD1oan2&#43;ITdUtY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -86,7 +86,6 @@ Amazon S3とCloudFrontを使用してスタティックなWebコンテンツを�
     <meta property="article:tag" content="S3">
     <meta property="article:tag" content="Bitbucket">
     <meta property="article:tag" content="CloudFront">
-    <meta property="article:tag" content="BitbucketPipelines">
       <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -103,7 +102,7 @@ Amazon S3とCloudFrontを使用してスタティックなWebコンテンツを�
     {
       "@type": "ListItem",
       "position":  1 ,
-      "name": "Posts",
+      "name": "posts",
       "item": "https://tsukapah.github.io/posts/"
     }, 
     {
@@ -123,7 +122,7 @@ Amazon S3とCloudFrontを使用してスタティックなWebコンテンツを�
   "name": "Bitbucket Pilelines\/Deployments入門",
   "description": "はじめに Amazon S3とCloudFrontを使用してスタティックなWebコンテンツを配信・運用しているんですが、 「AWSのコンソールポチポチするのストレス更新時の運用を楽にしたいんじゃ！」というディレクターやデザイナーの要望に答えるためにBitbucket Pipelinesを使用して自動化してみました。 スタティックなファイルのデプロイなので、PipelinesとしてもDeploymentsとしても入門レベルの内容だと思います。\n",
   "keywords": [
-    "AWS", "S3", "Bitbucket", "CloudFront", "BitbucketPipelines"
+    "AWS", "S3", "Bitbucket", "CloudFront"
   ],
   "articleBody": "はじめに Amazon S3とCloudFrontを使用してスタティックなWebコンテンツを配信・運用しているんですが、 「AWSのコンソールポチポチするのストレス更新時の運用を楽にしたいんじゃ！」というディレクターやデザイナーの要望に答えるためにBitbucket Pipelinesを使用して自動化してみました。 スタティックなファイルのデプロイなので、PipelinesとしてもDeploymentsとしても入門レベルの内容だと思います。\n前提 S3+CloudFrontでコンテンツ配信できる環境が整っていること BitBucketのGitリポジトリがあること 手順 1. IAMユーザの作成 Bitbucket Pipelinesがデプロイに使用するIAMユーザを作成します。 IAMにはS3のオブジェクトを更新するのに必要な権限と、CloudFrontのInvalidationリクエストができる権限が必要です。 ポリシーそのものは適宜作成してください。\nユーザを作成したら、アクセスキーの生成をしてキーペアを取得してください。\n2. BitBucketの設定 2.1 Pipelinesの有効化 リポジトリの左メニューより　設定 \u003e PIPELINES Setting \u003e Enable Pipelinesを有効にします。\n2.2 環境変数の設定 リポジトリの左メニューより　設定 \u003e PIPELINES Environment variablesに進み、以下の環境変数を定義します。\nVariable name Value Secured AWS_ACCESS_KEY_ID 手順1で取得したACCESS_KEY_ID ✔️ AWS_SECRET_ACCESS_KEY 手順1で取得したSECRET_ACCESS_KEY ✔️ CONTENTS_BUCKET デプロイ先のバケット名 DISTRIBUTION_ID CloudFront distributionのID なんらかの理由でS3のバケットが変更になったり、CloudFrontのDistributionが変わったりした場合でもGitのコミットなしで変更できるようにキーペア以外も環境変数で定義してみました。\n2.3 Pipelineの定義 以下のファイルをリポジトリ直下にコミットします。\nimage: python:3.6.4 pipelines: branches: master: - step: name: Print Message caches: - pip script: - echo \"Deploy process to production environment started\" - step: name: Deploy to Production(push to S3 and cache invalidation) deployment: production trigger: manual caches: - pip script: # Install - pip install awscli # Push to S3 - aws s3 sync . s3://${CONTENTS_BUCKET} --delete --exclude '.git/*' --exclude '.gitignore' --exclude 'README.md' --exclude 'bitbucket-pipelines.yml' # Requesting cache invalidation - aws cloudfront create-invalidation --distribution-id ${DISTRIBUTION_ID} --path '/*' この内容の場合、リモートリポジトリ(Bitbucket)のmasterブランチにマージされるとPipelineが走り出します。 trigger: manualは最初のstepには記述できないようなので、echoでメッセージを出力するだけのstepを記述し、2つめのstepに処理を記載しています。\nこれでデプロイはPipelinesの画面からボタンを押すだけでできるようになり、また、Deploymentsの画面からどのコミットがデプロイされているのかを追えるようになるので便利です。\n",
   "wordCount" : "1085",
@@ -338,7 +337,6 @@ IAMには<code>S3のオブジェクトを更新するのに必要</code>な権�
       <li><a href="https://tsukapah.github.io/tags/s3/">S3</a></li>
       <li><a href="https://tsukapah.github.io/tags/bitbucket/">Bitbucket</a></li>
       <li><a href="https://tsukapah.github.io/tags/cloudfront/">CloudFront</a></li>
-      <li><a href="https://tsukapah.github.io/tags/bitbucketpipelines/">BitbucketPipelines</a></li>
     </ul>
 <nav class="paginav">
   <a class="prev" href="https://tsukapah.github.io/posts/2019-04-06-apexterraform/">
@@ -371,6 +369,17 @@ IAMには<code>S3のオブジェクトを更新するのに必要</code>な権�
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+<script>
+    (function () {
+        const nav = document.querySelector('.paginav');
+        const top = document.getElementById('top-link');
+        if (!nav || !top || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(function (entries) {
+            top.classList.toggle('is-hidden', entries[entries.length - 1].isIntersecting);
+        }).observe(nav);
+    })();
+</script>
+
 
 <script>
     let menu = document.getElementById('menu');

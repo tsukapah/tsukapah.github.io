@@ -11,7 +11,7 @@
 PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。">
 <meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2016-06-07-cloudformationcodedeploy/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.416bb702c3e637d8e881a0609bc8be1c30cd66103ddca0f5a1a9f6f884dd52d6.css" integrity="sha256-QWu3AsPmN9jogaBgm8i&#43;HDDNZhA93KD1oan2&#43;ITdUtY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -83,7 +83,7 @@ PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待って
     <meta property="article:modified_time" content="2022-04-10T17:46:13+09:00">
     <meta property="article:tag" content="AWS">
     <meta property="article:tag" content="CloudFormation">
-    <meta property="article:tag" content="Aws-Cli">
+    <meta property="article:tag" content="aws-cli">
     <meta property="article:tag" content="CodeDeploy">
       <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
@@ -102,7 +102,7 @@ PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待って
     {
       "@type": "ListItem",
       "position":  1 ,
-      "name": "Posts",
+      "name": "posts",
       "item": "https://tsukapah.github.io/posts/"
     }, 
     {
@@ -390,7 +390,7 @@ PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待って
     <ul class="post-tags">
       <li><a href="https://tsukapah.github.io/tags/aws/">AWS</a></li>
       <li><a href="https://tsukapah.github.io/tags/cloudformation/">CloudFormation</a></li>
-      <li><a href="https://tsukapah.github.io/tags/aws-cli/">Aws-Cli</a></li>
+      <li><a href="https://tsukapah.github.io/tags/aws-cli/">aws-cli</a></li>
       <li><a href="https://tsukapah.github.io/tags/codedeploy/">CodeDeploy</a></li>
     </ul>
 <nav class="paginav">
@@ -424,6 +424,17 @@ PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待って
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+<script>
+    (function () {
+        const nav = document.querySelector('.paginav');
+        const top = document.getElementById('top-link');
+        if (!nav || !top || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(function (entries) {
+            top.classList.toggle('is-hidden', entries[entries.length - 1].isIntersecting);
+        }).observe(nav);
+    })();
+</script>
+
 
 <script>
     let menu = document.getElementById('menu');

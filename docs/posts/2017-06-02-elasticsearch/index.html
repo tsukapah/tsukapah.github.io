@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>Elasticsearchクラスタにノードを追加してみる | tsukapah のブログ</title>
-<meta name="keywords" content="Elasticsearch, Docker, docker-machine">
+<meta name="keywords" content="Elasticsearch, Docker">
 <meta name="description" content="こちらの記事でElasticsearchの複数台クラスタが作れるようになりました。
 せっかくなので、あとからノードを追加する検証をしてみます。
 環境はこちらを再利用します。
@@ -47,7 +47,7 @@ testインデックスのプライマリシャードは5、レプリカシャー
 各シャードは以下のように配置されています。">
 <meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2017-06-02-elasticsearch/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.416bb702c3e637d8e881a0609bc8be1c30cd66103ddca0f5a1a9f6f884dd52d6.css" integrity="sha256-QWu3AsPmN9jogaBgm8i&#43;HDDNZhA93KD1oan2&#43;ITdUtY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -120,7 +120,6 @@ testインデックスのプライマリシャードは5、レプリカシャー
     <meta property="article:modified_time" content="2017-06-02T19:54:55+09:00">
     <meta property="article:tag" content="Elasticsearch">
     <meta property="article:tag" content="Docker">
-    <meta property="article:tag" content="Docker-Machine">
       <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -139,7 +138,7 @@ testインデックスのプライマリシャードは5、レプリカシャー
     {
       "@type": "ListItem",
       "position":  1 ,
-      "name": "Posts",
+      "name": "posts",
       "item": "https://tsukapah.github.io/posts/"
     }, 
     {
@@ -159,7 +158,7 @@ testインデックスのプライマリシャードは5、レプリカシャー
   "name": "Elasticsearchクラスタにノードを追加してみる",
   "description": "こちらの記事でElasticsearchの複数台クラスタが作れるようになりました。 せっかくなので、あとからノードを追加する検証をしてみます。\n環境はこちらを再利用します。\n検証手順 現状の確認をする $ curl $(docker-machine ip elasticsearch1):9200/_cluster/health?pretty { \u0026#34;cluster_name\u0026#34; : \u0026#34;docker-cluster\u0026#34;, \u0026#34;status\u0026#34; : \u0026#34;green\u0026#34;, \u0026#34;timed_out\u0026#34; : false, \u0026#34;number_of_nodes\u0026#34; : 3, \u0026#34;number_of_data_nodes\u0026#34; : 3, \u0026#34;active_primary_shards\u0026#34; : 0, \u0026#34;active_shards\u0026#34; : 0, \u0026#34;relocating_shards\u0026#34; : 0, \u0026#34;initializing_shards\u0026#34; : 0, \u0026#34;unassigned_shards\u0026#34; : 0, \u0026#34;delayed_unassigned_shards\u0026#34; : 0, \u0026#34;number_of_pending_tasks\u0026#34; : 0, \u0026#34;number_of_in_flight_fetch\u0026#34; : 0, \u0026#34;task_max_waiting_in_queue_millis\u0026#34; : 0, \u0026#34;active_shards_percent_as_number\u0026#34; : 100.0 } $ curl $(docker-machine ip elasticsearch1):9200/_cat/shards?v index shard prirep state docs store ip node test 2 r STARTED 0 130b 192.168.99.105 bmXE705 test 2 p STARTED 0 130b 192.168.99.106 fyEAVyY test 1 p STARTED 0 130b 192.168.99.104 efZ1klG test 1 r STARTED 0 130b 192.168.99.106 fyEAVyY test 4 r STARTED 0 130b 192.168.99.105 bmXE705 test 4 p STARTED 0 130b 192.168.99.104 efZ1klG test 3 p STARTED 0 130b 192.168.99.105 bmXE705 test 3 r STARTED 0 130b 192.168.99.104 efZ1klG test 0 p STARTED 0 130b 192.168.99.105 bmXE705 test 0 r STARTED 0 130b 192.168.99.106 fyEAVyY インデックス作成時に特にシャーディングについての設定を実施していないので、 testインデックスのプライマリシャードは5、レプリカシャードは1でインデックスが作成されており、 各シャードは以下のように配置されています。\n",
   "keywords": [
-    "Elasticsearch", "Docker", "docker-machine"
+    "Elasticsearch", "Docker"
   ],
   "articleBody": "こちらの記事でElasticsearchの複数台クラスタが作れるようになりました。 せっかくなので、あとからノードを追加する検証をしてみます。\n環境はこちらを再利用します。\n検証手順 現状の確認をする $ curl $(docker-machine ip elasticsearch1):9200/_cluster/health?pretty { \"cluster_name\" : \"docker-cluster\", \"status\" : \"green\", \"timed_out\" : false, \"number_of_nodes\" : 3, \"number_of_data_nodes\" : 3, \"active_primary_shards\" : 0, \"active_shards\" : 0, \"relocating_shards\" : 0, \"initializing_shards\" : 0, \"unassigned_shards\" : 0, \"delayed_unassigned_shards\" : 0, \"number_of_pending_tasks\" : 0, \"number_of_in_flight_fetch\" : 0, \"task_max_waiting_in_queue_millis\" : 0, \"active_shards_percent_as_number\" : 100.0 } $ curl $(docker-machine ip elasticsearch1):9200/_cat/shards?v index shard prirep state docs store ip node test 2 r STARTED 0 130b 192.168.99.105 bmXE705 test 2 p STARTED 0 130b 192.168.99.106 fyEAVyY test 1 p STARTED 0 130b 192.168.99.104 efZ1klG test 1 r STARTED 0 130b 192.168.99.106 fyEAVyY test 4 r STARTED 0 130b 192.168.99.105 bmXE705 test 4 p STARTED 0 130b 192.168.99.104 efZ1klG test 3 p STARTED 0 130b 192.168.99.105 bmXE705 test 3 r STARTED 0 130b 192.168.99.104 efZ1klG test 0 p STARTED 0 130b 192.168.99.105 bmXE705 test 0 r STARTED 0 130b 192.168.99.106 fyEAVyY インデックス作成時に特にシャーディングについての設定を実施していないので、 testインデックスのプライマリシャードは5、レプリカシャードは1でインデックスが作成されており、 各シャードは以下のように配置されています。\n※プライマリシャード=PS、レプリカシャード=RS\nホスト PS0 PS1 PS2 PS3 PS4 RS0 RS1 RS2 RS3 RS4 elasticsearch1\n(192.168.99.104) ○ ○ ○ elasticsearch2\n(192.168.99.105) ○ ○ ○ ○ elasticsearch3\n(192.168.99.106) ○ ○ ○ 追加のコンテナホストを起動する それではElasticsearchクラスタにノードを追加してみます。 まずはコンテナホストを起動します。\n$ docker-machine create --driver virtualbox elasticsearch4 $ docker-machine ssh elasticsearch4 sudo sysctl -w vm.max_map_count=262144 Elasticsearchコンテナを起動する ノードが増えるので起動オプションのdiscovery.zen.ping.unicast.hostsとdiscovery.zen.minimum_master_nodesの値を追加します。\n$ eval $(docker-machine env elasticsearch4) $ docker run -d \\ -e \"network.host=_eth1:ipv4_\" \\ -e \"discovery.zen.ping.unicast.hosts=$(docker-machine ip elasticsearch1),$(docker-machine ip elasticsearch2),$(docker-machine ip elasticsearch3)\" \\ -e \"discovery.zen.minimum_master_nodes=3\" \\ -e \"xpack.security.enabled=false\" \\ -e \"xpack.monitoring.enabled=false\" \\ -e \"xpack.watcher.enabled=false\" \\ -e \"xpack.graph.enabled=false\" \\ -e \"xpack.ml.enabled=false\" \\ -e \"ES_JAVA_OPTS=-Xms512m -Xmx512m\" \\ --network=\"host\" \\ -p 9200:9200 \\ -p 9300:9300 \\ docker.elastic.co/elasticsearch/elasticsearch:5.4.0 追加結果を確認する まずはクラスタの状態を確認します。\n$ curl $(docker-machine ip elasticsearch1):9200/_cluster/health?pretty { \"cluster_name\" : \"docker-cluster\", \"status\" : \"green\", \"timed_out\" : false, \"number_of_nodes\" : 4, \"number_of_data_nodes\" : 4, \"active_primary_shards\" : 5, \"active_shards\" : 10, \"relocating_shards\" : 0, \"initializing_shards\" : 0, \"unassigned_shards\" : 0, \"delayed_unassigned_shards\" : 0, \"number_of_pending_tasks\" : 0, \"number_of_in_flight_fetch\" : 0, \"task_max_waiting_in_queue_millis\" : 0, \"active_shards_percent_as_number\" : 100.0 } 以下になっていれば新しいノードがクラスタに参加できています。\nstatusがgreen ノードが3→4 データノードが3→4 続いて作成済みのインデックスの状態を確認します。\n$ curl $(docker-machine ip elasticsearch1):9200/_cat/shards?v index shard prirep state docs store ip node test 2 r STARTED 0 130b 192.168.99.107 TZj8_YT test 2 p STARTED 0 130b 192.168.99.106 fyEAVyY test 1 p STARTED 0 130b 192.168.99.104 efZ1klG test 1 r STARTED 0 130b 192.168.99.106 fyEAVyY test 4 r STARTED 0 130b 192.168.99.105 bmXE705 test 4 p STARTED 0 130b 192.168.99.104 efZ1klG test 3 p STARTED 0 130b 192.168.99.105 bmXE705 test 3 r STARTED 0 130b 192.168.99.104 efZ1klG test 0 p STARTED 0 130b 192.168.99.107 TZj8_YT test 0 r STARTED 0 130b 192.168.99.106 fyEAVyY 以下のように再配置されていることが確認できました。\nホスト PS0 PS1 PS2 PS3 PS4 RS0 RS1 RS2 RS3 RS4 elasticsearch1\n(192.168.99.104) ○ ○ ○ elasticsearch2\n(192.168.99.105) ○ ○ elasticsearch3\n(192.168.99.106) ○ ○ ○ elasticsearch4\n(192.168.99.107) ○ ○ まとめ 適切にパラメータを指定して起動すれば勝手にノード追加してシャードの再配置までしてくれるのは便利です。 データの永続化をしていないので既存ノードのパラメータを修正できませんでしたが、 永続化してローリングアップデートの要領でdocker stopとdocker runを繰り返していけば既存コンテナのパラメータ変更もできそうです。\n",
   "wordCount" : "1123",
@@ -512,7 +511,6 @@ testインデックスのプライマリシャードは5、レプリカシャー
     <ul class="post-tags">
       <li><a href="https://tsukapah.github.io/tags/elasticsearch/">Elasticsearch</a></li>
       <li><a href="https://tsukapah.github.io/tags/docker/">Docker</a></li>
-      <li><a href="https://tsukapah.github.io/tags/docker-machine/">Docker-Machine</a></li>
     </ul>
 <nav class="paginav">
   <a class="prev" href="https://tsukapah.github.io/posts/2017-06-05-elasitcsearchreindex-api/">
@@ -545,6 +543,17 @@ testインデックスのプライマリシャードは5、レプリカシャー
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+<script>
+    (function () {
+        const nav = document.querySelector('.paginav');
+        const top = document.getElementById('top-link');
+        if (!nav || !top || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(function (entries) {
+            top.classList.toggle('is-hidden', entries[entries.length - 1].isIntersecting);
+        }).observe(nav);
+    })();
+</script>
+
 
 <script>
     let menu = document.getElementById('menu');

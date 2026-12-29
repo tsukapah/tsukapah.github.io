@@ -10,7 +10,6 @@ tags:
 - Elasticsearch
 - Docker
 - Kibana
-- docker-compose
 params:
   qiita_url: https://qiita.com/tsukapah/items/dc193ef5825f45897898
   qiita_id: dc193ef5825f45897898

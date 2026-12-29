@@ -6,7 +6,6 @@ draft: false
 tags:
 - Elasticsearch
 - Docker
-- docker-machine
 params:
   qiita_url: https://qiita.com/tsukapah/items/9cb26539bd59da983896
   qiita_id: 9cb26539bd59da983896

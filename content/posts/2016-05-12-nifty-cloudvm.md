@@ -5,8 +5,7 @@ lastmod: '2016-05-16T11:14:32+09:00'
 draft: false
 tags:
 - NiftyCloud
-- CentOS6
-- VMインポート
+- Linux
 params:
   qiita_url: https://qiita.com/tsukapah/items/124057c9475d5a035ca1
   qiita_id: 124057c9475d5a035ca1

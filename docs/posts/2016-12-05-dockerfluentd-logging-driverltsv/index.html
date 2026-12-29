@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>DockerのFluentd logging driverを通したltsv形式アクセスログをパースする | tsukapah のブログ</title>
-<meta name="keywords" content="nginx, Fluentd, Docker">
+<meta name="keywords" content="Nginx, Fluentd, Docker">
 <meta name="description" content="Docker 1.8からはFluentd logging driverが実装されているのでFluentdでログをゴニョゴニョするのが簡単にできます。jsonのlog要素がソースコンテナのログになるようです。
 そして、話は変わりますがNginxのアクセスログフォーマットをLTSVにしている人は結構多いのではないかと思います。
 Fluentd logging driver経由で受け取ったjsonの1オブジェクトに入れられたLTSVのログをFluentdでパースして取り扱いがしやすいようにアウトプットしてみようと思います。
 内容としてはFluentdでも紹介されている通りfluent-plugin-parserを使うだけです。">
 <meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2016-12-05-dockerfluentd-logging-driverltsv/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.416bb702c3e637d8e881a0609bc8be1c30cd66103ddca0f5a1a9f6f884dd52d6.css" integrity="sha256-QWu3AsPmN9jogaBgm8i&#43;HDDNZhA93KD1oan2&#43;ITdUtY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -101,7 +101,7 @@ Fluentd logging driver経由で受け取ったjsonの1オブジェクトに入�
     {
       "@type": "ListItem",
       "position":  1 ,
-      "name": "Posts",
+      "name": "posts",
       "item": "https://tsukapah.github.io/posts/"
     }, 
     {
@@ -121,7 +121,7 @@ Fluentd logging driver経由で受け取ったjsonの1オブジェクトに入�
   "name": "DockerのFluentd logging driverを通したltsv形式アクセスログをパースする",
   "description": "Docker 1.8からはFluentd logging driverが実装されているのでFluentdでログをゴニョゴニョするのが簡単にできます。jsonのlog要素がソースコンテナのログになるようです。 そして、話は変わりますがNginxのアクセスログフォーマットをLTSVにしている人は結構多いのではないかと思います。 Fluentd logging driver経由で受け取ったjsonの1オブジェクトに入れられたLTSVのログをFluentdでパースして取り扱いがしやすいようにアウトプットしてみようと思います。 内容としてはFluentdでも紹介されている通りfluent-plugin-parserを使うだけです。\n",
   "keywords": [
-    "nginx", "Fluentd", "Docker"
+    "Nginx", "Fluentd", "Docker"
   ],
   "articleBody": "Docker 1.8からはFluentd logging driverが実装されているのでFluentdでログをゴニョゴニョするのが簡単にできます。jsonのlog要素がソースコンテナのログになるようです。 そして、話は変わりますがNginxのアクセスログフォーマットをLTSVにしている人は結構多いのではないかと思います。 Fluentd logging driver経由で受け取ったjsonの1オブジェクトに入れられたLTSVのログをFluentdでパースして取り扱いがしやすいようにアウトプットしてみようと思います。 内容としてはFluentdでも紹介されている通りfluent-plugin-parserを使うだけです。\n受取側のFluentdコンテナを用意 せっかくなので受信側もコンテナで用意します。\nFluentdの設定(fluent.conf)を作成 @type forward @type parser format ltsv key_name log reserve_data true @type stdout Fluentd logging driverはデフォルトでdocker.をタグプレフィックスにして出力してきます。 今回はデフォルトのまま使います。 ちゃんとやるならrewrite_tag_filterとかでsourceの値ごとにタグを別けてあげるべきなんでしょうが今回はそこは重要じゃないので省きます。\nFluentdコンテナを起動する $ docker run -d -p 24224:24224 --name fluentd -v $(pwd)/fluent.conf:/fluentd/etc/fluent.conf fluent/fluentd:latest d2ef7c0dd0baf70fb766f38ed4ec26127d8ea5bc5b26b46fb13a04b78c3f684a ログを渡すNginxコンテナを用意 Nginxの設定(nginx.conf)を作成 user nginx; worker_processes auto; error_log /var/log/nginx/error.log warn; pid /var/run/nginx.pid; events { worker_connections 1024; } http { include /etc/nginx/mime.types; default_type application/octet-stream; log_format ltsv 'time:$time_iso8601\\t' 'remote_addr:$remote_addr\\t' 'request_method:$request_method\\t' 'request_length:$request_length\\t' 'request_uri:$request_uri\\t' 'https:$https\\t' 'uri:$uri\\t' 'query_string:$query_string\\t' 'status:$status\\t' 'bytes_sent:$bytes_sent\\t' 'body_bytes_sent:$body_bytes_sent\\t' 'referer:$http_referer\\t' 'useragent:$http_user_agent\\t' 'forwardedfor:$http_x_forwarded_for\\t' 'request_time:$request_time\\t' 'upstream_response_time:$upstream_response_time'; access_log /var/log/nginx/access.log ltsv; sendfile on; keepalive_timeout 65; include /etc/nginx/conf.d/*.conf; } ログフォーマット以外はほぼデフォルトです。\nNginxコンテナの起動 Docker Hubで公開されている公式のnginxイメージを使います。 このイメージはデフォルトのアクセスログが標準出力、エラーログが標準エラー出力のシンボリックリンクになっているのでなにも考えないでもコンテナのログとして扱われます。 Fluentd logging driverはデフォルトでlocalhost:24224を出力先に指定しています。\n$ docker run -d --log-driver=fluentd --name nginx -p 80:80 -v $(pwd)/nginx.conf:/etc/nginx/nginx.conf nginx 59d3d85ac863763940f979c907dfc851c4fe381c87076f5d13611196e8847e5a 動作確認 Nginxコンテナにリクエストしてみる $ curl localhost \u003c!DOCTYPE html\u003e Welcome to nginx! ",
   "wordCount" : "1455",
@@ -483,6 +483,17 @@ jqを使って見やすく&hellip;</p>
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+<script>
+    (function () {
+        const nav = document.querySelector('.paginav');
+        const top = document.getElementById('top-link');
+        if (!nav || !top || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(function (entries) {
+            top.classList.toggle('is-hidden', entries[entries.length - 1].isIntersecting);
+        }).observe(nav);
+    })();
+</script>
+
 
 <script>
     let menu = document.getElementById('menu');

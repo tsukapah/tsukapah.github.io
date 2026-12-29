@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>ElasitcsearchのReindex APIを使ってみた | tsukapah のブログ</title>
-<meta name="keywords" content="Elasticsearch, Docker, docker-machine">
+<meta name="keywords" content="Elasticsearch, Docker">
 <meta name="description" content="Reindex APIが便利そうだったので検証してみました。
 検証環境
 
@@ -51,7 +51,7 @@ $ curl $(docker-machine ip elasticsearch):9200
 ひとまず細かい設定はしない状態のインデックスを作成してみます。">
 <meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2017-06-05-elasitcsearchreindex-api/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.416bb702c3e637d8e881a0609bc8be1c30cd66103ddca0f5a1a9f6f884dd52d6.css" integrity="sha256-QWu3AsPmN9jogaBgm8i&#43;HDDNZhA93KD1oan2&#43;ITdUtY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -123,7 +123,6 @@ $ curl $(docker-machine ip elasticsearch):9200
     <meta property="article:modified_time" content="2017-12-28T16:02:44+09:00">
     <meta property="article:tag" content="Elasticsearch">
     <meta property="article:tag" content="Docker">
-    <meta property="article:tag" content="Docker-Machine">
       <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -141,7 +140,7 @@ $ curl $(docker-machine ip elasticsearch):9200
     {
       "@type": "ListItem",
       "position":  1 ,
-      "name": "Posts",
+      "name": "posts",
       "item": "https://tsukapah.github.io/posts/"
     }, 
     {
@@ -161,7 +160,7 @@ $ curl $(docker-machine ip elasticsearch):9200
   "name": "ElasitcsearchのReindex APIを使ってみた",
   "description": "Reindex APIが便利そうだったので検証してみました。\n検証環境 Mac OS X El Capitan(10.11.6) Docker version 17.03.1-ce, build c6d412e docker-machine version 0.10.0, build 76ed2a6 VirtualBox 5.1.14 r112924 (Qt5.6.2) 検証開始 コンテナホストの起動 $ docker-machine create elasticsearch --driver virtualbox Elasticsearchコンテナの起動 $ eval $(docker-machine env elasticsearch) $ docker run -d \\ -e \u0026#34;http.host=0.0.0.0\u0026#34; \\ -e \u0026#34;transport.host=127.0.0.1\u0026#34; \\ -e \u0026#34;xpack.security.enabled=false\u0026#34; \\ -e \u0026#34;xpack.monitoring.enabled=false\u0026#34; \\ -e \u0026#34;xpack.watcher.enabled=false\u0026#34; \\ -e \u0026#34;xpack.graph.enabled=false\u0026#34; \\ -e \u0026#34;xpack.ml.enabled=false\u0026#34; \\ -e \u0026#34;ES_JAVA_OPTS=-Xms512m -Xmx512m\u0026#34; \\ -p 9200:9200 \\ -p 9300:9300 \\ --name elasticsearch \\ docker.elastic.co/elasticsearch/elasticsearch:5.4.1 $ curl $(docker-machine ip elasticsearch):9200 { \u0026#34;name\u0026#34; : \u0026#34;3VeUTYk\u0026#34;, \u0026#34;cluster_name\u0026#34; : \u0026#34;docker-cluster\u0026#34;, \u0026#34;cluster_uuid\u0026#34; : \u0026#34;BCo9uLM_SZqThWdYIMO9AA\u0026#34;, \u0026#34;version\u0026#34; : { \u0026#34;number\u0026#34; : \u0026#34;5.4.1\u0026#34;, \u0026#34;build_hash\u0026#34; : \u0026#34;2cfe0df\u0026#34;, \u0026#34;build_date\u0026#34; : \u0026#34;2017-05-29T16:05:51.443Z\u0026#34;, \u0026#34;build_snapshot\u0026#34; : false, \u0026#34;lucene_version\u0026#34; : \u0026#34;6.5.1\u0026#34; }, \u0026#34;tagline\u0026#34; : \u0026#34;You Know, for Search\u0026#34; } インデックスの作成 ひとまず細かい設定はしない状態のインデックスを作成してみます。\n",
   "keywords": [
-    "Elasticsearch", "Docker", "docker-machine"
+    "Elasticsearch", "Docker"
   ],
   "articleBody": "Reindex APIが便利そうだったので検証してみました。\n検証環境 Mac OS X El Capitan(10.11.6) Docker version 17.03.1-ce, build c6d412e docker-machine version 0.10.0, build 76ed2a6 VirtualBox 5.1.14 r112924 (Qt5.6.2) 検証開始 コンテナホストの起動 $ docker-machine create elasticsearch --driver virtualbox Elasticsearchコンテナの起動 $ eval $(docker-machine env elasticsearch) $ docker run -d \\ -e \"http.host=0.0.0.0\" \\ -e \"transport.host=127.0.0.1\" \\ -e \"xpack.security.enabled=false\" \\ -e \"xpack.monitoring.enabled=false\" \\ -e \"xpack.watcher.enabled=false\" \\ -e \"xpack.graph.enabled=false\" \\ -e \"xpack.ml.enabled=false\" \\ -e \"ES_JAVA_OPTS=-Xms512m -Xmx512m\" \\ -p 9200:9200 \\ -p 9300:9300 \\ --name elasticsearch \\ docker.elastic.co/elasticsearch/elasticsearch:5.4.1 $ curl $(docker-machine ip elasticsearch):9200 { \"name\" : \"3VeUTYk\", \"cluster_name\" : \"docker-cluster\", \"cluster_uuid\" : \"BCo9uLM_SZqThWdYIMO9AA\", \"version\" : { \"number\" : \"5.4.1\", \"build_hash\" : \"2cfe0df\", \"build_date\" : \"2017-05-29T16:05:51.443Z\", \"build_snapshot\" : false, \"lucene_version\" : \"6.5.1\" }, \"tagline\" : \"You Know, for Search\" } インデックスの作成 ひとまず細かい設定はしない状態のインデックスを作成してみます。\n$ curl -XPUT $(docker-machine ip elasticsearch):9200/test1?pretty { \"acknowledged\" : true, \"shards_acknowledged\" : true } $ curl $(docker-machine ip elasticsearch):9200/_cat/shards?v index shard prirep state docs store ip node test1 3 p STARTED 0 130b 127.0.0.1 3VeUTYk test1 3 r UNASSIGNED test1 4 p STARTED 0 130b 127.0.0.1 3VeUTYk test1 4 r UNASSIGNED test1 1 p STARTED 0 130b 127.0.0.1 3VeUTYk test1 1 r UNASSIGNED test1 2 p STARTED 0 130b 127.0.0.1 3VeUTYk test1 2 r UNASSIGNED test1 0 p STARTED 0 130b 127.0.0.1 3VeUTYk test1 0 r UNASSIGNED インデックス test1 が作成され、5つのプライマリシャードが作成できました。 1ノードクラスタなのでレプリカシャードはUNASSIGNEDです。\nデータ投入 まずは1件データを投入してみたいと思うので、投入用のデータを作成します。\n{ \"user\" : \"tsukapah\", \"message\" : \"I have a pen.\" } このドキュメントをtest1インデックスに投入します。\n# データ投入 $ curl -XPOST $(docker-machine ip elasticsearch):9200/test1/ppap?pretty --data @test1data.json { \"_index\" : \"test1\", \"_type\" : \"ppap\", \"_id\" : \"AVx2XNnewZBo_GQ4tz7S\", \"_version\" : 1, \"result\" : \"created\", \"_shards\" : { \"total\" : 2, \"successful\" : 1, \"failed\" : 0 }, \"created\" : true } # データの確認 $ curl $(docker-machine ip elasticsearch):9200/test1/ppap/AVx2XNnewZBo_GQ4tz7S?pretty { \"_index\" : \"test1\", \"_type\" : \"ppap\", \"_id\" : \"AVx2XNnewZBo_GQ4tz7S\", \"_version\" : 1, \"found\" : true, \"_source\" : { \"user\" : \"tsukapah\", \"message\" : \"I have a pen.\" } } 入りました。これからこのインデックスを作り直したいと思います。\nインデックステンプレートの作成 作り直すインデックスにはインデックステンプレートを適用してみたいと思います。 プライマリシャードを6つにしてみようと思います。\n新しいインデックス名：test2 プライマリシャードの数：6\n{ \"template\" : \"test2\", \"version\": 1, \"settings\": { \"number_of_shards\": 6 } } テンプレートを適用してみます。\n# テンプレートの適用 $ curl $(docker-machine ip elasticsearch):9200/_template/test2 --data @template.json {\"acknowledged\":true} # テンプレートの確認 $ curl $(docker-machine ip elasticsearch):9200/_template?pretty { \"test2\" : { \"order\" : 0, \"version\" : 1, \"template\" : \"test2\", \"settings\" : { \"index\" : { \"number_of_shards\" : \"6\" } }, \"mappings\" : { }, \"aliases\" : { } } } インデックスの再作成 Reindexする処理内容をjsonで定義します。 test1からtest2にインデックスを移し替えるので以下のようになります。\n{ \"source\": { \"index\": \"test1\" }, \"dest\": { \"index\": \"test2\" } } Reindexしてみます。\n$ curl -XPOST $(docker-machine ip elasticsearch):9200/_reindex?pretty --data @reindex.json { \"took\" : 308, \"timed_out\" : false, \"total\" : 1, \"updated\" : 0, \"created\" : 1, \"deleted\" : 0, \"batches\" : 1, \"version_conflicts\" : 0, \"noops\" : 0, \"retries\" : { \"bulk\" : 0, \"search\" : 0 }, \"throttled_millis\" : 0, \"requests_per_second\" : -1.0, \"throttled_until_millis\" : 0, \"failures\" : [ ] } 新しいインデックスにドキュメントがあることを確認します。\n$ curl $(docker-machine ip elasticsearch):9200/test2/ppap/AVx2XNnewZBo_GQ4tz7S?pretty { \"_index\" : \"test2\", \"_type\" : \"ppap\", \"_id\" : \"AVx2XNnewZBo_GQ4tz7S\", \"_version\" : 1, \"found\" : true, \"_source\" : { \"user\" : \"tsukapah\", \"message\" : \"I have a pen.\" } } シャードの状態を確認します。\n$ curl $(docker-machine ip elasticsearch):9200/_cat/shards?v index shard prirep state docs store ip node test1 3 p STARTED 0 130b 127.0.0.1 3VeUTYk test1 3 r UNASSIGNED test1 4 p STARTED 1 4kb 127.0.0.1 3VeUTYk test1 4 r UNASSIGNED test1 1 p STARTED 0 130b 127.0.0.1 3VeUTYk test1 1 r UNASSIGNED test1 2 p STARTED 0 130b 127.0.0.1 3VeUTYk test1 2 r UNASSIGNED test1 0 p STARTED 0 130b 127.0.0.1 3VeUTYk test1 0 r UNASSIGNED test2 5 p STARTED 0 130b 127.0.0.1 3VeUTYk test2 5 r UNASSIGNED test2 3 p STARTED 0 130b 127.0.0.1 3VeUTYk test2 3 r UNASSIGNED test2 4 p STARTED 0 130b 127.0.0.1 3VeUTYk test2 4 r UNASSIGNED test2 1 p STARTED 0 130b 127.0.0.1 3VeUTYk test2 1 r UNASSIGNED test2 2 p STARTED 1 4kb 127.0.0.1 3VeUTYk test2 2 r UNASSIGNED test2 0 p STARTED 0 130b 127.0.0.1 3VeUTYk test2 0 r UNASSIGNED test2インデックスが0〜5の6つのシャードで構成されていることが確認できました。\nまとめ 便利！ Elasticsearchはマッピングの設定やシャーディングの設定はインデックス作成時にしかできません。 今回検証したReindex APIとIndex Aliases APIを利用すればアプリケーションコードに変更を加えずに簡単にインデックスの作り直しができそうですね。\n今回はドキュメントが1つだけだったので瞬殺で終わりましたが、ドキュメントが多くなった場合はそれなりに時間かかるんでしょうかねー。\n",
   "wordCount" : "1383",
@@ -491,7 +490,6 @@ Elasticsearchはマッピングの設定やシャーディングの設定はイ�
     <ul class="post-tags">
       <li><a href="https://tsukapah.github.io/tags/elasticsearch/">Elasticsearch</a></li>
       <li><a href="https://tsukapah.github.io/tags/docker/">Docker</a></li>
-      <li><a href="https://tsukapah.github.io/tags/docker-machine/">Docker-Machine</a></li>
     </ul>
 <nav class="paginav">
   <a class="prev" href="https://tsukapah.github.io/posts/2017-08-14-macpyenvbrew-doctor/">
@@ -524,6 +522,17 @@ Elasticsearchはマッピングの設定やシャーディングの設定はイ�
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+<script>
+    (function () {
+        const nav = document.querySelector('.paginav');
+        const top = document.getElementById('top-link');
+        if (!nav || !top || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(function (entries) {
+            top.classList.toggle('is-hidden', entries[entries.length - 1].isIntersecting);
+        }).observe(nav);
+    })();
+</script>
+
 
 <script>
     let menu = document.getElementById('menu');

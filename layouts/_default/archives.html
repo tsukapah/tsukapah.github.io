@@ -1,0 +1,19 @@
+{{- define "main" }}
+
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- range $pages.GroupByDate "2006" }}
+<section class="archive-year">
+  <h2 class="archive-year-header" id="{{ .Key }}">{{ .Key }}年<span class="archive-count">{{ len .Pages }}件</span></h2>
+  <ul class="archive-list">
+    {{- range .Pages }}
+    <li><a href="{{ .Permalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "1/2" }}</time><span>{{ .Title }}</span></a></li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
+{{- end }}
