@@ -1,5 +1,73 @@
 baseURL = 'https://tsukapah.github.io/'
+defaultContentLanguage = 'ja'
 languageCode = 'ja'
 title = 'tsukapah のブログ'
 theme = 'PaperMod'
 publishDir = 'docs'
+# 日本語の文字数で要約の長さを決める
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+
+[outputs]
+# JSON はサイト内検索で使う
+home = ['HTML', 'RSS', 'JSON']
+
+[params]
+description = 'AWS、Docker、Elasticsearchなどを扱う、tsukapahの技術ブログです。'
+author = 'tsukapah'
+hideAuthor = true
+DateFormat = '2006年1月2日'
+images = ['og-image.png']
+ShowToc = true
+ShowCodeCopyButtons = true
+ShowPostNavLinks = true
+
+[params.homeInfoParams]
+Title = 'tsukapah のブログ'
+Content = 'AWS、Docker、Elasticsearchなどを扱う技術ブログです。'
+
+# 検索語を含む記事だけを、出現位置に関係なく表示する
+[params.fuseOpts]
+isCaseSensitive = false
+shouldSort = true
+ignoreLocation = true
+threshold = 0.0
+minMatchCharLength = 1
+limit = 50
+keys = ['title', 'permalink', 'summary', 'content']
+
+[[params.socialIcons]]
+name = 'github'
+url = 'https://github.com/tsukapah'
+
+[[params.socialIcons]]
+name = 'qiita'
+url = 'https://qiita.com/tsukapah'
+
+[[params.socialIcons]]
+name = 'rss'
+url = '/index.xml'
+
+[[menus.main]]
+name = '記事一覧'
+pageRef = '/archives'
+weight = 10
+
+[[menus.main]]
+name = 'タグ'
+pageRef = '/tags'
+weight = 20
+
+[[menus.main]]
+name = '検索'
+pageRef = '/search'
+weight = 30
+
+[markup.goldmark.renderer]
+# 記事内の <img> と <br> を表示する
+unsafe = true
+
+[markup.highlight]
+# 配色はテーマのCSSに任せる
+noClasses = false
