@@ -4,6 +4,11 @@
     <title>Fluentd on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/fluentd/</link>
     <description>Recent content in Fluentd on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Tue, 19 Apr 2022 10:45:42 +0900</lastBuildDate>
@@ -13,14 +18,20 @@
       <link>https://tsukapah.github.io/posts/2016-12-05-dockerfluentd-logging-driverltsv/</link>
       <pubDate>Mon, 05 Dec 2016 12:37:50 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-12-05-dockerfluentd-logging-driverltsv/</guid>
-      <description>※当記事は[個人ブログ](https://tech.tsukapah.com/docker-fluentd-logging-driver/)に移行しました</description>
+      <description>&lt;p&gt;Docker 1.8からは&lt;a href=&#34;https://docs.docker.com/engine/admin/logging/fluentd/&#34;&gt;Fluentd logging driver&lt;/a&gt;が実装されているのでFluentdでログをゴニョゴニョするのが簡単にできます。jsonの&lt;code&gt;log&lt;/code&gt;要素がソースコンテナのログになるようです。
+そして、話は変わりますがNginxのアクセスログフォーマットをLTSVにしている人は結構多いのではないかと思います。
+Fluentd logging driver経由で受け取ったjsonの1オブジェクトに入れられたLTSVのログをFluentdでパースして取り扱いがしやすいようにアウトプットしてみようと思います。
+内容としては&lt;a href=&#34;http://www.fluentd.org/guides/recipes/docker-logging&#34;&gt;Fluentdでも紹介されている&lt;/a&gt;通り&lt;code&gt;fluent-plugin-parser&lt;/code&gt;を使うだけです。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Fluentdのout_fileプラグインで出力したファイルからElasticsearchにbulkインポートしたくなることってよくありますよね？</title>
       <link>https://tsukapah.github.io/posts/2016-01-28-fluentdout-fileelasticsearchbulk/</link>
       <pubDate>Thu, 28 Jan 2016 15:07:03 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-01-28-fluentdout-fileelasticsearchbulk/</guid>
-      <description>※当記事は[個人ブログ](https://tech.tsukapah.com/bulk-import-with-bash/)に移行しました</description>
+      <description>&lt;p&gt;bashのワンライナーで強引にbulkインポート用のフォーマットに書き換えちゃいます。
+以下のコマンド結果をファイルにリダイレクトするとか、curlの引数にコマンド置換で渡すでもいいです。コマンドが長いのでたいていファイルに書きだしちゃいますが。
+全部同じインデックス、ドキュメントタイプにすることを前提にしてます。
+あと、時刻のフォーマットを書き換えてる正規表現については必要があれば変えてください。(3つ目の&lt;code&gt;-e&lt;/code&gt;のとこです)&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

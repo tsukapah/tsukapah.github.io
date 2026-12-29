@@ -4,6 +4,11 @@
     <title>CI on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/ci/</link>
     <description>Recent content in CI on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Fri, 03 Jan 2020 00:52:03 +0900</lastBuildDate>
@@ -13,7 +18,17 @@
       <link>https://tsukapah.github.io/posts/2019-12-16-cicd/</link>
       <pubDate>Mon, 16 Dec 2019 10:34:15 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2019-12-16-cicd/</guid>
-      <description>&amp;gt;この記事は[CI/CD Advent Calendar 2019](https://qiita.com/advent-calendar/2019/ci-cd)の16日目の記事です。</description>
+      <description>&lt;blockquote&gt;
+&lt;p&gt;この記事は&lt;a href=&#34;https://qiita.com/advent-calendar/2019/ci-cd&#34;&gt;CI/CD Advent Calendar 2019&lt;/a&gt;の16日目の記事です。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;こんにちは、16日目のアドベントカレンダーを担当させて頂きます。&lt;/p&gt;
+&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;
+&lt;p&gt;早速ですが、CI/CDと聞いて皆さんが最初に思い浮かべることは何でしょうか？
+おそらく自動テストの実装やデプロイの自動化など、自動化技術のことを思い浮かべる方が多いのではないでしょうか。
+弊社でもこのような自動化には取り組んでおり、Bitbucket PipelinesやJenkins等を利用したりしていますが、タイトルの通りこれから書くのはCI/CDの技術的側面についてではありません。
+技術的な内容については他のアドベントカレンダーの記事に期待してます。皆さん、応援してます！
+なお、この投稿は個人の意見にもとづくものであり、所属する組織を代表するものではありません。
+異論などもあるかと思いますが、こんな考え方もあるんだなくらいで参考にして頂ければと思います。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

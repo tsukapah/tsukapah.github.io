@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto" data-theme="auto">
+<html lang="ja" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,10 +7,58 @@
 <meta name="robots" content="index, follow">
 <title>よく使うのでDocker ComposeでElasticsearchとKibanaを一撃で起動する | tsukapah のブログ</title>
 <meta name="keywords" content="Mac, Elasticsearch, Docker, Kibana, docker-compose">
-<meta name="description" content="※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/)に移行しました">
-<meta name="author" content="">
+<meta name="description" content="Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。
+Docker Composeを使わないで個別に起動する方法はこちらです。
+実行環境
+
+$ uname -v
+Darwin Kernel Version 15.6.0: Thu Sep  1 15:01:16 PDT 2016; root:xnu-3248.60.11~2/RELEASE_X86_64
+$ docker --version
+Docker version 1.12.1, build 6f9534c
+$ docker-compose --version
+docker-compose version 1.8.0, build f3628c7
+クラスタの定義
+kibana:
+  image: kibana
+  links:
+    - elasticsearch:elasticsearch
+  ports:
+    - 5601:5601
+
+elasticsearch:
+  image: elasticsearch
+  ports:
+    - 9200:9200
+    - 9300:9300
+クラスタ起動(デタッチモード)
+$ docker-compose up -d
+Creating kibanacluster_elasticsearch_1
+Creating kibanacluster_kibana_1
+起動状態の確認
+$ docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                            NAMES
+eecb811cb144        kibana              &#34;/docker-entrypoint.s&#34;   17 minutes ago      Up 17 minutes       0.0.0.0:5601-&gt;5601/tcp                           kibanacluster_kibana_1
+1c60a47ffd10        elasticsearch       &#34;/docker-entrypoint.s&#34;   17 minutes ago      Up 17 minutes       0.0.0.0:9200-&gt;9200/tcp, 0.0.0.0:9300-&gt;9300/tcp   kibanacluster_elasticsearch_1
+接続確認
+$ curl localhost:9200
+{
+  &#34;name&#34; : &#34;shyHA8G&#34;,
+  &#34;cluster_name&#34; : &#34;elasticsearch&#34;,
+  &#34;cluster_uuid&#34; : &#34;9I82GX3XSRCaPzRwXwD04A&#34;,
+  &#34;version&#34; : {
+    &#34;number&#34; : &#34;5.0.0&#34;,
+    &#34;build_hash&#34; : &#34;253032b&#34;,
+    &#34;build_date&#34; : &#34;2016-10-26T05:11:34.737Z&#34;,
+    &#34;build_snapshot&#34; : false,
+    &#34;lucene_version&#34; : &#34;6.2.0&#34;
+  },
+  &#34;tagline&#34; : &#34;You Know, for Search&#34;
+}
+$ open http://localhost:5601
+">
+<meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.199042e659bc7245f5609d333d6c044eb554a0640849bb874e1dff8eb0f57209.css" integrity="sha256-GZBC5lm8ckX1YJ0zPWwETrVUoGQISbuHTh3/jrD1cgk=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -18,7 +66,7 @@
 <link rel="mask-icon" href="https://tsukapah.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/">
+<link rel="alternate" hreflang="ja" href="https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/">
 <noscript>
     <style>
         #theme-toggle,
@@ -73,7 +121,8 @@
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="よく使うのでDocker ComposeでElasticsearchとKibanaを一撃で起動する">
-  <meta property="og:description" content="※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/)に移行しました">
+  <meta property="og:description" content="Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。 Docker Composeを使わないで個別に起動する方法はこちらです。
+実行環境 $ uname -v Darwin Kernel Version 15.6.0: Thu Sep 1 15:01:16 PDT 2016; root:xnu-3248.60.11~2/RELEASE_X86_64 $ docker --version Docker version 1.12.1, build 6f9534c $ docker-compose --version docker-compose version 1.8.0, build f3628c7 クラスタの定義 kibana: image: kibana links: - elasticsearch:elasticsearch ports: - 5601:5601 elasticsearch: image: elasticsearch ports: - 9200:9200 - 9300:9300 クラスタ起動(デタッチモード) $ docker-compose up -d Creating kibanacluster_elasticsearch_1 Creating kibanacluster_kibana_1 起動状態の確認 $ docker ps CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES eecb811cb144 kibana &#34;/docker-entrypoint.s&#34; 17 minutes ago Up 17 minutes 0.0.0.0:5601-&gt;5601/tcp kibanacluster_kibana_1 1c60a47ffd10 elasticsearch &#34;/docker-entrypoint.s&#34; 17 minutes ago Up 17 minutes 0.0.0.0:9200-&gt;9200/tcp, 0.0.0.0:9300-&gt;9300/tcp kibanacluster_elasticsearch_1 接続確認 $ curl localhost:9200 { &#34;name&#34; : &#34;shyHA8G&#34;, &#34;cluster_name&#34; : &#34;elasticsearch&#34;, &#34;cluster_uuid&#34; : &#34;9I82GX3XSRCaPzRwXwD04A&#34;, &#34;version&#34; : { &#34;number&#34; : &#34;5.0.0&#34;, &#34;build_hash&#34; : &#34;253032b&#34;, &#34;build_date&#34; : &#34;2016-10-26T05:11:34.737Z&#34;, &#34;build_snapshot&#34; : false, &#34;lucene_version&#34; : &#34;6.2.0&#34; }, &#34;tagline&#34; : &#34;You Know, for Search&#34; } $ open http://localhost:5601">
   <meta property="og:locale" content="ja">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -84,10 +133,13 @@
     <meta property="article:tag" content="Docker">
     <meta property="article:tag" content="Kibana">
     <meta property="article:tag" content="Docker-Compose">
+      <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="よく使うのでDocker ComposeでElasticsearchとKibanaを一撃で起動する">
-  <meta name="twitter:description" content="※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/)に移行しました">
+  <meta name="twitter:description" content="Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。 Docker Composeを使わないで個別に起動する方法はこちらです。
+実行環境 $ uname -v Darwin Kernel Version 15.6.0: Thu Sep 1 15:01:16 PDT 2016; root:xnu-3248.60.11~2/RELEASE_X86_64 $ docker --version Docker version 1.12.1, build 6f9534c $ docker-compose --version docker-compose version 1.8.0, build f3628c7 クラスタの定義 kibana: image: kibana links: - elasticsearch:elasticsearch ports: - 5601:5601 elasticsearch: image: elasticsearch ports: - 9200:9200 - 9300:9300 クラスタ起動(デタッチモード) $ docker-compose up -d Creating kibanacluster_elasticsearch_1 Creating kibanacluster_kibana_1 起動状態の確認 $ docker ps CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES eecb811cb144 kibana &#34;/docker-entrypoint.s&#34; 17 minutes ago Up 17 minutes 0.0.0.0:5601-&gt;5601/tcp kibanacluster_kibana_1 1c60a47ffd10 elasticsearch &#34;/docker-entrypoint.s&#34; 17 minutes ago Up 17 minutes 0.0.0.0:9200-&gt;9200/tcp, 0.0.0.0:9300-&gt;9300/tcp kibanacluster_elasticsearch_1 接続確認 $ curl localhost:9200 { &#34;name&#34; : &#34;shyHA8G&#34;, &#34;cluster_name&#34; : &#34;elasticsearch&#34;, &#34;cluster_uuid&#34; : &#34;9I82GX3XSRCaPzRwXwD04A&#34;, &#34;version&#34; : { &#34;number&#34; : &#34;5.0.0&#34;, &#34;build_hash&#34; : &#34;253032b&#34;, &#34;build_date&#34; : &#34;2016-10-26T05:11:34.737Z&#34;, &#34;build_snapshot&#34; : false, &#34;lucene_version&#34; : &#34;6.2.0&#34; }, &#34;tagline&#34; : &#34;You Know, for Search&#34; } $ open http://localhost:5601">
 
 
 <script type="application/ld+json">
@@ -116,15 +168,19 @@
   "@type": "BlogPosting",
   "headline": "よく使うのでDocker ComposeでElasticsearchとKibanaを一撃で起動する",
   "name": "よく使うのでDocker ComposeでElasticsearchとKibanaを一撃で起動する",
-  "description": "※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/)に移行しました",
+  "description": "Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。 Docker Composeを使わないで個別に起動する方法はこちらです。\n実行環境 $ uname -v Darwin Kernel Version 15.6.0: Thu Sep 1 15:01:16 PDT 2016; root:xnu-3248.60.11~2/RELEASE_X86_64 $ docker --version Docker version 1.12.1, build 6f9534c $ docker-compose --version docker-compose version 1.8.0, build f3628c7 クラスタの定義 kibana: image: kibana links: - elasticsearch:elasticsearch ports: - 5601:5601 elasticsearch: image: elasticsearch ports: - 9200:9200 - 9300:9300 クラスタ起動(デタッチモード) $ docker-compose up -d Creating kibanacluster_elasticsearch_1 Creating kibanacluster_kibana_1 起動状態の確認 $ docker ps CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES eecb811cb144 kibana \u0026#34;/docker-entrypoint.s\u0026#34; 17 minutes ago Up 17 minutes 0.0.0.0:5601-\u0026gt;5601/tcp kibanacluster_kibana_1 1c60a47ffd10 elasticsearch \u0026#34;/docker-entrypoint.s\u0026#34; 17 minutes ago Up 17 minutes 0.0.0.0:9200-\u0026gt;9200/tcp, 0.0.0.0:9300-\u0026gt;9300/tcp kibanacluster_elasticsearch_1 接続確認 $ curl localhost:9200 { \u0026#34;name\u0026#34; : \u0026#34;shyHA8G\u0026#34;, \u0026#34;cluster_name\u0026#34; : \u0026#34;elasticsearch\u0026#34;, \u0026#34;cluster_uuid\u0026#34; : \u0026#34;9I82GX3XSRCaPzRwXwD04A\u0026#34;, \u0026#34;version\u0026#34; : { \u0026#34;number\u0026#34; : \u0026#34;5.0.0\u0026#34;, \u0026#34;build_hash\u0026#34; : \u0026#34;253032b\u0026#34;, \u0026#34;build_date\u0026#34; : \u0026#34;2016-10-26T05:11:34.737Z\u0026#34;, \u0026#34;build_snapshot\u0026#34; : false, \u0026#34;lucene_version\u0026#34; : \u0026#34;6.2.0\u0026#34; }, \u0026#34;tagline\u0026#34; : \u0026#34;You Know, for Search\u0026#34; } $ open http://localhost:5601 ",
   "keywords": [
     "Mac", "Elasticsearch", "Docker", "Kibana", "docker-compose"
   ],
-  "articleBody": "※こちらの記事は個人ブログに移行しました\nDocker Composeは複数のコンテナをまとめて定義・実行するためのツールです。 Docker Composeを使わないで個別に起動する方法はこちらです。\n実行環境 $ uname -v Darwin Kernel Version 15.6.0: Thu Sep 1 15:01:16 PDT 2016; root:xnu-3248.60.11~2/RELEASE_X86_64 $ docker --version Docker version 1.12.1, build 6f9534c $ docker-compose --version docker-compose version 1.8.0, build f3628c7 クラスタの定義 kibana: image: kibana links: - elasticsearch:elasticsearch ports: - 5601:5601 elasticsearch: image: elasticsearch ports: - 9200:9200 - 9300:9300 クラスタ起動(デタッチモード) $ docker-compose up -d Creating kibanacluster_elasticsearch_1 Creating kibanacluster_kibana_1 起動状態の確認 $ docker ps CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES eecb811cb144 kibana \"/docker-entrypoint.s\" 17 minutes ago Up 17 minutes 0.0.0.0:5601-\u003e5601/tcp kibanacluster_kibana_1 1c60a47ffd10 elasticsearch \"/docker-entrypoint.s\" 17 minutes ago Up 17 minutes 0.0.0.0:9200-\u003e9200/tcp, 0.0.0.0:9300-\u003e9300/tcp kibanacluster_elasticsearch_1 接続確認 $ curl localhost:9200 { \"name\" : \"shyHA8G\", \"cluster_name\" : \"elasticsearch\", \"cluster_uuid\" : \"9I82GX3XSRCaPzRwXwD04A\", \"version\" : { \"number\" : \"5.0.0\", \"build_hash\" : \"253032b\", \"build_date\" : \"2016-10-26T05:11:34.737Z\", \"build_snapshot\" : false, \"lucene_version\" : \"6.2.0\" }, \"tagline\" : \"You Know, for Search\" } $ open http://localhost:5601 クラスタの停止 $ docker-compose stop Stopping kibanacluster_kibana_1 ... done Stopping kibanacluster_elasticsearch_1 ... done コンテナの削除 $ docker-compose rm Going to remove kibanacluster_kibana_1, kibanacluster_elasticsearch_1 Are you sure? [yN] y Removing kibanacluster_kibana_1 ... done Removing kibanacluster_elasticsearch_1 ... done ",
-  "wordCount" : "175",
-  "inLanguage": "en",
-  "datePublished": "2016-11-06T23:24:01+09:00",
+  "articleBody": "Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。 Docker Composeを使わないで個別に起動する方法はこちらです。\n実行環境 $ uname -v Darwin Kernel Version 15.6.0: Thu Sep 1 15:01:16 PDT 2016; root:xnu-3248.60.11~2/RELEASE_X86_64 $ docker --version Docker version 1.12.1, build 6f9534c $ docker-compose --version docker-compose version 1.8.0, build f3628c7 クラスタの定義 kibana: image: kibana links: - elasticsearch:elasticsearch ports: - 5601:5601 elasticsearch: image: elasticsearch ports: - 9200:9200 - 9300:9300 クラスタ起動(デタッチモード) $ docker-compose up -d Creating kibanacluster_elasticsearch_1 Creating kibanacluster_kibana_1 起動状態の確認 $ docker ps CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES eecb811cb144 kibana \"/docker-entrypoint.s\" 17 minutes ago Up 17 minutes 0.0.0.0:5601-\u003e5601/tcp kibanacluster_kibana_1 1c60a47ffd10 elasticsearch \"/docker-entrypoint.s\" 17 minutes ago Up 17 minutes 0.0.0.0:9200-\u003e9200/tcp, 0.0.0.0:9300-\u003e9300/tcp kibanacluster_elasticsearch_1 接続確認 $ curl localhost:9200 { \"name\" : \"shyHA8G\", \"cluster_name\" : \"elasticsearch\", \"cluster_uuid\" : \"9I82GX3XSRCaPzRwXwD04A\", \"version\" : { \"number\" : \"5.0.0\", \"build_hash\" : \"253032b\", \"build_date\" : \"2016-10-26T05:11:34.737Z\", \"build_snapshot\" : false, \"lucene_version\" : \"6.2.0\" }, \"tagline\" : \"You Know, for Search\" } $ open http://localhost:5601 クラスタの停止 $ docker-compose stop Stopping kibanacluster_kibana_1 ... done Stopping kibanacluster_elasticsearch_1 ... done コンテナの削除 $ docker-compose rm Going to remove kibanacluster_kibana_1, kibanacluster_elasticsearch_1 Are you sure? [yN] y Removing kibanacluster_kibana_1 ... done Removing kibanacluster_elasticsearch_1 ... done ",
+  "wordCount" : "281",
+  "inLanguage": "ja",
+  "image": "https://tsukapah.github.io/og-image.png","datePublished": "2016-11-06T23:24:01+09:00",
   "dateModified": "2022-04-12T22:28:25+09:00",
+  "author":{
+    "@type": "Person",
+    "name": "tsukapah"
+  },
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/"
@@ -169,6 +225,21 @@
             </div>
         </div>
         <ul id="menu">
+            <li>
+                <a href="https://tsukapah.github.io/archives/" title="記事一覧">
+                    <span>記事一覧</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/tags/" title="タグ">
+                    <span>タグ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/search/" title="検索">
+                    <span>検索</span>
+                </a>
+            </li>
         </ul>
     </nav>
 </header>
@@ -180,74 +251,96 @@
     <h1 class="post-title entry-hint-parent">
       よく使うのでDocker ComposeでElasticsearchとKibanaを一撃で起動する
     </h1>
-    <div class="post-description">
-      ※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/)に移行しました
-    </div>
-    <div class="post-meta"><span title='2016-11-06 23:24:01 +0900 +0900'>November 6, 2016</span>
+    <div class="post-meta"><span title='2016-11-06 23:24:01 +0900 +0900'>2016年11月6日</span>
 
 </div>
-  </header> 
-  <div class="post-content"><p>※こちらの記事は<a href="https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/">個人ブログ</a>に移行しました</p>
-<p>Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。
+  </header> <div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">目次</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#%e5%ae%9f%e8%a1%8c%e7%92%b0%e5%a2%83" aria-label="実行環境">実行環境</a></li>
+                <li>
+                    <a href="#%e3%82%af%e3%83%a9%e3%82%b9%e3%82%bf%e3%81%ae%e5%ae%9a%e7%be%a9" aria-label="クラスタの定義">クラスタの定義</a></li>
+                <li>
+                    <a href="#%e3%82%af%e3%83%a9%e3%82%b9%e3%82%bf%e8%b5%b7%e5%8b%95%e3%83%87%e3%82%bf%e3%83%83%e3%83%81%e3%83%a2%e3%83%bc%e3%83%89" aria-label="クラスタ起動(デタッチモード)">クラスタ起動(デタッチモード)</a></li>
+                <li>
+                    <a href="#%e8%b5%b7%e5%8b%95%e7%8a%b6%e6%85%8b%e3%81%ae%e7%a2%ba%e8%aa%8d" aria-label="起動状態の確認">起動状態の確認</a></li>
+                <li>
+                    <a href="#%e6%8e%a5%e7%b6%9a%e7%a2%ba%e8%aa%8d" aria-label="接続確認">接続確認</a></li>
+                <li>
+                    <a href="#%e3%82%af%e3%83%a9%e3%82%b9%e3%82%bf%e3%81%ae%e5%81%9c%e6%ad%a2" aria-label="クラスタの停止">クラスタの停止</a></li>
+                <li>
+                    <a href="#%e3%82%b3%e3%83%b3%e3%83%86%e3%83%8a%e3%81%ae%e5%89%8a%e9%99%a4" aria-label="コンテナの削除">コンテナの削除</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><p>Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。
 Docker Composeを使わないで個別に起動する方法は<a href="http://qiita.com/tsukapah/items/24bab0f5ab9bb4e12309">こちら</a>です。</p>
-<h1 id="実行環境">実行環境<a hidden class="anchor" aria-hidden="true" href="#実行環境">#</a></h1>
+<h2 id="実行環境">実行環境<a hidden class="anchor" aria-hidden="true" href="#実行環境">#</a></h2>
 <p><img alt="DockerEngine.png" loading="lazy" src="/images/b1a56210-672a-88ea-e5cf-09ca1ee46c6c.png" title="DockerEngine.png"></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ uname -v
-</span></span><span style="display:flex;"><span>Darwin Kernel Version 15.6.0: Thu Sep  <span style="color:#ae81ff">1</span> 15:01:16 PDT 2016; root:xnu-3248.60.11~2/RELEASE_X86_64
-</span></span><span style="display:flex;"><span>$ docker --version
-</span></span><span style="display:flex;"><span>Docker version 1.12.1, build 6f9534c
-</span></span><span style="display:flex;"><span>$ docker-compose --version
-</span></span><span style="display:flex;"><span>docker-compose version 1.8.0, build f3628c7
-</span></span></code></pre></div><h1 id="クラスタの定義">クラスタの定義<a hidden class="anchor" aria-hidden="true" href="#クラスタの定義">#</a></h1>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-docker-compose.yml" data-lang="docker-compose.yml"><span style="display:flex;"><span><span style="color:#f92672">kibana</span>:
-</span></span><span style="display:flex;"><span>  <span style="color:#f92672">image</span>: <span style="color:#ae81ff">kibana</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#f92672">links</span>:
-</span></span><span style="display:flex;"><span>    - <span style="color:#ae81ff">elasticsearch:elasticsearch</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#f92672">ports</span>:
-</span></span><span style="display:flex;"><span>    - <span style="color:#ae81ff">5601</span>:<span style="color:#ae81ff">5601</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">elasticsearch</span>:
-</span></span><span style="display:flex;"><span>  <span style="color:#f92672">image</span>: <span style="color:#ae81ff">elasticsearch</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#f92672">ports</span>:
-</span></span><span style="display:flex;"><span>    - <span style="color:#ae81ff">9200</span>:<span style="color:#ae81ff">9200</span>
-</span></span><span style="display:flex;"><span>    - <span style="color:#ae81ff">9300</span>:<span style="color:#ae81ff">9300</span>
-</span></span></code></pre></div><h1 id="クラスタ起動デタッチモード">クラスタ起動(デタッチモード)<a hidden class="anchor" aria-hidden="true" href="#クラスタ起動デタッチモード">#</a></h1>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ docker-compose up -d
-</span></span><span style="display:flex;"><span>Creating kibanacluster_elasticsearch_1
-</span></span><span style="display:flex;"><span>Creating kibanacluster_kibana_1
-</span></span></code></pre></div><h1 id="起動状態の確認">起動状態の確認<a hidden class="anchor" aria-hidden="true" href="#起動状態の確認">#</a></h1>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ docker ps
-</span></span><span style="display:flex;"><span>CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                            NAMES
-</span></span><span style="display:flex;"><span>eecb811cb144        kibana              <span style="color:#e6db74">&#34;/docker-entrypoint.s&#34;</span>   <span style="color:#ae81ff">17</span> minutes ago      Up <span style="color:#ae81ff">17</span> minutes       0.0.0.0:5601-&gt;5601/tcp                           kibanacluster_kibana_1
-</span></span><span style="display:flex;"><span>1c60a47ffd10        elasticsearch       <span style="color:#e6db74">&#34;/docker-entrypoint.s&#34;</span>   <span style="color:#ae81ff">17</span> minutes ago      Up <span style="color:#ae81ff">17</span> minutes       0.0.0.0:9200-&gt;9200/tcp, 0.0.0.0:9300-&gt;9300/tcp   kibanacluster_elasticsearch_1
-</span></span></code></pre></div><h1 id="接続確認">接続確認<a hidden class="anchor" aria-hidden="true" href="#接続確認">#</a></h1>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ curl localhost:9200
-</span></span><span style="display:flex;"><span><span style="color:#f92672">{</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;name&#34;</span> : <span style="color:#e6db74">&#34;shyHA8G&#34;</span>,
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;cluster_name&#34;</span> : <span style="color:#e6db74">&#34;elasticsearch&#34;</span>,
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;cluster_uuid&#34;</span> : <span style="color:#e6db74">&#34;9I82GX3XSRCaPzRwXwD04A&#34;</span>,
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;version&#34;</span> : <span style="color:#f92672">{</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;number&#34;</span> : <span style="color:#e6db74">&#34;5.0.0&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;build_hash&#34;</span> : <span style="color:#e6db74">&#34;253032b&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;build_date&#34;</span> : <span style="color:#e6db74">&#34;2016-10-26T05:11:34.737Z&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;build_snapshot&#34;</span> : false,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;lucene_version&#34;</span> : <span style="color:#e6db74">&#34;6.2.0&#34;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#f92672">}</span>,
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;tagline&#34;</span> : <span style="color:#e6db74">&#34;You Know, for Search&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
-</span></span><span style="display:flex;"><span>$ open http://localhost:5601
-</span></span></code></pre></div><p><img alt="Kibana5.0.0.png" loading="lazy" src="/images/4cd881d1-4e5d-6f27-4a28-a9fd1623f931.png" title="Kibana5.0.0.png"></p>
-<h1 id="クラスタの停止">クラスタの停止<a hidden class="anchor" aria-hidden="true" href="#クラスタの停止">#</a></h1>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ docker-compose stop
-</span></span><span style="display:flex;"><span>Stopping kibanacluster_kibana_1 ... <span style="color:#66d9ef">done</span>
-</span></span><span style="display:flex;"><span>Stopping kibanacluster_elasticsearch_1 ... <span style="color:#66d9ef">done</span>
-</span></span></code></pre></div><h1 id="コンテナの削除">コンテナの削除<a hidden class="anchor" aria-hidden="true" href="#コンテナの削除">#</a></h1>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ docker-compose rm
-</span></span><span style="display:flex;"><span>Going to remove kibanacluster_kibana_1, kibanacluster_elasticsearch_1
-</span></span><span style="display:flex;"><span>Are you sure? <span style="color:#f92672">[</span>yN<span style="color:#f92672">]</span> y
-</span></span><span style="display:flex;"><span>Removing kibanacluster_kibana_1 ... <span style="color:#66d9ef">done</span>
-</span></span><span style="display:flex;"><span>Removing kibanacluster_elasticsearch_1 ... <span style="color:#66d9ef">done</span>
-</span></span></code></pre></div>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ uname -v
+</span></span><span class="line"><span class="cl">Darwin Kernel Version 15.6.0: Thu Sep  <span class="m">1</span> 15:01:16 PDT 2016<span class="p">;</span> root:xnu-3248.60.11~2/RELEASE_X86_64
+</span></span><span class="line"><span class="cl">$ docker --version
+</span></span><span class="line"><span class="cl">Docker version 1.12.1, build 6f9534c
+</span></span><span class="line"><span class="cl">$ docker-compose --version
+</span></span><span class="line"><span class="cl">docker-compose version 1.8.0, build f3628c7</span></span></code></pre></div></div>
+<h2 id="クラスタの定義">クラスタの定義<a hidden class="anchor" aria-hidden="true" href="#クラスタの定義">#</a></h2>
+<div class="code-block" data-title="docker-compose.yml"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">kibana</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">kibana</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">links</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="l">elasticsearch:elasticsearch</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">ports</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="m">5601</span><span class="p">:</span><span class="m">5601</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">elasticsearch</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">elasticsearch</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">ports</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="m">9200</span><span class="p">:</span><span class="m">9200</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="m">9300</span><span class="p">:</span><span class="m">9300</span></span></span></code></pre></div></div>
+<h2 id="クラスタ起動デタッチモード">クラスタ起動(デタッチモード)<a hidden class="anchor" aria-hidden="true" href="#クラスタ起動デタッチモード">#</a></h2>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ docker-compose up -d
+</span></span><span class="line"><span class="cl">Creating kibanacluster_elasticsearch_1
+</span></span><span class="line"><span class="cl">Creating kibanacluster_kibana_1</span></span></code></pre></div></div>
+<h2 id="起動状態の確認">起動状態の確認<a hidden class="anchor" aria-hidden="true" href="#起動状態の確認">#</a></h2>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ docker ps
+</span></span><span class="line"><span class="cl">CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                            NAMES
+</span></span><span class="line"><span class="cl">eecb811cb144        kibana              <span class="s2">&#34;/docker-entrypoint.s&#34;</span>   <span class="m">17</span> minutes ago      Up <span class="m">17</span> minutes       0.0.0.0:5601-&gt;5601/tcp                           kibanacluster_kibana_1
+</span></span><span class="line"><span class="cl">1c60a47ffd10        elasticsearch       <span class="s2">&#34;/docker-entrypoint.s&#34;</span>   <span class="m">17</span> minutes ago      Up <span class="m">17</span> minutes       0.0.0.0:9200-&gt;9200/tcp, 0.0.0.0:9300-&gt;9300/tcp   kibanacluster_elasticsearch_1</span></span></code></pre></div></div>
+<h2 id="接続確認">接続確認<a hidden class="anchor" aria-hidden="true" href="#接続確認">#</a></h2>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ curl localhost:9200
+</span></span><span class="line"><span class="cl"><span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;name&#34;</span> : <span class="s2">&#34;shyHA8G&#34;</span>,
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;cluster_name&#34;</span> : <span class="s2">&#34;elasticsearch&#34;</span>,
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;cluster_uuid&#34;</span> : <span class="s2">&#34;9I82GX3XSRCaPzRwXwD04A&#34;</span>,
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;version&#34;</span> : <span class="o">{</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;number&#34;</span> : <span class="s2">&#34;5.0.0&#34;</span>,
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;build_hash&#34;</span> : <span class="s2">&#34;253032b&#34;</span>,
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;build_date&#34;</span> : <span class="s2">&#34;2016-10-26T05:11:34.737Z&#34;</span>,
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;build_snapshot&#34;</span> : false,
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;lucene_version&#34;</span> : <span class="s2">&#34;6.2.0&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="o">}</span>,
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;tagline&#34;</span> : <span class="s2">&#34;You Know, for Search&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">$ open http://localhost:5601</span></span></code></pre></div></div>
+<p><img alt="Kibana5.0.0.png" loading="lazy" src="/images/4cd881d1-4e5d-6f27-4a28-a9fd1623f931.png" title="Kibana5.0.0.png"></p>
+<h2 id="クラスタの停止">クラスタの停止<a hidden class="anchor" aria-hidden="true" href="#クラスタの停止">#</a></h2>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ docker-compose stop
+</span></span><span class="line"><span class="cl">Stopping kibanacluster_kibana_1 ... <span class="k">done</span>
+</span></span><span class="line"><span class="cl">Stopping kibanacluster_elasticsearch_1 ... <span class="k">done</span></span></span></code></pre></div></div>
+<h2 id="コンテナの削除">コンテナの削除<a hidden class="anchor" aria-hidden="true" href="#コンテナの削除">#</a></h2>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ docker-compose rm
+</span></span><span class="line"><span class="cl">Going to remove kibanacluster_kibana_1, kibanacluster_elasticsearch_1
+</span></span><span class="line"><span class="cl">Are you sure? <span class="o">[</span>yN<span class="o">]</span> y
+</span></span><span class="line"><span class="cl">Removing kibanacluster_kibana_1 ... <span class="k">done</span>
+</span></span><span class="line"><span class="cl">Removing kibanacluster_elasticsearch_1 ... <span class="k">done</span></span></span></code></pre></div></div>
+
 
   </div>
 
@@ -259,6 +352,19 @@ Docker Composeを使わないで個別に起動する方法は<a href="http://qi
       <li><a href="https://tsukapah.github.io/tags/kibana/">Kibana</a></li>
       <li><a href="https://tsukapah.github.io/tags/docker-compose/">Docker-Compose</a></li>
     </ul>
+<nav class="paginav">
+  <a class="prev" href="https://tsukapah.github.io/posts/2016-11-08-docker-for-mac80/">
+    <span class="title">« 前へ</span>
+    <br>
+    <span>Docker for Macでローカルの80番ポートにマッピングしたらつまづいた</span>
+  </a>
+  <a class="next" href="https://tsukapah.github.io/posts/2016-08-26-sed/">
+    <span class="title">次へ »</span>
+    <br>
+    <span>sedの区切り文字</span>
+  </a>
+</nav>
+
   </footer>
 </article>
     </main>
@@ -337,6 +443,53 @@ Docker Composeを使わないで個別に起動する方法は<a href="http://qi
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'コピー';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'コピーされました!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'コピー';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 

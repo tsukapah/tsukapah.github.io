@@ -3,17 +3,16 @@ title: Fluentdのout_fileプラグインで出力したファイルからElastic
 date: '2016-01-28T15:07:03+09:00'
 lastmod: '2022-04-07T23:38:04+09:00'
 draft: false
+aliases:
+- /bulk-import-with-bash/
 tags:
 - Bash
 - Fluentd
 - Elasticsearch
-description: ※当記事は[個人ブログ](https://tech.tsukapah.com/bulk-import-with-bash/)に移行しました
 params:
   qiita_url: https://qiita.com/tsukapah/items/044b8d633da49314ed36
   qiita_id: 044b8d633da49314ed36
 ---
-
-※当記事は[個人ブログ](https://tech.tsukapah.com/bulk-import-with-bash/)に移行しました
 
 bashのワンライナーで強引にbulkインポート用のフォーマットに書き換えちゃいます。
 以下のコマンド結果をファイルにリダイレクトするとか、curlの引数にコマンド置換で渡すでもいいです。コマンドが長いのでたいていファイルに書きだしちゃいますが。

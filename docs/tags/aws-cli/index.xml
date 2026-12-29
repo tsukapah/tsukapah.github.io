@@ -4,6 +4,11 @@
     <title>Aws-Cli on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/aws-cli/</link>
     <description>Recent content in Aws-Cli on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Mon, 18 Apr 2022 23:26:29 +0900</lastBuildDate>
@@ -13,42 +18,78 @@
       <link>https://tsukapah.github.io/posts/2017-01-24-dockergrafanacloudwatch/</link>
       <pubDate>Tue, 24 Jan 2017 19:39:34 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-01-24-dockergrafanacloudwatch/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-grafana/)に移行しました</description>
+      <description>&lt;p&gt;ちょっとしたモニタリングだったらCloudWatchでも十分。
+ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。
+そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。&lt;/p&gt;</description>
     </item>
     <item>
       <title>ローカルにAmazonSQS互換のMQを起動して使ってみる</title>
       <link>https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/</link>
       <pubDate>Wed, 23 Nov 2016 23:31:54 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/</guid>
-      <description>※当記事は[個人ブログ](https://tech.tsukapah.com/elasticmq/)に移行しました</description>
+      <description>&lt;p&gt;最近&lt;a href=&#34;https://github.com/adamw/elasticmq&#34;&gt;ElasticMQ&lt;/a&gt;というのを知りました。
+Amazon SQS-compatible interface ということで、Amazon SQSを使ったアプリケーション開発が捗りそうです。
+ちょうど試そうと思った今日(2016/11/23)にVersion 0.11.0になっていました。
+java6以降が入ってれば動くようです。
+今回はDockerで動かして、aws-cliで接続してみたいと思います。&lt;/p&gt;</description>
     </item>
     <item>
       <title>CloudFormationでCodeDeploy</title>
       <link>https://tsukapah.github.io/posts/2016-06-07-cloudformationcodedeploy/</link>
       <pubDate>Tue, 07 Jun 2016 19:42:52 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-06-07-cloudformationcodedeploy/</guid>
-      <description>こちらの記事は[個人ブログ](https://tech.tsukapah.com/cloudformation-codedeploy/)に移行しました</description>
+      <description>&lt;p&gt;CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみます。&lt;/p&gt;
+&lt;p&gt;PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。&lt;/p&gt;</description>
     </item>
     <item>
       <title>CloudFormationを使ってS3で静的コンテンツを公開する</title>
       <link>https://tsukapah.github.io/posts/2015-07-30-cloudformations3/</link>
       <pubDate>Thu, 30 Jul 2015 19:49:25 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2015-07-30-cloudformations3/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/publish-static-content-on-s3-using-cloudformation/)に移行しました。</description>
+      <description>&lt;p&gt;&lt;a href=&#34;http://qiita.com/tsukapah/items/96e8402181609518fd3d&#34; title=&#34;aws-cliを使ってS3で静的コンテンツを公開する&#34;&gt;これ&lt;/a&gt;と同じ内容をCloudFormationで実現します&lt;/p&gt;
+&lt;h2 id=&#34;前提&#34;&gt;前提&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;aws-cliが入っていること&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;IAMのパーミッションがいい感じに設定されていること&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Credentialがconfigureもしくは環境変数に設定されてること
+※ &lt;code&gt;--profile&lt;/code&gt;使ってもいいです&lt;/p&gt;</description>
     </item>
     <item>
       <title>aws-cliを使ってS3で静的コンテンツを公開する</title>
       <link>https://tsukapah.github.io/posts/2015-07-22-aws-clis3/</link>
       <pubDate>Wed, 22 Jul 2015 12:39:04 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2015-07-22-aws-clis3/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/publish-your-site-on-s3-using-the-command-line/)に移行しました。</description>
+      <description>&lt;h2 id=&#34;前提&#34;&gt;前提&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;aws-cliが入っていること&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;IAMのパーミッションがいい感じに設定されていること&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Credentialがconfigureもしくは環境変数に設定されてること
+※ &lt;code&gt;--profile&lt;/code&gt;使ってもいいです&lt;/p&gt;</description>
     </item>
     <item>
       <title>[EC2]SSHの秘密鍵をAWSからダウンロードするのはおかしいよね</title>
       <link>https://tsukapah.github.io/posts/2015-03-05-ec2sshaws/</link>
       <pubDate>Thu, 05 Mar 2015 18:08:12 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2015-03-05-ec2sshaws/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/register-your-public-key-with-aws/)に移行しました。</description>
+      <description>&lt;p&gt;若い頃にSSHのキーペアはローカルで作って公開鍵だけサーバに転送するんだよって誰かに教わりましたし。&lt;/p&gt;
+&lt;h2 id=&#34;ローカルマシンでキーペアを作成する&#34;&gt;ローカルマシンでキーペアを作成する&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Amazon EC2 では、次の形式を使用できます。
+・OpenSSH パブリックキー形式（~/.ssh/authorized_keys の形式）
+・Base64 でエンコードされた DER 形式
+・SSH パブリックキーファイル形式（RFC4716 で指定）
+Amazon EC2 では、DSA キーを使用できません。キージェネレータが、RSA キーを作成するように設定されていることを確認してください。
+サポートされている長さ: 1024、2048、および 4096。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

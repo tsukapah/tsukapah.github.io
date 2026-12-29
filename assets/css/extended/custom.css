@@ -1,0 +1,86 @@
+/* 日本語の本文を読みやすくする */
+.post-content {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* 見出しの強弱 */
+.post-title {
+    font-size: 34px;
+    line-height: 1.35;
+}
+
+.post-content h2 {
+    margin: 48px 0 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 26px;
+    line-height: 1.4;
+}
+
+.post-content h3 {
+    margin-top: 32px;
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+.post-content h4 {
+    font-size: 18px;
+}
+
+.post-content h5 {
+    font-size: 16px;
+}
+
+/* コードブロックのファイル名・見出し */
+.code-block {
+    margin: 10px auto var(--content-gap);
+}
+
+.post-content .code-block .highlight,
+.post-content .code-block .highlight pre {
+    margin: 0;
+}
+
+.code-block[data-title]::before {
+    content: attr(data-title);
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px 12px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--tertiary);
+    color: var(--primary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.code-block[data-title] .highlight,
+.code-block[data-title] .highlight pre,
+.code-block[data-title] .highlight pre code {
+    border-top-left-radius: 0;
+}
+
+/* トップの紹介欄の余白を詰める */
+.first-entry.home-info {
+    min-height: 0;
+    margin: 24px 0 32px;
+}
+
+@media screen and (max-width: 768px) {
+    .post-title {
+        font-size: 26px;
+    }
+
+    .post-content h2 {
+        font-size: 22px;
+    }
+
+    .post-content h3 {
+        font-size: 19px;
+    }
+
+    .post-content {
+        font-size: 16px;
+    }
+}

@@ -3,16 +3,15 @@ title: Docker for Macでローカルの80番ポートにマッピングしたら
 date: '2016-11-08T15:47:05+09:00'
 lastmod: '2022-04-17T23:00:20+09:00'
 draft: false
+aliases:
+- /docker-for-mac-port80/
 tags:
 - Mac
 - Docker
-description: ※当故事は[個人ブログ](https://tech.tsukapah.com/docker-for-mac-port80/)に移行しました
 params:
   qiita_url: https://qiita.com/tsukapah/items/3f0660ad7a27a4585bf3
   qiita_id: 3f0660ad7a27a4585bf3
 ---
-
-※当故事は[個人ブログ](https://tech.tsukapah.com/docker-for-mac-port80/)に移行しました
 
 Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。
 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。

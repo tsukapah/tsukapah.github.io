@@ -4,6 +4,11 @@
     <title>Docker on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/docker/</link>
     <description>Recent content in Docker on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Sat, 30 Apr 2022 23:55:58 +0900</lastBuildDate>
@@ -13,91 +18,250 @@
       <link>https://tsukapah.github.io/posts/2017-12-05-aws-fargatenginxeni/</link>
       <pubDate>Tue, 05 Dec 2017 21:36:02 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-12-05-aws-fargatenginxeni/</guid>
-      <description>AWS re:Invent2017でAWSが発表したコンテナホスト(インスタンス)を意識せずにコンテナを管理できるオーケストレーションサービスです。</description>
+      <description>&lt;h2 id=&#34;aws-fargateとは&#34;&gt;AWS Fargateとは&lt;/h2&gt;
+&lt;p&gt;AWS re:Invent2017でAWSが発表したコンテナホスト(インスタンス)を意識せずにコンテナを管理できるオーケストレーションサービスです。
+現時点ではバージニア(us-east-1)リージョンのみでGAとなっています。
+ちなみに、re:Inventに参加したので、現地でキーノートを聞いていましたが、同時にEKSも発表され待望のサービスが来た！という感じで私も会場もめちゃくちゃ興奮してました。&lt;/p&gt;</description>
     </item>
     <item>
       <title>ElasitcsearchのReindex APIを使ってみた</title>
       <link>https://tsukapah.github.io/posts/2017-06-05-elasitcsearchreindex-api/</link>
       <pubDate>Mon, 05 Jun 2017 16:55:29 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-06-05-elasitcsearchreindex-api/</guid>
-      <description>[Reindex API](https://www.elastic.co/guide/en/elasticsearch/reference/5.4/docs-reindex.html)が便利そうだったので検証してみました。</description>
+      <description>&lt;p&gt;&lt;a href=&#34;https://www.elastic.co/guide/en/elasticsearch/reference/5.4/docs-reindex.html&#34;&gt;Reindex API&lt;/a&gt;が便利そうだったので検証してみました。&lt;/p&gt;
+&lt;h2 id=&#34;検証環境&#34;&gt;検証環境&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Mac OS X El Capitan(10.11.6)&lt;/li&gt;
+&lt;li&gt;Docker version 17.03.1-ce, build c6d412e&lt;/li&gt;
+&lt;li&gt;docker-machine version 0.10.0, build 76ed2a6&lt;/li&gt;
+&lt;li&gt;VirtualBox 5.1.14 r112924 (Qt5.6.2)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;検証開始&#34;&gt;検証開始&lt;/h2&gt;
+&lt;h3 id=&#34;コンテナホストの起動&#34;&gt;コンテナホストの起動&lt;/h3&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ docker-machine create elasticsearch --driver virtualbox&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h3 id=&#34;elasticsearchコンテナの起動&#34;&gt;Elasticsearchコンテナの起動&lt;/h3&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ &lt;span class=&#34;nb&#34;&gt;eval&lt;/span&gt; &lt;span class=&#34;k&#34;&gt;$(&lt;/span&gt;docker-machine env elasticsearch&lt;span class=&#34;k&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ docker run -d &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	-e &lt;span class=&#34;s2&#34;&gt;&amp;#34;http.host=0.0.0.0&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	-e &lt;span class=&#34;s2&#34;&gt;&amp;#34;transport.host=127.0.0.1&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	-e &lt;span class=&#34;s2&#34;&gt;&amp;#34;xpack.security.enabled=false&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	-e &lt;span class=&#34;s2&#34;&gt;&amp;#34;xpack.monitoring.enabled=false&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	-e &lt;span class=&#34;s2&#34;&gt;&amp;#34;xpack.watcher.enabled=false&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	-e &lt;span class=&#34;s2&#34;&gt;&amp;#34;xpack.graph.enabled=false&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	-e &lt;span class=&#34;s2&#34;&gt;&amp;#34;xpack.ml.enabled=false&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	-e &lt;span class=&#34;s2&#34;&gt;&amp;#34;ES_JAVA_OPTS=-Xms512m -Xmx512m&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	-p 9200:9200 &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	-p 9300:9300 &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	--name elasticsearch &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;	docker.elastic.co/elasticsearch/elasticsearch:5.4.1
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ curl &lt;span class=&#34;k&#34;&gt;$(&lt;/span&gt;docker-machine ip elasticsearch&lt;span class=&#34;k&#34;&gt;)&lt;/span&gt;:9200
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;o&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;name&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;3VeUTYk&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;cluster_name&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;docker-cluster&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;cluster_uuid&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;BCo9uLM_SZqThWdYIMO9AA&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;version&amp;#34;&lt;/span&gt; : &lt;span class=&#34;o&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;number&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;5.4.1&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;build_hash&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;2cfe0df&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;build_date&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;2017-05-29T16:05:51.443Z&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;build_snapshot&amp;#34;&lt;/span&gt; : false,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;lucene_version&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;6.5.1&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;o&#34;&gt;}&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;tagline&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;You Know, for Search&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;o&#34;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h3 id=&#34;インデックスの作成&#34;&gt;インデックスの作成&lt;/h3&gt;
+&lt;p&gt;ひとまず細かい設定はしない状態のインデックスを作成してみます。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Elasticsearchクラスタにノードを追加してみる</title>
       <link>https://tsukapah.github.io/posts/2017-06-02-elasticsearch/</link>
       <pubDate>Fri, 02 Jun 2017 19:54:55 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-06-02-elasticsearch/</guid>
-      <description>[こちら](http://qiita.com/tsukapah/items/1df305026f55cdc77b4b)の記事でElasticsearchの複数台クラスタが作れるようになりました。</description>
+      <description>&lt;p&gt;&lt;a href=&#34;http://qiita.com/tsukapah/items/1df305026f55cdc77b4b&#34;&gt;こちら&lt;/a&gt;の記事でElasticsearchの複数台クラスタが作れるようになりました。
+せっかくなので、あとからノードを追加する検証をしてみます。&lt;/p&gt;
+&lt;p&gt;環境は&lt;a href=&#34;http://qiita.com/tsukapah/items/1df305026f55cdc77b4b&#34;&gt;こちら&lt;/a&gt;を再利用します。&lt;/p&gt;
+&lt;h2 id=&#34;検証手順&#34;&gt;検証手順&lt;/h2&gt;
+&lt;h3 id=&#34;現状の確認をする&#34;&gt;現状の確認をする&lt;/h3&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ curl &lt;span class=&#34;k&#34;&gt;$(&lt;/span&gt;docker-machine ip elasticsearch1&lt;span class=&#34;k&#34;&gt;)&lt;/span&gt;:9200/_cluster/health?pretty
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;o&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;cluster_name&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;docker-cluster&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;status&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;green&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;timed_out&amp;#34;&lt;/span&gt; : false,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;number_of_nodes&amp;#34;&lt;/span&gt; : 3,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;number_of_data_nodes&amp;#34;&lt;/span&gt; : 3,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;active_primary_shards&amp;#34;&lt;/span&gt; : 0,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;active_shards&amp;#34;&lt;/span&gt; : 0,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;relocating_shards&amp;#34;&lt;/span&gt; : 0,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;initializing_shards&amp;#34;&lt;/span&gt; : 0,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;unassigned_shards&amp;#34;&lt;/span&gt; : 0,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;delayed_unassigned_shards&amp;#34;&lt;/span&gt; : 0,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;number_of_pending_tasks&amp;#34;&lt;/span&gt; : 0,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;number_of_in_flight_fetch&amp;#34;&lt;/span&gt; : 0,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;task_max_waiting_in_queue_millis&amp;#34;&lt;/span&gt; : 0,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;active_shards_percent_as_number&amp;#34;&lt;/span&gt; : 100.0
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;o&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ curl &lt;span class=&#34;k&#34;&gt;$(&lt;/span&gt;docker-machine ip elasticsearch1&lt;span class=&#34;k&#34;&gt;)&lt;/span&gt;:9200/_cat/shards?v
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;index shard prirep state   docs store ip             node
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;test&lt;/span&gt;  &lt;span class=&#34;m&#34;&gt;2&lt;/span&gt;     r      STARTED    &lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;  130b 192.168.99.105 bmXE705
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;test&lt;/span&gt;  &lt;span class=&#34;m&#34;&gt;2&lt;/span&gt;     p      STARTED    &lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;  130b 192.168.99.106 fyEAVyY
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;test&lt;/span&gt;  &lt;span class=&#34;m&#34;&gt;1&lt;/span&gt;     p      STARTED    &lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;  130b 192.168.99.104 efZ1klG
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;test&lt;/span&gt;  &lt;span class=&#34;m&#34;&gt;1&lt;/span&gt;     r      STARTED    &lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;  130b 192.168.99.106 fyEAVyY
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;test&lt;/span&gt;  &lt;span class=&#34;m&#34;&gt;4&lt;/span&gt;     r      STARTED    &lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;  130b 192.168.99.105 bmXE705
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;test&lt;/span&gt;  &lt;span class=&#34;m&#34;&gt;4&lt;/span&gt;     p      STARTED    &lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;  130b 192.168.99.104 efZ1klG
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;test&lt;/span&gt;  &lt;span class=&#34;m&#34;&gt;3&lt;/span&gt;     p      STARTED    &lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;  130b 192.168.99.105 bmXE705
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;test&lt;/span&gt;  &lt;span class=&#34;m&#34;&gt;3&lt;/span&gt;     r      STARTED    &lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;  130b 192.168.99.104 efZ1klG
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;test&lt;/span&gt;  &lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;     p      STARTED    &lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;  130b 192.168.99.105 bmXE705
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;test&lt;/span&gt;  &lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;     r      STARTED    &lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;  130b 192.168.99.106 fyEAVyY&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;インデックス作成時に特にシャーディングについての設定を実施していないので、
+testインデックスのプライマリシャードは5、レプリカシャードは1でインデックスが作成されており、
+各シャードは以下のように配置されています。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Dockerを使用した複数ホストでのElasticsearchクラスタの構築検証</title>
       <link>https://tsukapah.github.io/posts/2017-06-02-dockerelasticsearch/</link>
       <pubDate>Fri, 02 Jun 2017 00:33:23 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-06-02-dockerelasticsearch/</guid>
-      <description>※この記事は[個人ブログ](https://tech.tsukapah.com/elasticsearch-cluster-with-docker/)に移行しました</description>
+      <description>&lt;p&gt;Elasticsearchは公式でコンテナイメージを提供してくれているのでそれを利用してクラスタを組みたいと思います。
+&lt;a href=&#34;https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html&#34;&gt;ドキュメント&lt;/a&gt;には&lt;code&gt;docker-compose.yml&lt;/code&gt;も公開されていますが、docker-composeということはコンテナホストはひとつになるから可用性的にNGだなー、と感じました。(Swarm modeとか使うと解決できるのかな？)
+コンテナホストは複数台に分散したいと考えたので、検証してみました。&lt;/p&gt;</description>
     </item>
     <item>
       <title>[社内向け]Docker勉強会(コンテナ同士の通信)</title>
       <link>https://tsukapah.github.io/posts/2017-05-18-docker/</link>
       <pubDate>Thu, 18 May 2017 22:07:46 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-05-18-docker/</guid>
-      <description>[前回](http://qiita.com/tsukapah/items/79a3ba40395b6d691b06)で、コンテナを使ってアプリケーションを実行するキホンは伝わったと信じてます。</description>
+      <description>&lt;p&gt;&lt;a href=&#34;http://qiita.com/tsukapah/items/79a3ba40395b6d691b06&#34;&gt;前回&lt;/a&gt;で、コンテナを使ってアプリケーションを実行するキホンは伝わったと信じてます。&lt;/p&gt;
+&lt;h2 id=&#34;コンテナの通信&#34;&gt;コンテナの通信&lt;/h2&gt;
+&lt;p&gt;アプリケーションを実行できるようになってくると、自然と別のコンテナと通信したいケースに出くわします。
+コンテナ間の通信には大きく別けて2種類存在しています。&lt;/p&gt;</description>
     </item>
     <item>
       <title>[社内向け]Docker勉強会(入門)</title>
       <link>https://tsukapah.github.io/posts/2017-04-24-docker/</link>
       <pubDate>Mon, 24 Apr 2017 20:15:58 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-04-24-docker/</guid>
-      <description>@IT [超入門Docker:第1回　Dockerとは](http://www.atmarkit.co.jp/ait/articles/1701/30/news037.html) 参照</description>
+      <description>&lt;h2 id=&#34;dockerってなによ&#34;&gt;Dockerってなによ？&lt;/h2&gt;
+&lt;p&gt;@IT &lt;a href=&#34;http://www.atmarkit.co.jp/ait/articles/1701/30/news037.html&#34;&gt;超入門Docker:第1回　Dockerとは&lt;/a&gt; 参照&lt;/p&gt;
+&lt;h2 id=&#34;dockerで開発してみる&#34;&gt;Dockerで開発してみる&lt;/h2&gt;
+&lt;h3 id=&#34;ローカルにdockerを導入する&#34;&gt;ローカルにDockerを導入する&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://docs.docker.com/docker-for-mac/install/&#34;&gt;Docker for Mac&lt;/a&gt; -&amp;gt; ネットワーク周りが微妙に特殊&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://docs.docker.com/docker-for-windows/install/&#34;&gt;Docker for Windows&lt;/a&gt; -&amp;gt; Windows10からなのが残念&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://docs.docker.com/toolbox/overview/&#34;&gt;Docker Toolbox&lt;/a&gt; -&amp;gt; Windows7は64bitOSである必要あり&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;http://qiita.com/mikoski01/items/7ed36ac9e402658bb93e&#34;&gt;VirtualBox+Vagrant&lt;/a&gt; -&amp;gt; たぶんいちばん汎用的&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;ほかにもあるけどこの辺がおそらく主流&lt;/p&gt;</description>
     </item>
     <item>
       <title>Docker&#43;Grafanaでアカウントを横断してCloudWatchを可視化する</title>
       <link>https://tsukapah.github.io/posts/2017-01-24-dockergrafanacloudwatch/</link>
       <pubDate>Tue, 24 Jan 2017 19:39:34 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-01-24-dockergrafanacloudwatch/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-grafana/)に移行しました</description>
+      <description>&lt;p&gt;ちょっとしたモニタリングだったらCloudWatchでも十分。
+ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。
+そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Dockerのブリッジ・ネットワークでのコンテナ間名前解決がどうなっているのか見てみた</title>
       <link>https://tsukapah.github.io/posts/2016-12-12-docker/</link>
       <pubDate>Mon, 12 Dec 2016 21:05:19 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-12-12-docker/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-bridge-network/)に移行しました</description>
+      <description>&lt;h2 id=&#34;動作確認環境の定義&#34;&gt;動作確認環境の定義&lt;/h2&gt;
+&lt;p&gt;まずは同じブリッジ・ネットワークにコンテナを立ち上げるためのdocker-compose.ymlを定義します。
+特になにかのサービスを動かす必要はないので雑な感じになってます。&lt;/p&gt;</description>
     </item>
     <item>
       <title>DockerのFluentd logging driverを通したltsv形式アクセスログをパースする</title>
       <link>https://tsukapah.github.io/posts/2016-12-05-dockerfluentd-logging-driverltsv/</link>
       <pubDate>Mon, 05 Dec 2016 12:37:50 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-12-05-dockerfluentd-logging-driverltsv/</guid>
-      <description>※当記事は[個人ブログ](https://tech.tsukapah.com/docker-fluentd-logging-driver/)に移行しました</description>
+      <description>&lt;p&gt;Docker 1.8からは&lt;a href=&#34;https://docs.docker.com/engine/admin/logging/fluentd/&#34;&gt;Fluentd logging driver&lt;/a&gt;が実装されているのでFluentdでログをゴニョゴニョするのが簡単にできます。jsonの&lt;code&gt;log&lt;/code&gt;要素がソースコンテナのログになるようです。
+そして、話は変わりますがNginxのアクセスログフォーマットをLTSVにしている人は結構多いのではないかと思います。
+Fluentd logging driver経由で受け取ったjsonの1オブジェクトに入れられたLTSVのログをFluentdでパースして取り扱いがしやすいようにアウトプットしてみようと思います。
+内容としては&lt;a href=&#34;http://www.fluentd.org/guides/recipes/docker-logging&#34;&gt;Fluentdでも紹介されている&lt;/a&gt;通り&lt;code&gt;fluent-plugin-parser&lt;/code&gt;を使うだけです。&lt;/p&gt;</description>
     </item>
     <item>
       <title>ローカルにAmazonSQS互換のMQを起動して使ってみる</title>
       <link>https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/</link>
       <pubDate>Wed, 23 Nov 2016 23:31:54 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/</guid>
-      <description>※当記事は[個人ブログ](https://tech.tsukapah.com/elasticmq/)に移行しました</description>
+      <description>&lt;p&gt;最近&lt;a href=&#34;https://github.com/adamw/elasticmq&#34;&gt;ElasticMQ&lt;/a&gt;というのを知りました。
+Amazon SQS-compatible interface ということで、Amazon SQSを使ったアプリケーション開発が捗りそうです。
+ちょうど試そうと思った今日(2016/11/23)にVersion 0.11.0になっていました。
+java6以降が入ってれば動くようです。
+今回はDockerで動かして、aws-cliで接続してみたいと思います。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Docker for Macでローカルの80番ポートにマッピングしたらつまづいた</title>
       <link>https://tsukapah.github.io/posts/2016-11-08-docker-for-mac80/</link>
       <pubDate>Tue, 08 Nov 2016 15:47:05 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-11-08-docker-for-mac80/</guid>
-      <description>※当故事は[個人ブログ](https://tech.tsukapah.com/docker-for-mac-port80/)に移行しました</description>
+      <description>&lt;p&gt;Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。
+nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。&lt;/p&gt;</description>
     </item>
     <item>
       <title>よく使うのでDocker ComposeでElasticsearchとKibanaを一撃で起動する</title>
       <link>https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/</link>
       <pubDate>Sun, 06 Nov 2016 23:24:01 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/)に移行しました</description>
+      <description>&lt;p&gt;Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。
+Docker Composeを使わないで個別に起動する方法は&lt;a href=&#34;http://qiita.com/tsukapah/items/24bab0f5ab9bb4e12309&#34;&gt;こちら&lt;/a&gt;です。&lt;/p&gt;
+&lt;h2 id=&#34;実行環境&#34;&gt;実行環境&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&#34;DockerEngine.png&#34; loading=&#34;lazy&#34; src=&#34;https://tsukapah.github.io/images/b1a56210-672a-88ea-e5cf-09ca1ee46c6c.png&#34; title=&#34;DockerEngine.png&#34;&gt;&lt;/p&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ uname -v
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Darwin Kernel Version 15.6.0: Thu Sep  &lt;span class=&#34;m&#34;&gt;1&lt;/span&gt; 15:01:16 PDT 2016&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; root:xnu-3248.60.11~2/RELEASE_X86_64
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ docker --version
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Docker version 1.12.1, build 6f9534c
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ docker-compose --version
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker-compose version 1.8.0, build f3628c7&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;クラスタの定義&#34;&gt;クラスタの定義&lt;/h2&gt;
+&lt;div class=&#34;code-block&#34; data-title=&#34;docker-compose.yml&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-yaml&#34; data-lang=&#34;yaml&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nt&#34;&gt;kibana&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;  &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;image&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;l&#34;&gt;kibana&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;  &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;links&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;    &lt;/span&gt;- &lt;span class=&#34;l&#34;&gt;elasticsearch:elasticsearch&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;  &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;ports&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;    &lt;/span&gt;- &lt;span class=&#34;m&#34;&gt;5601&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;5601&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nt&#34;&gt;elasticsearch&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;  &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;image&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;l&#34;&gt;elasticsearch&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;  &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;ports&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;    &lt;/span&gt;- &lt;span class=&#34;m&#34;&gt;9200&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;9200&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;    &lt;/span&gt;- &lt;span class=&#34;m&#34;&gt;9300&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;9300&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;クラスタ起動デタッチモード&#34;&gt;クラスタ起動(デタッチモード)&lt;/h2&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ docker-compose up -d
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Creating kibanacluster_elasticsearch_1
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Creating kibanacluster_kibana_1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;起動状態の確認&#34;&gt;起動状態の確認&lt;/h2&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ docker ps
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                            NAMES
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;eecb811cb144        kibana              &lt;span class=&#34;s2&#34;&gt;&amp;#34;/docker-entrypoint.s&amp;#34;&lt;/span&gt;   &lt;span class=&#34;m&#34;&gt;17&lt;/span&gt; minutes ago      Up &lt;span class=&#34;m&#34;&gt;17&lt;/span&gt; minutes       0.0.0.0:5601-&amp;gt;5601/tcp                           kibanacluster_kibana_1
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;1c60a47ffd10        elasticsearch       &lt;span class=&#34;s2&#34;&gt;&amp;#34;/docker-entrypoint.s&amp;#34;&lt;/span&gt;   &lt;span class=&#34;m&#34;&gt;17&lt;/span&gt; minutes ago      Up &lt;span class=&#34;m&#34;&gt;17&lt;/span&gt; minutes       0.0.0.0:9200-&amp;gt;9200/tcp, 0.0.0.0:9300-&amp;gt;9300/tcp   kibanacluster_elasticsearch_1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;接続確認&#34;&gt;接続確認&lt;/h2&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ curl localhost:9200
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;o&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;name&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;shyHA8G&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;cluster_name&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;elasticsearch&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;cluster_uuid&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;9I82GX3XSRCaPzRwXwD04A&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;version&amp;#34;&lt;/span&gt; : &lt;span class=&#34;o&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;number&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;5.0.0&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;build_hash&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;253032b&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;build_date&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;2016-10-26T05:11:34.737Z&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;build_snapshot&amp;#34;&lt;/span&gt; : false,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;lucene_version&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;6.2.0&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;o&#34;&gt;}&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;s2&#34;&gt;&amp;#34;tagline&amp;#34;&lt;/span&gt; : &lt;span class=&#34;s2&#34;&gt;&amp;#34;You Know, for Search&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;o&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ open http://localhost:5601&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;img alt=&#34;Kibana5.0.0.png&#34; loading=&#34;lazy&#34; src=&#34;https://tsukapah.github.io/images/4cd881d1-4e5d-6f27-4a28-a9fd1623f931.png&#34; title=&#34;Kibana5.0.0.png&#34;&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Dockerで Elasticsearch &#43; Kibana を動かしてみた</title>
       <link>https://tsukapah.github.io/posts/2015-12-11-docker-elasticsearch-kibana/</link>
       <pubDate>Fri, 11 Dec 2015 13:32:26 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2015-12-11-docker-elasticsearch-kibana/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-elasticsearch-kibana/)に移行しました。</description>
+      <description>&lt;p&gt;&lt;del&gt;Docker HubにElasticsearchとKibanaの公式イメージがあるのでそれを使ってみました。&lt;/del&gt;
+&lt;a href=&#34;https://github.com/docker-library/elasticsearch&#34;&gt;こちら&lt;/a&gt;のREADMEに以下の記載がありました。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;This is the Git repo of the Docker Hub image for Elasticsearch. See the Docker Hub page for the full readme on how to use this Docker image and for information regarding contributing and issues. The Docker Hub image is not prepared in collaboration with nor supported by upstream Elastic which provides its own official image.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

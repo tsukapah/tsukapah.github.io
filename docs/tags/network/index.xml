@@ -4,6 +4,11 @@
     <title>Network on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/network/</link>
     <description>Recent content in Network on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Sun, 17 Apr 2022 23:07:53 +0900</lastBuildDate>
@@ -13,7 +18,9 @@
       <link>https://tsukapah.github.io/posts/2016-12-12-docker/</link>
       <pubDate>Mon, 12 Dec 2016 21:05:19 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-12-12-docker/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-bridge-network/)に移行しました</description>
+      <description>&lt;h2 id=&#34;動作確認環境の定義&#34;&gt;動作確認環境の定義&lt;/h2&gt;
+&lt;p&gt;まずは同じブリッジ・ネットワークにコンテナを立ち上げるためのdocker-compose.ymlを定義します。
+特になにかのサービスを動かす必要はないので雑な感じになってます。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

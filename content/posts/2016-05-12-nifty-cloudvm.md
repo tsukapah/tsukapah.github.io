@@ -7,7 +7,6 @@ tags:
 - NiftyCloud
 - CentOS6
 - VMインポート
-description: VMware上で動いている仮想マシンをNIFTY CloudにVMインポートした際、ドキュメントがあまりないこともありかなり手こずったのでやったことを書いておきます。
 params:
   qiita_url: https://qiita.com/tsukapah/items/124057c9475d5a035ca1
   qiita_id: 124057c9475d5a035ca1
@@ -17,17 +16,17 @@ VMware上で動いている仮想マシンをNIFTY CloudにVMインポートし�
 長い上にチラ裏感がすごいので間違いとかあったら優しく指摘してください。
 あと、やったことをメモってるだけなので何かを解決してくれるものではないと思うのでご了承ください。
 
-# 事前情報
-## インポート元ホスト
+## 事前情報
+### インポート元ホスト
 VMware ESXi 5.0.0
-## インポートするサーバOS
+### インポートするサーバOS
 
 ```bash
 # cat /etc/redhat-release
 CentOS release 6.2 (Final)
 ```
 
-## CPU
+### CPU
 ```bash
 # cat /proc/cpuinfo
 processor       : 0
@@ -50,7 +49,7 @@ address sizes   : 40 bits physical, 48 bits virtual
 power management:
 ```
 
-## メモリ
+### メモリ
 ```bash
 # cat /proc/meminfo
 MemTotal:        2054984 kB
@@ -97,7 +96,7 @@ DirectMap4k:        8192 kB
 DirectMap2M:     2088960 kB
 ```
 
-## インターフェース
+### インターフェース
 ```bash
 # ifconfig -a
 eth0      Link encap:Ethernet  HWaddr 00:0C:29:C0:79:43
@@ -118,7 +117,7 @@ lo        Link encap:Local Loopback
           collisions:0 txqueuelen:0
 ```
 
-## インターフェース定義
+### インターフェース定義
 ```bash
 # find /etc/sysconfig/network-scripts -name ifcfg-* -ls -exec cat {} \;
 2228763    4 -rw-r--r--   1 root     root          254 10月  7  2011 /etc/sysconfig/network-scripts/ifcfg-lo
@@ -144,21 +143,21 @@ ONBOOT=yes
 このサーバはVMware上ではNICはひとつしか持たせていませんでしたが、
 NIFTY CloudではGlobalとPrivateにNICを持たせるつもりなのでこのようにeth1も設定しています。
 
-## DHCPのプロセス確認
+### DHCPのプロセス確認
 ```bash
 # ps -ef | grep dhclient
 root      1340     1  0 11:41 ?        00:00:00 /sbin/dhclient -1 -q -lf /var/lib/dhclient/dhclient-eth0.leases -pf /var/run/dhclient-eth0.pid eth0
 root      2815  2763  0 11:55 pts/0    00:00:00 grep dhclient
 ```
 
-## VMwareToolsのプロセス確認
+### VMwareToolsのプロセス確認
 ```bash
 # ps -ef | grep vmtoolsd
 root      1461     1  0 11:41 ?        00:00:00 /usr/sbin/vmtoolsd
 root      2817  2763  0 11:55 pts/0    00:00:00 grep vmtoolsd
 ```
 
-## OSのFWでDHCP通信が許可されているか確認
+### OSのFWでDHCP通信が許可されているか確認
 ```bash
 # iptables -L
 Chain INPUT (policy ACCEPT)
@@ -173,17 +172,17 @@ target     prot opt source               destination
 NIFTY F/Wでコントロールしたほうが楽なので、iptablesのサービスは止めてしまいました。
 
 
-## VMwareToolsバージョン確認
+### VMwareToolsバージョン確認
 ```bash
 # vmware-toolbox-cmd -v
 8.6.0.8802 (build-515842)
 ```
 
-# エクスポートの事前作業
-## VMwareToolsのバージョンアップ
+## エクスポートの事前作業
+### VMwareToolsのバージョンアップ
 もし最新でないのであれば最新にしておきましょう。
 
-## NICの設定変更
+### NICの設定変更
 NIFTY CloudのサーバではNICは2つ(Global×1、Private×1)まで持てるようです。
 インポート時にはNICの定義は全てDHCPになっている必要があります。
 Private側を最終的に固定にする場合も、インポートする際にはDHCPで設定します。
@@ -212,7 +211,7 @@ BOOTPROTO=dhcp
 ONBOOT=yes
 ```
 
-## デフォルトゲートウェイの設定
+### デフォルトゲートウェイの設定
 Globalからsshで入れなくなる原因になったりするので、デフォルトゲートウェイの指定は消しておきましょう。
 `/etc/sysconfig/network`に`GATEWAY`の指定がある場合はその行を削除するかコメントアウトします。
 
@@ -221,7 +220,7 @@ Globalからsshで入れなくなる原因になったりするので、デフ�
 NETWORKING=yes
 ```
 
-## インターフェースのマッピング削除
+### インターフェースのマッピング削除
 これに気づくのに時間がかかりました。
 MACアドレスとインターフェースのマッピングがこのファイルで固定化されてしまうため、
 インポート後にNICの認識をすると、MACアドレスが違うため意図しないインターフェース名で登録されてしまいます。
@@ -234,7 +233,7 @@ MACアドレスとインターフェースのマッピングがこのファイ�
 # rm -f /etc/udev/rules.d/70-persistent-net.rules 
 ```
 
-# VMwareエクスポート
+## VMwareエクスポート
 VMware vSphere Clientを使用してvCenter Serverに接続します。
 エクスポートしたいサーバを停止した状態で以下のように作業します。
 
@@ -243,7 +242,7 @@ VMware vSphere Clientを使用してvCenter Serverに接続します。
 なお、フォーマットは`ファイルのフォルダ(OVF)`にします。
 3. 30〜1時間くらいでエクスポートが終わると思います。
 
-# VMインポート
+## VMインポート
 無事エクスポートできたら、NIFTY Cloudにインポートします。
 
 1. コントロールパネルにログインしメニューの[サーバー]の中にある`[VMインポート]`を押します。
@@ -263,12 +262,12 @@ VMware vSphere Clientを使用してvCenter Serverに接続します。
 同様に **Router** は **ルータ** です。
 なのでカタカナで **サーバー** と書いてあるのが気になってしょうがないです。
 
-# ネットワーク
-## ネットワーク設定変更
+## ネットワーク
+### ネットワーク設定変更
 1. NIFTY Cloudのコンパネで対象サーバを選択し、[選択したサーバーの操作]プルダウンから[ネットワーク設定変更]を選びます。
 2. プライベートネットワークを個別に作成したものに変更し、確認を押して先に進みます。
 
-## eth1の設定変更
+### eth1の設定変更
 この時点ではまだプライベートネットワークには繋がっていないので、いったんグローバルIP経由、もしくはWebコンソールを使用して設定を変更します。
 以下の感じに設定しました。
 
@@ -282,7 +281,7 @@ IPADDR=192.168.10.23
 NETMASK=255.255.255.0
 ```
 
-## ルーティング追加
+### ルーティング追加
 デフォルトではeth0側のDHCPで取得したGWアドレスがデフォルトになっているので、
 必要であればプライベートLAN向けの静的ルーティングを追加します。
 

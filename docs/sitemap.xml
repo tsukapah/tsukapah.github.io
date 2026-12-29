@@ -17,10 +17,10 @@
     <loc>https://tsukapah.github.io/posts/</loc>
     <lastmod>2022-04-30T23:55:58+09:00</lastmod>
   </url><url>
-    <loc>https://tsukapah.github.io/tags/</loc>
+    <loc>https://tsukapah.github.io/</loc>
     <lastmod>2022-04-30T23:55:58+09:00</lastmod>
   </url><url>
-    <loc>https://tsukapah.github.io/</loc>
+    <loc>https://tsukapah.github.io/tags/</loc>
     <lastmod>2022-04-30T23:55:58+09:00</lastmod>
   </url><url>
     <loc>https://tsukapah.github.io/tags/apex/</loc>
@@ -243,5 +243,9 @@
     <lastmod>2022-04-04T13:49:12+09:00</lastmod>
   </url><url>
     <loc>https://tsukapah.github.io/categories/</loc>
+  </url><url>
+    <loc>https://tsukapah.github.io/archives/</loc>
+  </url><url>
+    <loc>https://tsukapah.github.io/search/</loc>
   </url>
 </urlset>

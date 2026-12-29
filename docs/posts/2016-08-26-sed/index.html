@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto" data-theme="auto">
+<html lang="ja" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,10 +7,14 @@
 <meta name="robots" content="index, follow">
 <title>sedの区切り文字 | tsukapah のブログ</title>
 <meta name="keywords" content="Bash, Linux, sed">
-<meta name="description" content="※こちらの記事は[個人ブログ](https://tech.tsukapah.com/sed-delimiter/)に移行しました">
-<meta name="author" content="">
+<meta name="description" content="sedコマンドでファイルパスを置換したい時とか、
+たいてい以下みたいな感じに書くと思う。
+$ echo /path/to/file | sed -e &#39;s/path\/to/path2/g&#39;
+/path2/file
+/をエスケープしなければいけないのでそのままコピペできなかったり見づらかったりいろいろ面倒。">
+<meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2016-08-26-sed/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.199042e659bc7245f5609d333d6c044eb554a0640849bb874e1dff8eb0f57209.css" integrity="sha256-GZBC5lm8ckX1YJ0zPWwETrVUoGQISbuHTh3/jrD1cgk=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -18,7 +22,7 @@
 <link rel="mask-icon" href="https://tsukapah.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://tsukapah.github.io/posts/2016-08-26-sed/">
+<link rel="alternate" hreflang="ja" href="https://tsukapah.github.io/posts/2016-08-26-sed/">
 <noscript>
     <style>
         #theme-toggle,
@@ -73,7 +77,8 @@
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2016-08-26-sed/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="sedの区切り文字">
-  <meta property="og:description" content="※こちらの記事は[個人ブログ](https://tech.tsukapah.com/sed-delimiter/)に移行しました">
+  <meta property="og:description" content="sedコマンドでファイルパスを置換したい時とか、 たいてい以下みたいな感じに書くと思う。
+$ echo /path/to/file | sed -e &#39;s/path\/to/path2/g&#39; /path2/file /をエスケープしなければいけないのでそのままコピペできなかったり見づらかったりいろいろ面倒。">
   <meta property="og:locale" content="ja">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -82,10 +87,13 @@
     <meta property="article:tag" content="Bash">
     <meta property="article:tag" content="Linux">
     <meta property="article:tag" content="Sed">
+      <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="sedの区切り文字">
-  <meta name="twitter:description" content="※こちらの記事は[個人ブログ](https://tech.tsukapah.com/sed-delimiter/)に移行しました">
+  <meta name="twitter:description" content="sedコマンドでファイルパスを置換したい時とか、 たいてい以下みたいな感じに書くと思う。
+$ echo /path/to/file | sed -e &#39;s/path\/to/path2/g&#39; /path2/file /をエスケープしなければいけないのでそのままコピペできなかったり見づらかったりいろいろ面倒。">
 
 
 <script type="application/ld+json">
@@ -114,15 +122,19 @@
   "@type": "BlogPosting",
   "headline": "sedの区切り文字",
   "name": "sedの区切り文字",
-  "description": "※こちらの記事は[個人ブログ](https://tech.tsukapah.com/sed-delimiter/)に移行しました",
+  "description": "sedコマンドでファイルパスを置換したい時とか、 たいてい以下みたいな感じに書くと思う。\n$ echo /path/to/file | sed -e \u0026#39;s/path\\/to/path2/g\u0026#39; /path2/file /をエスケープしなければいけないのでそのままコピペできなかったり見づらかったりいろいろ面倒。\n",
   "keywords": [
     "Bash", "Linux", "sed"
   ],
-  "articleBody": "※こちらの記事は個人ブログに移行しました\nsedコマンドでファイルパスを置換したい時とか、 たいてい以下みたいな感じに書くと思う。\n$ echo /path/to/file | sed -e 's/path\\/to/path2/g' /path2/file /をエスケープしなければいけないのでそのままコピペできなかったり見づらかったりいろいろ面倒。\n#実は… sedの区切り文字は/じゃなくても動く。 例えば#で区切ってみる。\n$ echo /path/to/file | sed -e 's#path/to#path2#g' /path2/file エスケープしなくていいので見やすい。\n#ちなみに… sの次の文字を区切り文字として使うのでこんな感じでも動く。\n$ echo /path/to/file | sed -e 'sxpath/toxpath2xg' /path2/file xで区切ってみたけど、これはこれで見にくい。\n",
-  "wordCount" : "35",
-  "inLanguage": "en",
-  "datePublished": "2016-08-26T16:18:00+09:00",
+  "articleBody": "sedコマンドでファイルパスを置換したい時とか、 たいてい以下みたいな感じに書くと思う。\n$ echo /path/to/file | sed -e 's/path\\/to/path2/g' /path2/file /をエスケープしなければいけないのでそのままコピペできなかったり見づらかったりいろいろ面倒。\n実は… sedの区切り文字は/じゃなくても動く。 例えば#で区切ってみる。\n$ echo /path/to/file | sed -e 's#path/to#path2#g' /path2/file エスケープしなくていいので見やすい。\nちなみに… sの次の文字を区切り文字として使うのでこんな感じでも動く。\n$ echo /path/to/file | sed -e 'sxpath/toxpath2xg' /path2/file xで区切ってみたけど、これはこれで見にくい。\n",
+  "wordCount" : "236",
+  "inLanguage": "ja",
+  "image": "https://tsukapah.github.io/og-image.png","datePublished": "2016-08-26T16:18:00+09:00",
   "dateModified": "2022-04-11T22:44:51+09:00",
+  "author":{
+    "@type": "Person",
+    "name": "tsukapah"
+  },
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://tsukapah.github.io/posts/2016-08-26-sed/"
@@ -167,6 +179,21 @@
             </div>
         </div>
         <ul id="menu">
+            <li>
+                <a href="https://tsukapah.github.io/archives/" title="記事一覧">
+                    <span>記事一覧</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/tags/" title="タグ">
+                    <span>タグ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/search/" title="検索">
+                    <span>検索</span>
+                </a>
+            </li>
         </ul>
     </nav>
 </header>
@@ -178,30 +205,42 @@
     <h1 class="post-title entry-hint-parent">
       sedの区切り文字
     </h1>
-    <div class="post-description">
-      ※こちらの記事は[個人ブログ](https://tech.tsukapah.com/sed-delimiter/)に移行しました
-    </div>
-    <div class="post-meta"><span title='2016-08-26 16:18:00 +0900 +0900'>August 26, 2016</span>
+    <div class="post-meta"><span title='2016-08-26 16:18:00 +0900 +0900'>2016年8月26日</span>
 
 </div>
-  </header> 
-  <div class="post-content"><p>※こちらの記事は<a href="https://tech.tsukapah.com/sed-delimiter/">個人ブログ</a>に移行しました</p>
-<p>sedコマンドでファイルパスを置換したい時とか、
+  </header> <div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">目次</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#%e5%ae%9f%e3%81%af" aria-label="実は&hellip;">実は&hellip;</a></li>
+                <li>
+                    <a href="#%e3%81%a1%e3%81%aa%e3%81%bf%e3%81%ab" aria-label="ちなみに&hellip;">ちなみに&hellip;</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><p>sedコマンドでファイルパスを置換したい時とか、
 たいてい以下みたいな感じに書くと思う。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ echo /path/to/file | sed -e <span style="color:#e6db74">&#39;s/path\/to/path2/g&#39;</span>
-</span></span><span style="display:flex;"><span>/path2/file
-</span></span></code></pre></div><p><code>/</code>をエスケープしなければいけないのでそのままコピペできなかったり見づらかったりいろいろ面倒。</p>
-<p>#実は&hellip;
-sedの区切り文字は<code>/</code>じゃなくても動く。
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ <span class="nb">echo</span> /path/to/file <span class="p">|</span> sed -e <span class="s1">&#39;s/path\/to/path2/g&#39;</span>
+</span></span><span class="line"><span class="cl">/path2/file</span></span></code></pre></div></div>
+<p><code>/</code>をエスケープしなければいけないのでそのままコピペできなかったり見づらかったりいろいろ面倒。</p>
+<h2 id="実は">実は&hellip;<a hidden class="anchor" aria-hidden="true" href="#実は">#</a></h2>
+<p>sedの区切り文字は<code>/</code>じゃなくても動く。
 例えば<code>#</code>で区切ってみる。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ echo /path/to/file | sed -e <span style="color:#e6db74">&#39;s#path/to#path2#g&#39;</span>
-</span></span><span style="display:flex;"><span>/path2/file
-</span></span></code></pre></div><p>エスケープしなくていいので見やすい。</p>
-<p>#ちなみに&hellip;
-<code>s</code>の次の文字を区切り文字として使うのでこんな感じでも動く。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ echo /path/to/file | sed -e <span style="color:#e6db74">&#39;sxpath/toxpath2xg&#39;</span>
-</span></span><span style="display:flex;"><span>/path2/file
-</span></span></code></pre></div><p><code>x</code>で区切ってみたけど、これはこれで見にくい。</p>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ <span class="nb">echo</span> /path/to/file <span class="p">|</span> sed -e <span class="s1">&#39;s#path/to#path2#g&#39;</span>
+</span></span><span class="line"><span class="cl">/path2/file</span></span></code></pre></div></div>
+<p>エスケープしなくていいので見やすい。</p>
+<h2 id="ちなみに">ちなみに&hellip;<a hidden class="anchor" aria-hidden="true" href="#ちなみに">#</a></h2>
+<p><code>s</code>の次の文字を区切り文字として使うのでこんな感じでも動く。</p>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ <span class="nb">echo</span> /path/to/file <span class="p">|</span> sed -e <span class="s1">&#39;sxpath/toxpath2xg&#39;</span>
+</span></span><span class="line"><span class="cl">/path2/file</span></span></code></pre></div></div>
+<p><code>x</code>で区切ってみたけど、これはこれで見にくい。</p>
 
 
   </div>
@@ -212,6 +251,19 @@ sedの区切り文字は<code>/</code>じゃなくても動く。
       <li><a href="https://tsukapah.github.io/tags/linux/">Linux</a></li>
       <li><a href="https://tsukapah.github.io/tags/sed/">Sed</a></li>
     </ul>
+<nav class="paginav">
+  <a class="prev" href="https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/">
+    <span class="title">« 前へ</span>
+    <br>
+    <span>よく使うのでDocker ComposeでElasticsearchとKibanaを一撃で起動する</span>
+  </a>
+  <a class="next" href="https://tsukapah.github.io/posts/2016-07-05-codedeploy/">
+    <span class="title">次へ »</span>
+    <br>
+    <span>CodeDeployの上限に引っかかった話</span>
+  </a>
+</nav>
+
   </footer>
 </article>
     </main>
@@ -290,6 +342,53 @@ sedの区切り文字は<code>/</code>じゃなくても動く。
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'コピー';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'コピーされました!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'コピー';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 

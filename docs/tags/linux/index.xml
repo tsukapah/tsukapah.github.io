@@ -4,6 +4,11 @@
     <title>Linux on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/linux/</link>
     <description>Recent content in Linux on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Mon, 11 Apr 2022 22:44:51 +0900</lastBuildDate>
@@ -13,7 +18,11 @@
       <link>https://tsukapah.github.io/posts/2016-08-26-sed/</link>
       <pubDate>Fri, 26 Aug 2016 16:18:00 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-08-26-sed/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/sed-delimiter/)に移行しました</description>
+      <description>&lt;p&gt;sedコマンドでファイルパスを置換したい時とか、
+たいてい以下みたいな感じに書くと思う。&lt;/p&gt;
+&lt;div class=&#34;code-block&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ &lt;span class=&#34;nb&#34;&gt;echo&lt;/span&gt; /path/to/file &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; sed -e &lt;span class=&#34;s1&#34;&gt;&amp;#39;s/path\/to/path2/g&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;/path2/file&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;code&gt;/&lt;/code&gt;をエスケープしなければいけないのでそのままコピペできなかったり見づらかったりいろいろ面倒。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

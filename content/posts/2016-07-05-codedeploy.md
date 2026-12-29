@@ -3,17 +3,16 @@ title: CodeDeployの上限に引っかかった話
 date: '2016-07-05T14:19:55+09:00'
 lastmod: '2022-04-10T17:55:53+09:00'
 draft: false
+aliases:
+- /limited-codedeploy/
 tags:
 - AWS
 - limit
 - CodeDeploy
-description: ※こちらの記事は[個人ブログ](https://tech.tsukapah.com/limited-codedeploy/)に移行しました。
 params:
   qiita_url: https://qiita.com/tsukapah/items/5e72ac521a20b0619208
   qiita_id: 5e72ac521a20b0619208
 ---
-
-※こちらの記事は[個人ブログ](https://tech.tsukapah.com/limited-codedeploy/)に移行しました。
 
 AutoScaleでEC2を100台にした後にデプロイしてみたらFailしました。
 ![codedeploy.jpg](/images/3e09aa5c-df76-5d69-5166-36c6e7ba35af.jpeg "codedeploy.jpg")

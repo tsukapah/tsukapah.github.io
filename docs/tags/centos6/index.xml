@@ -4,6 +4,11 @@
     <title>CentOS6 on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/centos6/</link>
     <description>Recent content in CentOS6 on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Mon, 16 May 2016 11:14:32 +0900</lastBuildDate>
@@ -13,7 +18,9 @@
       <link>https://tsukapah.github.io/posts/2016-05-12-nifty-cloudvm/</link>
       <pubDate>Thu, 12 May 2016 18:49:54 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-05-12-nifty-cloudvm/</guid>
-      <description>VMware上で動いている仮想マシンをNIFTY CloudにVMインポートした際、ドキュメントがあまりないこともありかなり手こずったのでやったことを書いておきます。</description>
+      <description>&lt;p&gt;VMware上で動いている仮想マシンをNIFTY CloudにVMインポートした際、ドキュメントがあまりないこともありかなり手こずったのでやったことを書いておきます。
+長い上にチラ裏感がすごいので間違いとかあったら優しく指摘してください。
+あと、やったことをメモってるだけなので何かを解決してくれるものではないと思うのでご了承ください。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

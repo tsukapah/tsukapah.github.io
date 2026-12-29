@@ -9,7 +9,6 @@ tags:
 - lambda
 - Terraform
 - APIGateway
-description: 私のチームではAWSにおけるインフラの構成管理にTerraformを利用しています。
 params:
   qiita_url: https://qiita.com/tsukapah/items/8e0cf03aff49a3c565f8
   qiita_id: 8e0cf03aff49a3c565f8
@@ -22,17 +21,17 @@ Lambdaのデプロイは開発チームが利用していたServerless Framework
 これには大きな課題があって、`Terraformで作ったS3のイベントをトリガーにするLambdaファンクションを作りたい`、みたいな、後からLambdaを追加する要件に対応しきれずに悩んでいました。
 そんなときに`Apex`はTerraformをWrapできるらしいと天から声が降りてきたので試してみることにしてみました。
 
-# 検証に利用した環境
+## 検証に利用した環境
 + MacOS X(10.11.6)
 + Apex(1.0.0-rc2)
 + Terraform(v0.11.11)  
 ※当エントリではApexやTerraformの導入については触れません
 
-# 作る環境
+## 作る環境
 <img width="1124" alt="APIGateway-Lambda.png" src="/images/a88ba059-890b-2b48-e562-9a4e0b664eae.png">
 Lambdaで使用するIAM Roleや、API GatewayはTerraformに管理を任せ、LambdaそのものはApexに管理してもらいます。
 
-# ファイル構成
+## ファイル構成
 ```bash
 ./project.json # プロジェクト全体の定義(たぶんfunction.jsonで設定を上書きできる気がする)
 ./functions/hello/function.json # 関数の定義
@@ -40,7 +39,7 @@ Lambdaで使用するIAM Roleや、API GatewayはTerraformに管理を任せ、L
 ./infrastructure/main.tf # Terraformで管理するAWSリソースの定義
 ```
 
-## ./project.json
+### ./project.json
 たぶんプロジェクト全体の共通設定を記載する感じだと思います。
 すいません、ちゃんと調べてません。。。
 
@@ -55,7 +54,7 @@ Lambdaで使用するIAM Roleや、API GatewayはTerraformに管理を任せ、L
 }
 ```
 
-## ./functions/hello/function.json
+### ./functions/hello/function.json
 利用するruntimeや関数名を定義します。
 `runtime`と`handler`さえちゃんとしてれば最低限は大丈夫だと思います。
 
@@ -71,7 +70,7 @@ Lambdaで使用するIAM Roleや、API GatewayはTerraformに管理を任せ、L
 }
 ```
 
-## ./functions/hello/hello.py
+### ./functions/hello/hello.py
 `hello world`をレスポンスボディに返すだけの処理です。
 最低限API Gatewayの仕様に則ったレスポンスを返せれば大丈夫です。
 
@@ -84,7 +83,7 @@ def lambda_handler(event, context):
     return json
 ```
 
-### ./infrastructure/main.tf
+#### ./infrastructure/main.tf
 完全にTerraformのコードです。
 めんどくさがって雑な感じに1ファイルにまとめちゃいましたが、module化したりしたほうが管理はしやすいと思います。
 `variable "apex_function_hello" {}`でapexから変数を受け取るのがポイントです。
@@ -208,8 +207,8 @@ output "base_url" {
 }
 ```
 
-# デプロイ
-## 環境変数の設定
+## デプロイ
+### 環境変数の設定
 ```bash
 $ export AWS_ACCESS_KEY_ID=hogehoge
 $ export AWS_SECRET_ACCESS_KEY=piyopiyo
@@ -217,13 +216,13 @@ $ export AWS_DEFAULT_REGION=ap-northeast-1
 $ export AWS_REGION=ap-northeast-1
 ```
 
-## Terraformバックエンドの初期化
+### Terraformバックエンドの初期化
 ```bash
 $ apex infra init
 ```
 ※`apex infra`コマンドがterraformコマンドをwrapしてくれてるようです。
 
-## IAM Roleのデプロイ
+### IAM Roleのデプロイ
 API GatewayをデプロイするにはLambdaが必要、LambdaをデプロイするためにはIAM Roleが必要。
 ということで、まずはIAM Roleだけデプロイします。
 
@@ -232,7 +231,7 @@ $ apex infra apply -target aws_iam_policy.policy -target aws_iam_role.lambda -ta
 ```
 すぐに`var.apex_function_hello`の値を入力するように促されますが、IAM Roleでは特に使用していないので適当に入力してEnterしちゃいます。
 
-## Lambdaのデプロイ
+### Lambdaのデプロイ
 
 ```bash
 $ apex deploy
@@ -241,14 +240,14 @@ $ apex deploy
    • function created          env= function=hello name=apex-sample_hello version=1
 ```
 
-## 残りのAWSリソースのデプロイ
+### 残りのAWSリソースのデプロイ
 
 ```bash
 $ apex infra apply
 ```
 ここではLambdaファンクションがデプロイ済みなので`var.apex_function_hello`の値は聞かれません。
 
-# 動作確認
+## 動作確認
 これですべてのリソースがデプロイできたはずなので動作を確認してみます。
 
 ```
@@ -259,14 +258,14 @@ hello world
 これならTerraformのコードを作り込んでやればVPCに依存するリソース等との共存も可能になりそうですね。
 
 ---
-# 後片付け(環境の破棄)
+## 後片付け(環境の破棄)
 ```bash
 $ apex infra destroy
 $ apex delete
 ```
 それぞれプロンプトでは`yes`と答えればOK。
 
-# 参考にしたサイト
+## 参考にしたサイト
 + [Apex公式サイト](https://apex.run/)
 + [Terraform公式サイト(Serverless Applications with AWS Lambda and API Gateway)](https://learn.hashicorp.com/terraform/aws/lambda-api-gateway)
 

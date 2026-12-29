@@ -3,17 +3,16 @@ title: Dockerで Elasticsearch + Kibana を動かしてみた
 date: '2015-12-11T13:32:26+09:00'
 lastmod: '2022-04-05T22:50:26+09:00'
 draft: false
+aliases:
+- /docker-elasticsearch-kibana/
 tags:
 - Elasticsearch
 - Docker
 - Kibana
-description: ※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-elasticsearch-kibana/)に移行しました。
 params:
   qiita_url: https://qiita.com/tsukapah/items/24bab0f5ab9bb4e12309
   qiita_id: 24bab0f5ab9bb4e12309
 ---
-
-※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-elasticsearch-kibana/)に移行しました。
 
 ~~Docker HubにElasticsearchとKibanaの公式イメージがあるのでそれを使ってみました。~~
 [こちら](https://github.com/docker-library/elasticsearch)のREADMEに以下の記載がありました。
@@ -22,7 +21,7 @@ params:
 
 Elastic社が独自に提供するイメージが公式みたいなのでそちらに変更します。
 
-# 前提
+## 前提
 Dockerの実行環境があること。
 Dockerの実行環境構築は色んな人が書いてくれてるので割愛します。
 参考までに、こちらの環境はMac OS X + VirtualBox + docker-machineです。
@@ -30,8 +29,8 @@ Dockerの実行環境構築は色んな人が書いてくれてるので割愛�
 Elastic社が公開しているレジストリを参照するように変更し、バージョンを5.4.1に変更しました。また、レガシーなlink機能の利用をやめ、Bridgeネットワークを利用するように変更しました。(2017/6/3)
 
 
-# 手順
-## コンテナ実行環境の確認
+## 手順
+### コンテナ実行環境の確認
 ※Docker for Mac等、ローカルにDocker環境がある場合は不要
 
 ```bash
@@ -44,14 +43,14 @@ export DOCKER_MACHINE_NAME="test-machine"
 # eval "$(docker-machine env test-machine)"
 ```
 
-## Bridgeネットワークの作成
+### Bridgeネットワークの作成
 
 ```bash
 $ docker network create elasticsearch --driver bridge
 1c00368f055cd86e40da5db8b9e41211abc2821763b604a2583c054c6ecbcb22
 ```
 
-## Elasticsearchコンテナの起動
+### Elasticsearchコンテナの起動
 ```bash
 $ docker run -d \
 	-e "http.host=0.0.0.0" \
@@ -70,7 +69,7 @@ $ docker run -d \
 931bceaa78bf8129c59989116dc1aa2698382315246a5635b06b9b787e5c1f77
 ```
 
-## Elasticsearch動作確認
+### Elasticsearch動作確認
 ```
 $ curl $(docker-machine ip test-machine):9200
 {
@@ -90,7 +89,7 @@ $ curl $(docker-machine ip test-machine):9200
 
 ※Docker for Mac等の場合は宛先はlocalhost:9200とかになります。
 
-## Kibanaコンテナの起動
+### Kibanaコンテナの起動
 ```bash
 $ docker run -d \
 	--name kibana \
@@ -104,7 +103,7 @@ $ docker run -d \
 81db2e8f947ae24ef1cb50dbabc6b13e0fe62233c36a2c47de725fe048152457
 ```
 
-## Kibanaに接続してみる
+### Kibanaに接続してみる
 ```bash
 $ open http://$(docker-machine ip test-machine):5601
 ```
@@ -117,7 +116,7 @@ $ open http://$(docker-machine ip test-machine):5601
 あとはもう好きなようにデータをElasticsearchに投げつけちゃいましょう。
 X-PackのSecurityをfalseにしているので認証無しでデータを投入できます。
 
-# 雑感
+## 雑感
 いままでEC2でガチャガチャやってたことを思うと、超簡単でした。
 一度docker pullでイメージ手元に持ってしまえばインターネットにつながってなくてもいろいろ試せてうれしいですね。
 Elasticsearch + Dockerについてはクラスタ名の変更とか ~~クラスタリングとか~~ データ永続化とかをおいおいやってみようと思います。

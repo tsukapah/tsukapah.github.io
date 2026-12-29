@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto" data-theme="auto">
+<html lang="ja" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,10 +7,11 @@
 <meta name="robots" content="index, follow">
 <title>Docker for Macでローカルの80番ポートにマッピングしたらつまづいた | tsukapah のブログ</title>
 <meta name="keywords" content="Mac, Docker">
-<meta name="description" content="※当故事は[個人ブログ](https://tech.tsukapah.com/docker-for-mac-port80/)に移行しました">
-<meta name="author" content="">
+<meta name="description" content="Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。
+nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。">
+<meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2016-11-08-docker-for-mac80/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.199042e659bc7245f5609d333d6c044eb554a0640849bb874e1dff8eb0f57209.css" integrity="sha256-GZBC5lm8ckX1YJ0zPWwETrVUoGQISbuHTh3/jrD1cgk=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -18,7 +19,7 @@
 <link rel="mask-icon" href="https://tsukapah.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://tsukapah.github.io/posts/2016-11-08-docker-for-mac80/">
+<link rel="alternate" hreflang="ja" href="https://tsukapah.github.io/posts/2016-11-08-docker-for-mac80/">
 <noscript>
     <style>
         #theme-toggle,
@@ -73,7 +74,7 @@
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2016-11-08-docker-for-mac80/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="Docker for Macでローカルの80番ポートにマッピングしたらつまづいた">
-  <meta property="og:description" content="※当故事は[個人ブログ](https://tech.tsukapah.com/docker-for-mac-port80/)に移行しました">
+  <meta property="og:description" content="Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。">
   <meta property="og:locale" content="ja">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -81,10 +82,12 @@
     <meta property="article:modified_time" content="2022-04-17T23:00:20+09:00">
     <meta property="article:tag" content="Mac">
     <meta property="article:tag" content="Docker">
+      <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="Docker for Macでローカルの80番ポートにマッピングしたらつまづいた">
-  <meta name="twitter:description" content="※当故事は[個人ブログ](https://tech.tsukapah.com/docker-for-mac-port80/)に移行しました">
+  <meta name="twitter:description" content="Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。">
 
 
 <script type="application/ld+json">
@@ -113,15 +116,19 @@
   "@type": "BlogPosting",
   "headline": "Docker for Macでローカルの80番ポートにマッピングしたらつまづいた",
   "name": "Docker for Macでローカルの80番ポートにマッピングしたらつまづいた",
-  "description": "※当故事は[個人ブログ](https://tech.tsukapah.com/docker-for-mac-port80/)に移行しました",
+  "description": "Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。\n",
   "keywords": [
     "Mac", "Docker"
   ],
-  "articleBody": "※当故事は個人ブログに移行しました\nMacを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。\n$ docker run --name nginx -d -p 80:80 nginx 241b1dc789fe4d699af662c872ca3703053b77715e56ef307919fa4fb5457d6b $ curl localhost curl: (52) Empty reply from server おや？レスポンスが返ってこない。 リクエストヘッダを見てみる。\n$ curl -v localhost * Rebuilt URL to: localhost/ * Trying ::1... * Connected to localhost (::1) port 80 (#0) \u003e GET / HTTP/1.1 \u003e Host: localhost \u003e User-Agent: curl/7.43.0 \u003e Accept: */* \u003e * Empty reply from server * Connection #0 to host localhost left intact curl: (52) Empty reply from server * Connected to localhost (::1) port 80 (#0)とのことなのでIPv6アドレスにリクエスト投げてるっぽい。 hostsを確認。\n$ cat /etc/hosts ## # Host Database # # localhost is used to configure the loopback interface # when the system is booting. Do not change this entry. ## 127.0.0.1\tlocalhost 255.255.255.255\tbroadcasthost ::1 localhost IPv6アドレスをコメントアウトし再トライ。\n$ cat /etc/hosts ## # Host Database # # localhost is used to configure the loopback interface # when the system is booting. Do not change this entry. ## 127.0.0.1\tlocalhost 255.255.255.255\tbroadcasthost #::1 localhost $ curl -v localhost * Rebuilt URL to: localhost/ * Trying 127.0.0.1... * Connected to localhost (127.0.0.1) port 80 (#0) \u003e GET / HTTP/1.1 \u003e Host: localhost \u003e User-Agent: curl/7.43.0 \u003e Accept: */* \u003e \u003c HTTP/1.1 200 OK \u003c Server: nginx/1.11.5 \u003c Date: Tue, 08 Nov 2016 05:27:01 GMT \u003c Content-Type: text/html \u003c Content-Length: 612 \u003c Last-Modified: Tue, 11 Oct 2016 15:03:01 GMT \u003c Connection: keep-alive \u003c ETag: \"57fcff25-264\" \u003c Accept-Ranges: bytes \u003c \u003c!DOCTYPE html\u003e Welcome to nginx! Welcome to nginx! If you see this page, the nginx web server is successfully installed and working. Further configuration is required.\nFor online documentation and support please refer to ",
-  "wordCount" : "311",
-  "inLanguage": "en",
-  "datePublished": "2016-11-08T15:47:05+09:00",
+  "articleBody": "Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。\n$ docker run --name nginx -d -p 80:80 nginx 241b1dc789fe4d699af662c872ca3703053b77715e56ef307919fa4fb5457d6b $ curl localhost curl: (52) Empty reply from server おや？レスポンスが返ってこない。 リクエストヘッダを見てみる。\n$ curl -v localhost * Rebuilt URL to: localhost/ * Trying ::1... * Connected to localhost (::1) port 80 (#0) \u003e GET / HTTP/1.1 \u003e Host: localhost \u003e User-Agent: curl/7.43.0 \u003e Accept: */* \u003e * Empty reply from server * Connection #0 to host localhost left intact curl: (52) Empty reply from server * Connected to localhost (::1) port 80 (#0)とのことなのでIPv6アドレスにリクエスト投げてるっぽい。 hostsを確認。\n$ cat /etc/hosts ## # Host Database # # localhost is used to configure the loopback interface # when the system is booting. Do not change this entry. ## 127.0.0.1\tlocalhost 255.255.255.255\tbroadcasthost ::1 localhost IPv6アドレスをコメントアウトし再トライ。\n$ cat /etc/hosts ## # Host Database # # localhost is used to configure the loopback interface # when the system is booting. Do not change this entry. ## 127.0.0.1\tlocalhost 255.255.255.255\tbroadcasthost #::1 localhost $ curl -v localhost * Rebuilt URL to: localhost/ * Trying 127.0.0.1... * Connected to localhost (127.0.0.1) port 80 (#0) \u003e GET / HTTP/1.1 \u003e Host: localhost \u003e User-Agent: curl/7.43.0 \u003e Accept: */* \u003e \u003c HTTP/1.1 200 OK \u003c Server: nginx/1.11.5 \u003c Date: Tue, 08 Nov 2016 05:27:01 GMT \u003c Content-Type: text/html \u003c Content-Length: 612 \u003c Last-Modified: Tue, 11 Oct 2016 15:03:01 GMT \u003c Connection: keep-alive \u003c ETag: \"57fcff25-264\" \u003c Accept-Ranges: bytes \u003c \u003c!DOCTYPE html\u003e Welcome to nginx! Welcome to nginx! If you see this page, the nginx web server is successfully installed and working. Further configuration is required.\nFor online documentation and support please refer to ",
+  "wordCount" : "561",
+  "inLanguage": "ja",
+  "image": "https://tsukapah.github.io/og-image.png","datePublished": "2016-11-08T15:47:05+09:00",
   "dateModified": "2022-04-17T23:00:20+09:00",
+  "author":{
+    "@type": "Person",
+    "name": "tsukapah"
+  },
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://tsukapah.github.io/posts/2016-11-08-docker-for-mac80/"
@@ -166,6 +173,21 @@
             </div>
         </div>
         <ul id="menu">
+            <li>
+                <a href="https://tsukapah.github.io/archives/" title="記事一覧">
+                    <span>記事一覧</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/tags/" title="タグ">
+                    <span>タグ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/search/" title="検索">
+                    <span>検索</span>
+                </a>
+            </li>
         </ul>
     </nav>
 </header>
@@ -177,103 +199,100 @@
     <h1 class="post-title entry-hint-parent">
       Docker for Macでローカルの80番ポートにマッピングしたらつまづいた
     </h1>
-    <div class="post-description">
-      ※当故事は[個人ブログ](https://tech.tsukapah.com/docker-for-mac-port80/)に移行しました
-    </div>
-    <div class="post-meta"><span title='2016-11-08 15:47:05 +0900 +0900'>November 8, 2016</span>
+    <div class="post-meta"><span title='2016-11-08 15:47:05 +0900 +0900'>2016年11月8日</span>
 
 </div>
   </header> 
-  <div class="post-content"><p>※当故事は<a href="https://tech.tsukapah.com/docker-for-mac-port80/">個人ブログ</a>に移行しました</p>
-<p>Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。
+
+  <div class="post-content"><p>Macを新しくしたのでdocker-machineからDocker for Macに乗り換えてみた。
 nginxコンテナをローカルの80番にマッピングして動作確認しようとしたら微妙につまづいたのでメモ。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ docker run --name nginx -d -p 80:80 nginx
-</span></span><span style="display:flex;"><span>241b1dc789fe4d699af662c872ca3703053b77715e56ef307919fa4fb5457d6b
-</span></span><span style="display:flex;"><span>$ curl localhost
-</span></span><span style="display:flex;"><span>curl: <span style="color:#f92672">(</span>52<span style="color:#f92672">)</span> Empty reply from server
-</span></span></code></pre></div><p>おや？レスポンスが返ってこない。
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ docker run --name nginx -d -p 80:80 nginx
+</span></span><span class="line"><span class="cl">241b1dc789fe4d699af662c872ca3703053b77715e56ef307919fa4fb5457d6b
+</span></span><span class="line"><span class="cl">$ curl localhost
+</span></span><span class="line"><span class="cl">curl: <span class="o">(</span>52<span class="o">)</span> Empty reply from server</span></span></code></pre></div></div>
+<p>おや？レスポンスが返ってこない。
 リクエストヘッダを見てみる。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ curl -v localhost
-</span></span><span style="display:flex;"><span>* Rebuilt URL to: localhost/
-</span></span><span style="display:flex;"><span>*   Trying ::1...
-</span></span><span style="display:flex;"><span>* Connected to localhost <span style="color:#f92672">(</span>::1<span style="color:#f92672">)</span> port <span style="color:#ae81ff">80</span> <span style="color:#f92672">(</span><span style="color:#75715e">#0)</span>
-</span></span><span style="display:flex;"><span>&gt; GET / HTTP/1.1
-</span></span><span style="display:flex;"><span>&gt; Host: localhost
-</span></span><span style="display:flex;"><span>&gt; User-Agent: curl/7.43.0
-</span></span><span style="display:flex;"><span>&gt; Accept: */*
-</span></span><span style="display:flex;"><span>&gt;
-</span></span><span style="display:flex;"><span>* Empty reply from server
-</span></span><span style="display:flex;"><span>* Connection <span style="color:#75715e">#0 to host localhost left intact</span>
-</span></span><span style="display:flex;"><span>curl: <span style="color:#f92672">(</span>52<span style="color:#f92672">)</span> Empty reply from server
-</span></span></code></pre></div><p><code>* Connected to localhost (::1) port 80 (#0)</code>とのことなのでIPv6アドレスにリクエスト投げてるっぽい。
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ curl -v localhost
+</span></span><span class="line"><span class="cl">* Rebuilt URL to: localhost/
+</span></span><span class="line"><span class="cl">*   Trying ::1...
+</span></span><span class="line"><span class="cl">* Connected to localhost <span class="o">(</span>::1<span class="o">)</span> port <span class="m">80</span> <span class="o">(</span><span class="c1">#0)</span>
+</span></span><span class="line"><span class="cl">&gt; GET / HTTP/1.1
+</span></span><span class="line"><span class="cl">&gt; Host: localhost
+</span></span><span class="line"><span class="cl">&gt; User-Agent: curl/7.43.0
+</span></span><span class="line"><span class="cl">&gt; Accept: */*
+</span></span><span class="line"><span class="cl">&gt;
+</span></span><span class="line"><span class="cl">* Empty reply from server
+</span></span><span class="line"><span class="cl">* Connection <span class="c1">#0 to host localhost left intact</span>
+</span></span><span class="line"><span class="cl">curl: <span class="o">(</span>52<span class="o">)</span> Empty reply from server</span></span></code></pre></div></div>
+<p><code>* Connected to localhost (::1) port 80 (#0)</code>とのことなのでIPv6アドレスにリクエスト投げてるっぽい。
 hostsを確認。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ cat /etc/hosts
-</span></span><span style="display:flex;"><span><span style="color:#75715e">##</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Host Database</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># localhost is used to configure the loopback interface</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># when the system is booting.  Do not change this entry.</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">##</span>
-</span></span><span style="display:flex;"><span>127.0.0.1	localhost
-</span></span><span style="display:flex;"><span>255.255.255.255	broadcasthost
-</span></span><span style="display:flex;"><span>::1             localhost
-</span></span></code></pre></div><p>IPv6アドレスをコメントアウトし再トライ。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ cat /etc/hosts
-</span></span><span style="display:flex;"><span><span style="color:#75715e">##</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Host Database</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># localhost is used to configure the loopback interface</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># when the system is booting.  Do not change this entry.</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">##</span>
-</span></span><span style="display:flex;"><span>127.0.0.1	localhost
-</span></span><span style="display:flex;"><span>255.255.255.255	broadcasthost
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#::1             localhost</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ curl -v localhost
-</span></span><span style="display:flex;"><span>* Rebuilt URL to: localhost/
-</span></span><span style="display:flex;"><span>*   Trying 127.0.0.1...
-</span></span><span style="display:flex;"><span>* Connected to localhost <span style="color:#f92672">(</span>127.0.0.1<span style="color:#f92672">)</span> port <span style="color:#ae81ff">80</span> <span style="color:#f92672">(</span><span style="color:#75715e">#0)</span>
-</span></span><span style="display:flex;"><span>&gt; GET / HTTP/1.1
-</span></span><span style="display:flex;"><span>&gt; Host: localhost
-</span></span><span style="display:flex;"><span>&gt; User-Agent: curl/7.43.0
-</span></span><span style="display:flex;"><span>&gt; Accept: */*
-</span></span><span style="display:flex;"><span>&gt;
-</span></span><span style="display:flex;"><span>&lt; HTTP/1.1 <span style="color:#ae81ff">200</span> OK
-</span></span><span style="display:flex;"><span>&lt; Server: nginx/1.11.5
-</span></span><span style="display:flex;"><span>&lt; Date: Tue, <span style="color:#ae81ff">08</span> Nov <span style="color:#ae81ff">2016</span> 05:27:01 GMT
-</span></span><span style="display:flex;"><span>&lt; Content-Type: text/html
-</span></span><span style="display:flex;"><span>&lt; Content-Length: <span style="color:#ae81ff">612</span>
-</span></span><span style="display:flex;"><span>&lt; Last-Modified: Tue, <span style="color:#ae81ff">11</span> Oct <span style="color:#ae81ff">2016</span> 15:03:01 GMT
-</span></span><span style="display:flex;"><span>&lt; Connection: keep-alive
-</span></span><span style="display:flex;"><span>&lt; ETag: <span style="color:#e6db74">&#34;57fcff25-264&#34;</span>
-</span></span><span style="display:flex;"><span>&lt; Accept-Ranges: bytes
-</span></span><span style="display:flex;"><span>&lt;
-</span></span><span style="display:flex;"><span>&lt;!DOCTYPE html&gt;
-</span></span><span style="display:flex;"><span>&lt;html&gt;
-</span></span><span style="display:flex;"><span>&lt;head&gt;
-</span></span><span style="display:flex;"><span>&lt;title&gt;Welcome to nginx!&lt;/title&gt;
-</span></span><span style="display:flex;"><span>&lt;style&gt;
-</span></span><span style="display:flex;"><span>    body <span style="color:#f92672">{</span>
-</span></span><span style="display:flex;"><span>        width: 35em;
-</span></span><span style="display:flex;"><span>        margin: <span style="color:#ae81ff">0</span> auto;
-</span></span><span style="display:flex;"><span>        font-family: Tahoma, Verdana, Arial, sans-serif;
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
-</span></span><span style="display:flex;"><span>&lt;/style&gt;
-</span></span><span style="display:flex;"><span>&lt;/head&gt;
-</span></span><span style="display:flex;"><span>&lt;body&gt;
-</span></span><span style="display:flex;"><span>&lt;h1&gt;Welcome to nginx!&lt;/h1&gt;
-</span></span><span style="display:flex;"><span>&lt;p&gt;If you see this page, the nginx web server is successfully installed and
-</span></span><span style="display:flex;"><span>working. Further configuration is required.&lt;/p&gt;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>&lt;p&gt;For online documentation and support please refer to
-</span></span><span style="display:flex;"><span>&lt;a href<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;http://nginx.org/&#34;</span>&gt;nginx.org&lt;/a&gt;.&lt;br/&gt;
-</span></span><span style="display:flex;"><span>Commercial support is available at
-</span></span><span style="display:flex;"><span>&lt;a href<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;http://nginx.com/&#34;</span>&gt;nginx.com&lt;/a&gt;.&lt;/p&gt;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>&lt;p&gt;&lt;em&gt;Thank you <span style="color:#66d9ef">for</span> using nginx.&lt;/em&gt;&lt;/p&gt;
-</span></span><span style="display:flex;"><span>&lt;/body&gt;
-</span></span><span style="display:flex;"><span>&lt;/html&gt;
-</span></span><span style="display:flex;"><span>* Connection <span style="color:#75715e">#0 to host localhost left intact</span>
-</span></span></code></pre></div><p>期待通り返ってきた。
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ cat /etc/hosts
+</span></span><span class="line"><span class="cl"><span class="c1">##</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Host Database</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># localhost is used to configure the loopback interface</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># when the system is booting.  Do not change this entry.</span>
+</span></span><span class="line"><span class="cl"><span class="c1">##</span>
+</span></span><span class="line"><span class="cl">127.0.0.1	localhost
+</span></span><span class="line"><span class="cl">255.255.255.255	broadcasthost
+</span></span><span class="line"><span class="cl">::1             localhost</span></span></code></pre></div></div>
+<p>IPv6アドレスをコメントアウトし再トライ。</p>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ cat /etc/hosts
+</span></span><span class="line"><span class="cl"><span class="c1">##</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Host Database</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># localhost is used to configure the loopback interface</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># when the system is booting.  Do not change this entry.</span>
+</span></span><span class="line"><span class="cl"><span class="c1">##</span>
+</span></span><span class="line"><span class="cl">127.0.0.1	localhost
+</span></span><span class="line"><span class="cl">255.255.255.255	broadcasthost
+</span></span><span class="line"><span class="cl"><span class="c1">#::1             localhost</span></span></span></code></pre></div></div>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ curl -v localhost
+</span></span><span class="line"><span class="cl">* Rebuilt URL to: localhost/
+</span></span><span class="line"><span class="cl">*   Trying 127.0.0.1...
+</span></span><span class="line"><span class="cl">* Connected to localhost <span class="o">(</span>127.0.0.1<span class="o">)</span> port <span class="m">80</span> <span class="o">(</span><span class="c1">#0)</span>
+</span></span><span class="line"><span class="cl">&gt; GET / HTTP/1.1
+</span></span><span class="line"><span class="cl">&gt; Host: localhost
+</span></span><span class="line"><span class="cl">&gt; User-Agent: curl/7.43.0
+</span></span><span class="line"><span class="cl">&gt; Accept: */*
+</span></span><span class="line"><span class="cl">&gt;
+</span></span><span class="line"><span class="cl">&lt; HTTP/1.1 <span class="m">200</span> OK
+</span></span><span class="line"><span class="cl">&lt; Server: nginx/1.11.5
+</span></span><span class="line"><span class="cl">&lt; Date: Tue, <span class="m">08</span> Nov <span class="m">2016</span> 05:27:01 GMT
+</span></span><span class="line"><span class="cl">&lt; Content-Type: text/html
+</span></span><span class="line"><span class="cl">&lt; Content-Length: <span class="m">612</span>
+</span></span><span class="line"><span class="cl">&lt; Last-Modified: Tue, <span class="m">11</span> Oct <span class="m">2016</span> 15:03:01 GMT
+</span></span><span class="line"><span class="cl">&lt; Connection: keep-alive
+</span></span><span class="line"><span class="cl">&lt; ETag: <span class="s2">&#34;57fcff25-264&#34;</span>
+</span></span><span class="line"><span class="cl">&lt; Accept-Ranges: bytes
+</span></span><span class="line"><span class="cl">&lt;
+</span></span><span class="line"><span class="cl">&lt;!DOCTYPE html&gt;
+</span></span><span class="line"><span class="cl">&lt;html&gt;
+</span></span><span class="line"><span class="cl">&lt;head&gt;
+</span></span><span class="line"><span class="cl">&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+</span></span><span class="line"><span class="cl">&lt;style&gt;
+</span></span><span class="line"><span class="cl">    body <span class="o">{</span>
+</span></span><span class="line"><span class="cl">        width: 35em<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        margin: <span class="m">0</span> auto<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        font-family: Tahoma, Verdana, Arial, sans-serif<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="o">}</span>
+</span></span><span class="line"><span class="cl">&lt;/style&gt;
+</span></span><span class="line"><span class="cl">&lt;/head&gt;
+</span></span><span class="line"><span class="cl">&lt;body&gt;
+</span></span><span class="line"><span class="cl">&lt;h1&gt;Welcome to nginx!&lt;/h1&gt;
+</span></span><span class="line"><span class="cl">&lt;p&gt;If you see this page, the nginx web server is successfully installed and
+</span></span><span class="line"><span class="cl">working. Further configuration is required.&lt;/p&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">&lt;p&gt;For online documentation and support please refer to
+</span></span><span class="line"><span class="cl">&lt;a <span class="nv">href</span><span class="o">=</span><span class="s2">&#34;http://nginx.org/&#34;</span>&gt;nginx.org&lt;/a&gt;.&lt;br/&gt;
+</span></span><span class="line"><span class="cl">Commercial support is available at
+</span></span><span class="line"><span class="cl">&lt;a <span class="nv">href</span><span class="o">=</span><span class="s2">&#34;http://nginx.com/&#34;</span>&gt;nginx.com&lt;/a&gt;.&lt;/p&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">&lt;p&gt;&lt;em&gt;Thank you <span class="k">for</span> using nginx.&lt;/em&gt;&lt;/p&gt;
+</span></span><span class="line"><span class="cl">&lt;/body&gt;
+</span></span><span class="line"><span class="cl">&lt;/html&gt;
+</span></span><span class="line"><span class="cl">* Connection <span class="c1">#0 to host localhost left intact</span></span></span></code></pre></div></div>
+<p>期待通り返ってきた。
 localhostをIPv6で名前解決できないとダメな理由がない限り、このIPv6エントリはコメントアウトでいいと思います。</p>
 
 
@@ -284,6 +303,19 @@ localhostをIPv6で名前解決できないとダメな理由がない限り、�
       <li><a href="https://tsukapah.github.io/tags/mac/">Mac</a></li>
       <li><a href="https://tsukapah.github.io/tags/docker/">Docker</a></li>
     </ul>
+<nav class="paginav">
+  <a class="prev" href="https://tsukapah.github.io/posts/2016-11-23-amazonsqsmq/">
+    <span class="title">« 前へ</span>
+    <br>
+    <span>ローカルにAmazonSQS互換のMQを起動して使ってみる</span>
+  </a>
+  <a class="next" href="https://tsukapah.github.io/posts/2016-11-06-docker-composeelasticsearchkibana/">
+    <span class="title">次へ »</span>
+    <br>
+    <span>よく使うのでDocker ComposeでElasticsearchとKibanaを一撃で起動する</span>
+  </a>
+</nav>
+
   </footer>
 </article>
     </main>
@@ -362,6 +394,53 @@ localhostをIPv6で名前解決できないとダメな理由がない限り、�
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'コピー';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'コピーされました!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'コピー';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 

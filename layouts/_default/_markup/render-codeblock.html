@@ -1,0 +1,22 @@
+{{- /* Qiita形式の「言語:タイトル」とファイル名だけの指定に対応する */ -}}
+{{- $info := .Type -}}
+{{- $lang := lower $info -}}
+{{- $title := "" -}}
+{{- if in $info ":" -}}
+  {{- $parts := split $info ":" -}}
+  {{- $lang = lower (index $parts 0) -}}
+  {{- $title = delimit (after 1 $parts) ":" -}}
+{{- else if in $info "." -}}
+  {{- $title = $info -}}
+  {{- $lang = lower (index (last 1 (split $info ".")) 0) -}}
+{{- else if eq $info "Dockerfile" -}}
+  {{- $title = $info -}}
+{{- end -}}
+{{- $aliases := dict "yml" "yaml" "sh" "bash" "bash_profile" "bash" "txt" "text" "conf" "text" "dockerfile" "docker" -}}
+{{- if eq $info "nginx.conf" }}{{ $lang = "nginx" }}{{ end -}}
+{{- $lang = index $aliases $lang | default $lang -}}
+{{- if or (not $lang) (not (transform.CanHighlight $lang)) }}{{ $lang = "text" }}{{ end -}}
+{{- /* タイトルは要約や検索に混ざらないよう、属性に入れてCSSで表示する */ -}}
+<div class="code-block"{{ with $title }} data-title="{{ . }}"{{ end }}>
+{{- transform.Highlight .Inner $lang .Options -}}
+</div>

@@ -7,7 +7,6 @@ tags:
 - Elasticsearch
 - Docker
 - docker-machine
-description: '[こちら](http://qiita.com/tsukapah/items/1df305026f55cdc77b4b)の記事でElasticsearchの複数台クラスタが作れるようになりました。'
 params:
   qiita_url: https://qiita.com/tsukapah/items/7b976cb2c59941875ec2
   qiita_id: 7b976cb2c59941875ec2
@@ -18,8 +17,8 @@ params:
 
 環境は[こちら](http://qiita.com/tsukapah/items/1df305026f55cdc77b4b)を再利用します。
 
-# 検証手順
-## 現状の確認をする
+## 検証手順
+### 現状の確認をする
 
 ```bash
 $ curl $(docker-machine ip elasticsearch1):9200/_cluster/health?pretty
@@ -66,7 +65,7 @@ testインデックスのプライマリシャードは5、レプリカシャー
 |elasticsearch2<br>(192.168.99.105)|○|||○||||○||○|
 |elasticsearch3<br>(192.168.99.106)|||○|||○|○||||
 
-## 追加のコンテナホストを起動する
+### 追加のコンテナホストを起動する
 
 それではElasticsearchクラスタにノードを追加してみます。
 まずはコンテナホストを起動します。
@@ -76,7 +75,7 @@ $ docker-machine create --driver virtualbox elasticsearch4
 $ docker-machine ssh elasticsearch4 sudo sysctl -w vm.max_map_count=262144
 ```
 
-## Elasticsearchコンテナを起動する
+### Elasticsearchコンテナを起動する
 
 ノードが増えるので起動オプションの`discovery.zen.ping.unicast.hosts`と`discovery.zen.minimum_master_nodes`の値を追加します。
 
@@ -98,7 +97,7 @@ $ docker run -d \
   docker.elastic.co/elasticsearch/elasticsearch:5.4.0
 ```
 
-## 追加結果を確認する
+### 追加結果を確認する
 
 まずはクラスタの状態を確認します。
 
@@ -155,7 +154,7 @@ test  0     r      STARTED    0  130b 192.168.99.106 fyEAVyY
 |elasticsearch3<br>(192.168.99.106)|||○|||○|○||||
 |elasticsearch4<br>(192.168.99.107)|○|||||||○|||
 
-# まとめ
+## まとめ
 適切にパラメータを指定して起動すれば勝手にノード追加してシャードの再配置までしてくれるのは便利です。
 データの永続化をしていないので既存ノードのパラメータを修正できませんでしたが、
 永続化してローリングアップデートの要領で`docker stop`と`docker run`を繰り返していけば既存コンテナのパラメータ変更もできそうです。

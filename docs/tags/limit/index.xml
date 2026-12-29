@@ -4,6 +4,11 @@
     <title>Limit on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/limit/</link>
     <description>Recent content in Limit on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Sun, 10 Apr 2022 17:55:53 +0900</lastBuildDate>
@@ -13,7 +18,13 @@
       <link>https://tsukapah.github.io/posts/2016-07-05-codedeploy/</link>
       <pubDate>Tue, 05 Jul 2016 14:19:55 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-07-05-codedeploy/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/limited-codedeploy/)に移行しました。</description>
+      <description>&lt;p&gt;AutoScaleでEC2を100台にした後にデプロイしてみたらFailしました。
+&lt;img alt=&#34;codedeploy.jpg&#34; loading=&#34;lazy&#34; src=&#34;https://tsukapah.github.io/images/3e09aa5c-df76-5d69-5166-36c6e7ba35af.jpeg&#34; title=&#34;codedeploy.jpg&#34;&gt;
+どうやら&lt;a href=&#34;http://docs.aws.amazon.com/ja_jp/codedeploy/latest/userguide/limits.html&#34;&gt;Limit&lt;/a&gt;に引っかかったようです。&lt;/p&gt;
+&lt;p&gt;本番当日だったので泣きそうになりましたが、
+まずは落ち着いて&lt;a href=&#34;https://console.aws.amazon.com/support/home#/case/create%3FissueType=service-limit-increase&#34;&gt;request a limit increase&lt;/a&gt;しつつ、いったんEC2を50台まで減らしてからデプロイし、改めて100台に増やしました。
+使うプロダクトの上限は把握したうえで計画的に利用しましょう。
+もしくは、本番当日にデプロイしないでも済むように事前に調整しましょう。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

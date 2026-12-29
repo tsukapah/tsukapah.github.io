@@ -4,6 +4,11 @@
     <title>NiftyCloud on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/niftycloud/</link>
     <description>Recent content in NiftyCloud on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Mon, 16 May 2016 11:14:32 +0900</lastBuildDate>
@@ -13,14 +18,17 @@
       <link>https://tsukapah.github.io/posts/2016-05-12-nifty-cloudvm/</link>
       <pubDate>Thu, 12 May 2016 18:49:54 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-05-12-nifty-cloudvm/</guid>
-      <description>VMware上で動いている仮想マシンをNIFTY CloudにVMインポートした際、ドキュメントがあまりないこともありかなり手こずったのでやったことを書いておきます。</description>
+      <description>&lt;p&gt;VMware上で動いている仮想マシンをNIFTY CloudにVMインポートした際、ドキュメントがあまりないこともありかなり手こずったのでやったことを書いておきます。
+長い上にチラ裏感がすごいので間違いとかあったら優しく指摘してください。
+あと、やったことをメモってるだけなので何かを解決してくれるものではないと思うのでご了承ください。&lt;/p&gt;</description>
     </item>
     <item>
       <title>NIFTY CloudのWebコンソールからサーバを操作する</title>
       <link>https://tsukapah.github.io/posts/2016-05-09-nifty-cloudweb/</link>
       <pubDate>Mon, 09 May 2016 13:52:02 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2016-05-09-nifty-cloudweb/</guid>
-      <description>VMインポートに失敗した時とか、iptablesの設定ミスっちゃったとかでsshできない時、LDAPの設定ミスって一般ユーザでログイン出来ないんだけどrootにssh許してない時とかに有効です。</description>
+      <description>&lt;p&gt;VMインポートに失敗した時とか、iptablesの設定ミスっちゃったとかでsshできない時、LDAPの設定ミスって一般ユーザでログイン出来ないんだけどrootにssh許してない時とかに有効です。
+以下の内容は[公式] (&lt;a href=&#34;http://cloud.nifty.com/service/console.htm&#34;&gt;http://cloud.nifty.com/service/console.htm&lt;/a&gt;)に書いてあることと変わりません。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

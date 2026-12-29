@@ -3,29 +3,28 @@ title: Docker+Grafanaでアカウントを横断してCloudWatchを可視化す�
 date: '2017-01-24T19:39:34+09:00'
 lastmod: '2022-04-18T23:26:29+09:00'
 draft: false
+aliases:
+- /docker-grafana/
 tags:
 - AWS
 - CloudWatch
 - Docker
 - aws-cli
 - grafana
-description: ※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-grafana/)に移行しました
 params:
   qiita_url: https://qiita.com/tsukapah/items/257c3744763dbc0accf4
   qiita_id: 257c3744763dbc0accf4
 ---
 
-※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-grafana/)に移行しました
-
 ちょっとしたモニタリングだったらCloudWatchでも十分。
 ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。
 そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。
-# 必要なもの
+## 必要なもの
 + AWSのIAM User
 + aws-cli
 + Docker for Mac(Docker Machineでも可)
 
-# credentialsの登録
+## credentialsの登録
 
 自分が普段使っているMacでは、aws-cliを使ってprofileをいくつも登録してある。
 登録するときはこんな感じ。
@@ -51,7 +50,7 @@ aws_secret_access_key = bbbbb
 
 credentialの取り扱いには気をつけること！
 
-# DockerでGrafanaを起動
+## DockerでGrafanaを起動
 
 上記で作成したcredentialsを`-v`オプションでGrafanaコンテナに渡す。
 公式イメージあるので捗る。
@@ -64,7 +63,7 @@ $ docker run -d -p 3000:3000 -v ~/.aws/credentials:/usr/share/grafana/.aws/crede
 
 起動した。
 
-# Grafanaにデータを追加
+## Grafanaにデータを追加
 
 接続してみる。
 

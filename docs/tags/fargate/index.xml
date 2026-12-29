@@ -4,6 +4,11 @@
     <title>Fargate on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/fargate/</link>
     <description>Recent content in Fargate on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Tue, 05 Dec 2017 21:36:02 +0900</lastBuildDate>
@@ -13,7 +18,10 @@
       <link>https://tsukapah.github.io/posts/2017-12-05-aws-fargatenginxeni/</link>
       <pubDate>Tue, 05 Dec 2017 21:36:02 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-12-05-aws-fargatenginxeni/</guid>
-      <description>AWS re:Invent2017でAWSが発表したコンテナホスト(インスタンス)を意識せずにコンテナを管理できるオーケストレーションサービスです。</description>
+      <description>&lt;h2 id=&#34;aws-fargateとは&#34;&gt;AWS Fargateとは&lt;/h2&gt;
+&lt;p&gt;AWS re:Invent2017でAWSが発表したコンテナホスト(インスタンス)を意識せずにコンテナを管理できるオーケストレーションサービスです。
+現時点ではバージニア(us-east-1)リージョンのみでGAとなっています。
+ちなみに、re:Inventに参加したので、現地でキーノートを聞いていましたが、同時にEKSも発表され待望のサービスが来た！という感じで私も会場もめちゃくちゃ興奮してました。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

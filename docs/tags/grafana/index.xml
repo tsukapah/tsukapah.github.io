@@ -4,6 +4,11 @@
     <title>Grafana on tsukapah のブログ</title>
     <link>https://tsukapah.github.io/tags/grafana/</link>
     <description>Recent content in Grafana on tsukapah のブログ</description>
+    <image>
+      <title>tsukapah のブログ</title>
+      <url>https://tsukapah.github.io/og-image.png</url>
+      <link>https://tsukapah.github.io/og-image.png</link>
+    </image>
     <generator>Hugo</generator>
     <language>ja</language>
     <lastBuildDate>Mon, 18 Apr 2022 23:26:29 +0900</lastBuildDate>
@@ -13,7 +18,9 @@
       <link>https://tsukapah.github.io/posts/2017-01-24-dockergrafanacloudwatch/</link>
       <pubDate>Tue, 24 Jan 2017 19:39:34 +0900</pubDate>
       <guid>https://tsukapah.github.io/posts/2017-01-24-dockergrafanacloudwatch/</guid>
-      <description>※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-grafana/)に移行しました</description>
+      <description>&lt;p&gt;ちょっとしたモニタリングだったらCloudWatchでも十分。
+ただ、普段コマンドラインツールで操作していることもあるし、複数アカウントを持っていたりするのでマネージメントコンソールだと使い勝手が悪い。
+そんな悩みをGrafanaが解決してくれたので自分用にメモメモ。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

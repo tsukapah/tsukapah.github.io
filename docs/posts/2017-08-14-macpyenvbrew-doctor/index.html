@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto" data-theme="auto">
+<html lang="ja" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,10 +7,27 @@
 <meta name="robots" content="index, follow">
 <title>Macにpyenvを入れたらbrew doctorで怒られるようになったので対応したメモ | tsukapah のブログ</title>
 <meta name="keywords" content="Bash, Mac, homebrew, brew, pyenv">
-<meta name="description" content="Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。">
-<meta name="author" content="">
+<meta name="description" content="Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。
+$ brew doctor
+Please note that these warnings are just used to help the Homebrew maintainers
+with debugging if you file an issue. If everything you use Homebrew for is
+working fine: please don&#39;t worry and just ignore them. Thanks!
+
+Warning: &#34;config&#34; scripts exist outside your system or Homebrew directories.
+`./configure` scripts often look for *-config scripts to determine if
+software packages are installed, and what additional flags to use when
+compiling and linking.
+
+Having additional scripts in your path can confuse software installed via
+Homebrew if the config script overrides a system or Homebrew provided
+script of the same name. We found the following &#34;config&#34; scripts:
+  /Users/tsukapah/.pyenv/shims/python-config
+  /Users/tsukapah/.pyenv/shims/python2-config
+  /Users/tsukapah/.pyenv/shims/python2.7-config
+PATHが通ってるところとかHomebrew関連のディレクトリに管理外の*-configが悪影響及ぼすかもしれないからどうにかしてねー、って感じでしょうか。">
+<meta name="author" content="tsukapah">
 <link rel="canonical" href="https://tsukapah.github.io/posts/2017-08-14-macpyenvbrew-doctor/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.199042e659bc7245f5609d333d6c044eb554a0640849bb874e1dff8eb0f57209.css" integrity="sha256-GZBC5lm8ckX1YJ0zPWwETrVUoGQISbuHTh3/jrD1cgk=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.1a1d9623e2ef1c903e287a7db78d60c264f02e17b8bf4253aaccac49831247a4.css" integrity="sha256-Gh2WI&#43;LvHJA&#43;KHp9t41gwmTwLhe4v0JTqsysSYMSR6Q=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://tsukapah.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://tsukapah.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://tsukapah.github.io/favicon-32x32.png">
@@ -18,7 +35,7 @@
 <link rel="mask-icon" href="https://tsukapah.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://tsukapah.github.io/posts/2017-08-14-macpyenvbrew-doctor/">
+<link rel="alternate" hreflang="ja" href="https://tsukapah.github.io/posts/2017-08-14-macpyenvbrew-doctor/">
 <noscript>
     <style>
         #theme-toggle,
@@ -73,7 +90,8 @@
 </script><meta property="og:url" content="https://tsukapah.github.io/posts/2017-08-14-macpyenvbrew-doctor/">
   <meta property="og:site_name" content="tsukapah のブログ">
   <meta property="og:title" content="Macにpyenvを入れたらbrew doctorで怒られるようになったので対応したメモ">
-  <meta property="og:description" content="Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。">
+  <meta property="og:description" content="Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。
+$ brew doctor Please note that these warnings are just used to help the Homebrew maintainers with debugging if you file an issue. If everything you use Homebrew for is working fine: please don&#39;t worry and just ignore them. Thanks! Warning: &#34;config&#34; scripts exist outside your system or Homebrew directories. `./configure` scripts often look for *-config scripts to determine if software packages are installed, and what additional flags to use when compiling and linking. Having additional scripts in your path can confuse software installed via Homebrew if the config script overrides a system or Homebrew provided script of the same name. We found the following &#34;config&#34; scripts: /Users/tsukapah/.pyenv/shims/python-config /Users/tsukapah/.pyenv/shims/python2-config /Users/tsukapah/.pyenv/shims/python2.7-config PATHが通ってるところとかHomebrew関連のディレクトリに管理外の*-configが悪影響及ぼすかもしれないからどうにかしてねー、って感じでしょうか。">
   <meta property="og:locale" content="ja">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -84,10 +102,13 @@
     <meta property="article:tag" content="Homebrew">
     <meta property="article:tag" content="Brew">
     <meta property="article:tag" content="Pyenv">
+      <meta property="og:image" content="https://tsukapah.github.io/og-image.png">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tsukapah.github.io/og-image.png">
   <meta name="twitter:title" content="Macにpyenvを入れたらbrew doctorで怒られるようになったので対応したメモ">
-  <meta name="twitter:description" content="Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。">
+  <meta name="twitter:description" content="Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。
+$ brew doctor Please note that these warnings are just used to help the Homebrew maintainers with debugging if you file an issue. If everything you use Homebrew for is working fine: please don&#39;t worry and just ignore them. Thanks! Warning: &#34;config&#34; scripts exist outside your system or Homebrew directories. `./configure` scripts often look for *-config scripts to determine if software packages are installed, and what additional flags to use when compiling and linking. Having additional scripts in your path can confuse software installed via Homebrew if the config script overrides a system or Homebrew provided script of the same name. We found the following &#34;config&#34; scripts: /Users/tsukapah/.pyenv/shims/python-config /Users/tsukapah/.pyenv/shims/python2-config /Users/tsukapah/.pyenv/shims/python2.7-config PATHが通ってるところとかHomebrew関連のディレクトリに管理外の*-configが悪影響及ぼすかもしれないからどうにかしてねー、って感じでしょうか。">
 
 
 <script type="application/ld+json">
@@ -116,15 +137,19 @@
   "@type": "BlogPosting",
   "headline": "Macにpyenvを入れたらbrew doctorで怒られるようになったので対応したメモ",
   "name": "Macにpyenvを入れたらbrew doctorで怒られるようになったので対応したメモ",
-  "description": "Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。",
+  "description": "Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。\n$ brew doctor Please note that these warnings are just used to help the Homebrew maintainers with debugging if you file an issue. If everything you use Homebrew for is working fine: please don\u0026#39;t worry and just ignore them. Thanks! Warning: \u0026#34;config\u0026#34; scripts exist outside your system or Homebrew directories. `./configure` scripts often look for *-config scripts to determine if software packages are installed, and what additional flags to use when compiling and linking. Having additional scripts in your path can confuse software installed via Homebrew if the config script overrides a system or Homebrew provided script of the same name. We found the following \u0026#34;config\u0026#34; scripts: /Users/tsukapah/.pyenv/shims/python-config /Users/tsukapah/.pyenv/shims/python2-config /Users/tsukapah/.pyenv/shims/python2.7-config PATHが通ってるところとかHomebrew関連のディレクトリに管理外の*-configが悪影響及ぼすかもしれないからどうにかしてねー、って感じでしょうか。\n",
   "keywords": [
     "Bash", "Mac", "homebrew", "brew", "pyenv"
   ],
   "articleBody": "Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。\n$ brew doctor Please note that these warnings are just used to help the Homebrew maintainers with debugging if you file an issue. If everything you use Homebrew for is working fine: please don't worry and just ignore them. Thanks! Warning: \"config\" scripts exist outside your system or Homebrew directories. `./configure` scripts often look for *-config scripts to determine if software packages are installed, and what additional flags to use when compiling and linking. Having additional scripts in your path can confuse software installed via Homebrew if the config script overrides a system or Homebrew provided script of the same name. We found the following \"config\" scripts: /Users/tsukapah/.pyenv/shims/python-config /Users/tsukapah/.pyenv/shims/python2-config /Users/tsukapah/.pyenv/shims/python2.7-config PATHが通ってるところとかHomebrew関連のディレクトリに管理外の*-configが悪影響及ぼすかもしれないからどうにかしてねー、って感じでしょうか。\n実際にPATHはこうなってた。\n$ echo ${PATH} /Users/tsukapah/.pyenv/shims:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin しっかり先頭にいる。 ファイル消すわけにもいかんしPATHをどうにかする方向で検討。\nbrewコマンドを使うときだけpyenv用のPATHが通らなくなればいいので、brewコマンドのaliasを以下の感じで.bash_profileの最後に設定しておけば解決。\nalias brew=\"env PATH=${PATH/\\/Users\\/${USER}\\/\\.pyenv\\/shims:/} brew\" あとはこの.bash_profileを読み込み直してあげればHomebrewの機嫌も直ってメデタシ。\n",
-  "wordCount" : "125",
-  "inLanguage": "en",
-  "datePublished": "2017-08-14T15:39:37+09:00",
+  "wordCount" : "439",
+  "inLanguage": "ja",
+  "image": "https://tsukapah.github.io/og-image.png","datePublished": "2017-08-14T15:39:37+09:00",
   "dateModified": "2017-08-14T15:39:37+09:00",
+  "author":{
+    "@type": "Person",
+    "name": "tsukapah"
+  },
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://tsukapah.github.io/posts/2017-08-14-macpyenvbrew-doctor/"
@@ -169,6 +194,21 @@
             </div>
         </div>
         <ul id="menu">
+            <li>
+                <a href="https://tsukapah.github.io/archives/" title="記事一覧">
+                    <span>記事一覧</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/tags/" title="タグ">
+                    <span>タグ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://tsukapah.github.io/search/" title="検索">
+                    <span>検索</span>
+                </a>
+            </li>
         </ul>
     </nav>
 </header>
@@ -180,39 +220,37 @@
     <h1 class="post-title entry-hint-parent">
       Macにpyenvを入れたらbrew doctorで怒られるようになったので対応したメモ
     </h1>
-    <div class="post-description">
-      Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。
-    </div>
-    <div class="post-meta"><span title='2017-08-14 15:39:37 +0900 +0900'>August 14, 2017</span>
+    <div class="post-meta"><span title='2017-08-14 15:39:37 +0900 +0900'>2017年8月14日</span>
 
 </div>
   </header> 
+
   <div class="post-content"><p>Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ brew doctor
-</span></span><span style="display:flex;"><span>Please note that these warnings are just used to help the Homebrew maintainers
-</span></span><span style="display:flex;"><span>with debugging <span style="color:#66d9ef">if</span> you file an issue. If everything you use Homebrew <span style="color:#66d9ef">for</span> is
-</span></span><span style="display:flex;"><span>working fine: please don<span style="color:#960050;background-color:#1e0010">&#39;</span>t worry and just ignore them. Thanks!
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Warning: <span style="color:#e6db74">&#34;config&#34;</span> scripts exist outside your system or Homebrew directories.
-</span></span><span style="display:flex;"><span><span style="color:#e6db74">`</span>./configure<span style="color:#e6db74">`</span> scripts often look <span style="color:#66d9ef">for</span> *-config scripts to determine <span style="color:#66d9ef">if</span>
-</span></span><span style="display:flex;"><span>software packages are installed, and what additional flags to use when
-</span></span><span style="display:flex;"><span>compiling and linking.
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Having additional scripts in your path can confuse software installed via
-</span></span><span style="display:flex;"><span>Homebrew <span style="color:#66d9ef">if</span> the config script overrides a system or Homebrew provided
-</span></span><span style="display:flex;"><span>script of the same name. We found the following <span style="color:#e6db74">&#34;config&#34;</span> scripts:
-</span></span><span style="display:flex;"><span>  /Users/tsukapah/.pyenv/shims/python-config
-</span></span><span style="display:flex;"><span>  /Users/tsukapah/.pyenv/shims/python2-config
-</span></span><span style="display:flex;"><span>  /Users/tsukapah/.pyenv/shims/python2.7-config
-</span></span></code></pre></div><p>PATHが通ってるところとかHomebrew関連のディレクトリに管理外の<code>*-config</code>が悪影響及ぼすかもしれないからどうにかしてねー、って感じでしょうか。</p>
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ brew doctor
+</span></span><span class="line"><span class="cl">Please note that these warnings are just used to <span class="nb">help</span> the Homebrew maintainers
+</span></span><span class="line"><span class="cl">with debugging <span class="k">if</span> you file an issue. If everything you use Homebrew <span class="k">for</span> is
+</span></span><span class="line"><span class="cl">working fine: please don<span class="err">&#39;</span>t worry and just ignore them. Thanks!
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Warning: <span class="s2">&#34;config&#34;</span> scripts exist outside your system or Homebrew directories.
+</span></span><span class="line"><span class="cl"><span class="sb">`</span>./configure<span class="sb">`</span> scripts often look <span class="k">for</span> *-config scripts to determine <span class="k">if</span>
+</span></span><span class="line"><span class="cl">software packages are installed, and what additional flags to use when
+</span></span><span class="line"><span class="cl">compiling and linking.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Having additional scripts in your path can confuse software installed via
+</span></span><span class="line"><span class="cl">Homebrew <span class="k">if</span> the config script overrides a system or Homebrew provided
+</span></span><span class="line"><span class="cl">script of the same name. We found the following <span class="s2">&#34;config&#34;</span> scripts:
+</span></span><span class="line"><span class="cl">  /Users/tsukapah/.pyenv/shims/python-config
+</span></span><span class="line"><span class="cl">  /Users/tsukapah/.pyenv/shims/python2-config
+</span></span><span class="line"><span class="cl">  /Users/tsukapah/.pyenv/shims/python2.7-config</span></span></code></pre></div></div>
+<p>PATHが通ってるところとかHomebrew関連のディレクトリに管理外の<code>*-config</code>が悪影響及ぼすかもしれないからどうにかしてねー、って感じでしょうか。</p>
 <p>実際にPATHはこうなってた。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ echo <span style="color:#e6db74">${</span>PATH<span style="color:#e6db74">}</span>
-</span></span><span style="display:flex;"><span>/Users/tsukapah/.pyenv/shims:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
-</span></span></code></pre></div><p>しっかり先頭にいる。
+<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="si">${</span><span class="nv">PATH</span><span class="si">}</span>
+</span></span><span class="line"><span class="cl">/Users/tsukapah/.pyenv/shims:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</span></span></code></pre></div></div>
+<p>しっかり先頭にいる。
 ファイル消すわけにもいかんしPATHをどうにかする方向で検討。</p>
 <p>brewコマンドを使うときだけpyenv用のPATHが通らなくなればいいので、brewコマンドの<code>alias</code>を以下の感じで.bash_profileの最後に設定しておけば解決。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-.bash_profile" data-lang=".bash_profile"><span style="display:flex;"><span>alias brew<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;env PATH=</span><span style="color:#e6db74">${</span>PATH/<span style="color:#ae81ff">\/</span>Users<span style="color:#ae81ff">\/</span><span style="color:#e6db74">${</span>USER<span style="color:#e6db74">}</span><span style="color:#ae81ff">\/\.</span>pyenv<span style="color:#ae81ff">\/</span>shims:/<span style="color:#e6db74">}</span><span style="color:#e6db74"> brew&#34;</span>
-</span></span></code></pre></div><p>あとはこの.bash_profileを読み込み直してあげればHomebrewの機嫌も直ってメデタシ。</p>
+<div class="code-block" data-title=".bash_profile"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">brew</span><span class="o">=</span><span class="s2">&#34;env PATH=</span><span class="si">${</span><span class="nv">PATH</span><span class="p">/</span><span class="se">\/</span><span class="nv">Users</span><span class="se">\/</span><span class="si">${</span><span class="nv">USER</span><span class="si">}</span><span class="se">\/\.</span><span class="nv">pyenv</span><span class="se">\/</span><span class="nv">shims</span><span class="p">:/</span><span class="si">}</span><span class="s2"> brew&#34;</span></span></span></code></pre></div></div>
+<p>あとはこの.bash_profileを読み込み直してあげればHomebrewの機嫌も直ってメデタシ。</p>
 
 
   </div>
@@ -225,6 +263,19 @@
       <li><a href="https://tsukapah.github.io/tags/brew/">Brew</a></li>
       <li><a href="https://tsukapah.github.io/tags/pyenv/">Pyenv</a></li>
     </ul>
+<nav class="paginav">
+  <a class="prev" href="https://tsukapah.github.io/posts/2017-12-05-aws-fargatenginxeni/">
+    <span class="title">« 前へ</span>
+    <br>
+    <span>AWS Fargateを使用してNginxを起動した(ENI使用)</span>
+  </a>
+  <a class="next" href="https://tsukapah.github.io/posts/2017-06-05-elasitcsearchreindex-api/">
+    <span class="title">次へ »</span>
+    <br>
+    <span>ElasitcsearchのReindex APIを使ってみた</span>
+  </a>
+</nav>
+
   </footer>
 </article>
     </main>
@@ -303,6 +354,53 @@
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'コピー';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'コピーされました!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'コピー';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 
