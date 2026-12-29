@@ -92,13 +92,14 @@
     padding: 0 8px;
 }
 
-.code-block[data-title] .copy-code {
+/* コードに重ならないよう、ブロックの上に出す */
+.code-block .copy-code {
     top: -28px;
     right: 0;
 }
 
-.code-block:not([data-title]) .highlight pre code {
-    padding-inline-end: 72px;
+.code-block:not([data-title]) {
+    padding-top: 29px;
 }
 
 .top-link.is-hidden {
