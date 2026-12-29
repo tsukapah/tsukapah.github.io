@@ -3,6 +3,8 @@ title: Common Log Formatのdate型ログをEmbulkでElasticsearchにdate型で�
 date: '2017-02-07T21:53:46+09:00'
 lastmod: '2022-04-21T17:18:34+09:00'
 draft: false
+aliases:
+- /common-log-format-elasticsearch-embulk/
 tags:
 - Elasticsearch
 - Embulk

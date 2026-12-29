@@ -3,6 +3,8 @@ title: よく使うのでDocker ComposeでElasticsearchとKibanaを一撃で起�
 date: '2016-11-06T23:24:01+09:00'
 lastmod: '2022-04-12T22:28:25+09:00'
 draft: false
+aliases:
+- /docker-compose-elasticsearch-kibana/
 tags:
 - Mac
 - Elasticsearch

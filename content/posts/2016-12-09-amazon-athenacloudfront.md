@@ -3,6 +3,8 @@ title: Amazon AthenaでCloudFrontのログにクエリを投げたメモ
 date: '2016-12-09T18:57:01+09:00'
 lastmod: '2022-04-17T22:57:53+09:00'
 draft: false
+aliases:
+- /athena-cloudfront/
 tags:
 - AWS
 - CloudFront

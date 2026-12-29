@@ -3,6 +3,8 @@ title: CloudFormationを使ってS3で静的コンテンツを公開する
 date: '2015-07-30T19:49:25+09:00'
 lastmod: '2022-04-04T14:27:09+09:00'
 draft: false
+aliases:
+- /publish-static-content-on-s3-using-cloudformation/
 tags:
 - AWS
 - S3

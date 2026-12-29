@@ -3,6 +3,8 @@ title: CloudFormationでCodeDeploy
 date: '2016-06-07T19:42:52+09:00'
 lastmod: '2022-04-10T17:46:13+09:00'
 draft: false
+aliases:
+- /cloudformation-codedeploy/
 tags:
 - AWS
 - CloudFormation

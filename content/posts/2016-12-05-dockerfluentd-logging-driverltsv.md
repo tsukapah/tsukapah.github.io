@@ -3,6 +3,8 @@ title: DockerのFluentd logging driverを通したltsv形式アクセスログ�
 date: '2016-12-05T12:37:50+09:00'
 lastmod: '2022-04-19T10:45:42+09:00'
 draft: false
+aliases:
+- /docker-fluentd-logging-driver/
 tags:
 - nginx
 - Fluentd

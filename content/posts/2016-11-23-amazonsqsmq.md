@@ -3,6 +3,8 @@ title: ローカルにAmazonSQS互換のMQを起動して使ってみる
 date: '2016-11-23T23:31:54+09:00'
 lastmod: '2022-04-17T22:59:05+09:00'
 draft: false
+aliases:
+- /elasticmq/
 tags:
 - Docker
 - aws-cli

@@ -3,6 +3,8 @@ title: CodeDeployの上限に引っかかった話
 date: '2016-07-05T14:19:55+09:00'
 lastmod: '2022-04-10T17:55:53+09:00'
 draft: false
+aliases:
+- /limited-codedeploy/
 tags:
 - AWS
 - limit

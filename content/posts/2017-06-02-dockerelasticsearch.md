@@ -3,6 +3,8 @@ title: Dockerを使用した複数ホストでのElasticsearchクラスタの構
 date: '2017-06-02T00:33:23+09:00'
 lastmod: '2022-04-30T23:55:58+09:00'
 draft: false
+aliases:
+- /elasticsearch-cluster-with-docker/
 tags:
 - Elasticsearch
 - Docker

@@ -3,6 +3,8 @@ title: ELBのログをEmbulkでElasticsearchに入れたメモ
 date: '2017-02-06T22:07:45+09:00'
 lastmod: '2022-04-21T17:13:35+09:00'
 draft: false
+aliases:
+- /elb-elasticsearch-with-embulk/
 tags:
 - AWS
 - S3

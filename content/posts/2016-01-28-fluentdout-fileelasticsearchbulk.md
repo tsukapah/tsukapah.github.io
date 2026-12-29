@@ -3,6 +3,8 @@ title: Fluentdのout_fileプラグインで出力したファイルからElastic
 date: '2016-01-28T15:07:03+09:00'
 lastmod: '2022-04-07T23:38:04+09:00'
 draft: false
+aliases:
+- /bulk-import-with-bash/
 tags:
 - Bash
 - Fluentd

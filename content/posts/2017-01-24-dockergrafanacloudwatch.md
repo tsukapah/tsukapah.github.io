@@ -3,6 +3,8 @@ title: Docker+Grafanaでアカウントを横断してCloudWatchを可視化す�
 date: '2017-01-24T19:39:34+09:00'
 lastmod: '2022-04-18T23:26:29+09:00'
 draft: false
+aliases:
+- /docker-grafana/
 tags:
 - AWS
 - CloudWatch

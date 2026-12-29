@@ -3,6 +3,8 @@ title: Kibanaの設定をまるっと別のElasticsearchに移したい(改訂�
 date: '2016-03-04T19:24:33+09:00'
 lastmod: '2022-04-09T22:33:11+09:00'
 draft: false
+aliases:
+- /new-migrate-kibana-settings/
 tags:
 - Elasticsearch
 - Kibana

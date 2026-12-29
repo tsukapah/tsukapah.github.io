@@ -3,6 +3,8 @@ title: Docker for Macでローカルの80番ポートにマッピングしたら
 date: '2016-11-08T15:47:05+09:00'
 lastmod: '2022-04-17T23:00:20+09:00'
 draft: false
+aliases:
+- /docker-for-mac-port80/
 tags:
 - Mac
 - Docker

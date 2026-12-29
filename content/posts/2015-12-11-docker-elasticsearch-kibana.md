@@ -3,6 +3,8 @@ title: Dockerで Elasticsearch + Kibana を動かしてみた
 date: '2015-12-11T13:32:26+09:00'
 lastmod: '2022-04-05T22:50:26+09:00'
 draft: false
+aliases:
+- /docker-elasticsearch-kibana/
 tags:
 - Elasticsearch
 - Docker
