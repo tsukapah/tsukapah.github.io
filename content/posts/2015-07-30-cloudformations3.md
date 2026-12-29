@@ -8,7 +8,6 @@ tags:
 - S3
 - CloudFormation
 - aws-cli
-description: ※こちらの記事は[個人ブログ](https://tech.tsukapah.com/publish-static-content-on-s3-using-cloudformation/)に移行しました。
 params:
   qiita_url: https://qiita.com/tsukapah/items/b65ae3794cccad599b32
   qiita_id: b65ae3794cccad599b32
@@ -18,7 +17,7 @@ params:
 
 [これ](http://qiita.com/tsukapah/items/96e8402181609518fd3d "aws-cliを使ってS3で静的コンテンツを公開する")と同じ内容をCloudFormationで実現します
 
-#前提
+## 前提
 + aws-cliが入っていること
 + IAMのパーミッションがいい感じに設定されていること
 + Credentialがconfigureもしくは環境変数に設定されてること
@@ -31,13 +30,13 @@ params:
 + loggingの設定はこの手順には含まれてません
 
 
-#手順
+## 手順
 1. CloudFormationTemplateの作成
 2. Stackを作成するShellScriptの作成
 3. Stackの作成
 4. コンテンツの設置
 
-#CloudFormationTemplateの作成
+## CloudFormationTemplateの作成
 ```public.json
 {
   "AWSTemplateFormatVersion" : "2010-09-09",
@@ -103,7 +102,7 @@ params:
 }
 ```
 
-#Stackを作成するShellScriptの作成
+## Stackを作成するShellScriptの作成
 ```s3hosting.sh
 BUCKETNAME="hogehogehoget"
 aws cloudformation create-stack \
@@ -113,20 +112,20 @@ aws cloudformation create-stack \
 	--template-body "`cat ./public.json`"
 ```
 
-#Stackの作成
+## Stackの作成
 ```bash
 $ bash s3hosting.sh
 {
     "StackId": "arn:aws:cloudformation:ap-northeast-1:928303975683:stack/s3website/0e1b3520-bb1c-11e4-b04c-50a676d45896"
 }
 ```
-##Stackの進行状況確認
+### Stackの進行状況確認
 ```bash
 $ aws cloudformation describe-stacks
 ```
 `StackStatus`の値が`CREATE_COMPLETE`になれば環境は出来上がっています。
 
-#コンテンツの設置
+## コンテンツの設置
 コンテンツはカレントディレクトリにあるものとして記載しています。
 置いてあるファイルは`/index.html`と`/css/index.css`の2つです。
 
@@ -139,7 +138,7 @@ $ aws s3 sync ${SC_DIR}/ s3://${BUCKETNAME}/
 upload: css/index.css to s3://hogehogehoget/css/index.css
 upload: ./index.html to s3://hogehogehoget/index.html
 ```
-##表示確認
+### 表示確認
 ```bash:command
 $ open http://${BUCKETNAME}.s3-website-ap-northeast-1.amazonaws.com
 ```

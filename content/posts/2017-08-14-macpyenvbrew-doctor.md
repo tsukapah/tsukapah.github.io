@@ -9,7 +9,6 @@ tags:
 - homebrew
 - brew
 - pyenv
-description: Ansibleの1.9系と2.0系を両方使いたくてpyenvを導入したらHomebrewに怒られた。
 params:
   qiita_url: https://qiita.com/tsukapah/items/40462aa2311ce6269571
   qiita_id: 40462aa2311ce6269571

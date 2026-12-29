@@ -6,7 +6,6 @@ draft: false
 tags:
 - Elasticsearch
 - Embulk
-description: ※こちらの記事は[個人ブログ](https://tech.tsukapah.com/common-log-format-elasticsearch-embulk/)に移行しました
 params:
   qiita_url: https://qiita.com/tsukapah/items/66cdea20724f13513f9d
   qiita_id: 66cdea20724f13513f9d
@@ -15,7 +14,7 @@ params:
 ※こちらの記事は[個人ブログ](https://tech.tsukapah.com/common-log-format-elasticsearch-embulk/)に移行しました
 
 なんか苦労したのでメモ。
-#読み込むログ
+## 読み込むログ
 
 ```log.json
 {"time_local":"05/Feb/2017:03:38:34 +0900","hoge":"piyo"}
@@ -23,7 +22,7 @@ params:
 
 NginxやApacheでよく見かけるフォーマット。
 
-#Embulkの設定
+## Embulkの設定
 
 Elasticsearch的にUTCで入れたほうが扱いやすいので`timestamp`型で取り込んでUTCに戻してあげる。
 
@@ -54,7 +53,7 @@ out:
 2017-02-04 18:38:34 UTC
 ```
 
-#Elasticsearchのインデックステンプレート
+## Elasticsearchのインデックステンプレート
 
 EmbulkでUTCに戻すのはいいが、このまま突っ込むだけだとElasticsearchはdate型としては受け入れてくれない。
 突っ込む前にフォーマットを定義してマッピングしておかないと、文字列としてドキュメントが登録されてしまう。

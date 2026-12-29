@@ -9,7 +9,6 @@ tags:
 - Docker
 - Kibana
 - docker-compose
-description: ※こちらの記事は[個人ブログ](https://tech.tsukapah.com/docker-compose-elasticsearch-kibana/)に移行しました
 params:
   qiita_url: https://qiita.com/tsukapah/items/dc193ef5825f45897898
   qiita_id: dc193ef5825f45897898
@@ -20,7 +19,7 @@ params:
 Docker Composeは複数のコンテナをまとめて定義・実行するためのツールです。
 Docker Composeを使わないで個別に起動する方法は[こちら](http://qiita.com/tsukapah/items/24bab0f5ab9bb4e12309)です。
 
-# 実行環境
+## 実行環境
 ![DockerEngine.png](/images/b1a56210-672a-88ea-e5cf-09ca1ee46c6c.png "DockerEngine.png")
 
 ```bash
@@ -32,7 +31,7 @@ $ docker-compose --version
 docker-compose version 1.8.0, build f3628c7
 ```
 
-# クラスタの定義
+## クラスタの定義
 ```docker-compose.yml
 kibana:
   image: kibana
@@ -48,14 +47,14 @@ elasticsearch:
     - 9300:9300
 ```
 
-# クラスタ起動(デタッチモード)
+## クラスタ起動(デタッチモード)
 ```bash
 $ docker-compose up -d
 Creating kibanacluster_elasticsearch_1
 Creating kibanacluster_kibana_1
 ```
 
-# 起動状態の確認
+## 起動状態の確認
 ```bash
 $ docker ps
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                            NAMES
@@ -63,7 +62,7 @@ eecb811cb144        kibana              "/docker-entrypoint.s"   17 minutes ago 
 1c60a47ffd10        elasticsearch       "/docker-entrypoint.s"   17 minutes ago      Up 17 minutes       0.0.0.0:9200->9200/tcp, 0.0.0.0:9300->9300/tcp   kibanacluster_elasticsearch_1
 ```
 
-# 接続確認
+## 接続確認
 ```bash
 $ curl localhost:9200
 {
@@ -83,14 +82,14 @@ $ open http://localhost:5601
 ```
 ![Kibana5.0.0.png](/images/4cd881d1-4e5d-6f27-4a28-a9fd1623f931.png "Kibana5.0.0.png")
 
-# クラスタの停止
+## クラスタの停止
 ```bash
 $ docker-compose stop
 Stopping kibanacluster_kibana_1 ... done
 Stopping kibanacluster_elasticsearch_1 ... done
 ```
 
-# コンテナの削除
+## コンテナの削除
 ```bash
 $ docker-compose rm
 Going to remove kibanacluster_kibana_1, kibanacluster_elasticsearch_1

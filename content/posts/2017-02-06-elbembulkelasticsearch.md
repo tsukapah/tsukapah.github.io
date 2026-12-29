@@ -9,7 +9,6 @@ tags:
 - elb
 - Elasticsearch
 - Embulk
-description: ※こちらの記事は[個人ブログ](https://tech.tsukapah.com/elb-elasticsearch-with-embulk/)に移行しました
 params:
   qiita_url: https://qiita.com/tsukapah/items/e04950c8e73d354efbfd
   qiita_id: e04950c8e73d354efbfd
@@ -17,15 +16,15 @@ params:
 
 ※こちらの記事は[個人ブログ](https://tech.tsukapah.com/elb-elasticsearch-with-embulk/)に移行しました
 
-# 前提
+## 前提
 
 Elasticsearch : 5.2.0
 Embulk : v0.8.16
 
 ELBのログについては[こちら](http://docs.aws.amazon.com/ja_jp/elasticloadbalancing/latest/classic/access-log-collection.html)を参照
 
-# Elasticsearch Mapping
-## Elasticsearchのインデックステンプレートを定義する
+## Elasticsearch Mapping
+### Elasticsearchのインデックステンプレートを定義する
 
 以下をelblog.jsonとして保存
 
@@ -95,22 +94,22 @@ ELBのログについては[こちら](http://docs.aws.amazon.com/ja_jp/elasticl
 }
 ```
 
-## Elasticsearchにインデックステンプレートを登録する
+### Elasticsearchにインデックステンプレートを登録する
 \<es_host>は適宜自分の環境に合わせること
 
 ```bash
 $ curl -XPUT <es_host>:9200/_template/elblog -d "$(cat elblog.json)"
 ```
 
-# Embulkでデータの投入
-## Embulkのプラグイン導入
+## Embulkでデータの投入
+### Embulkのプラグイン導入
 
 ```bash
 $ embulk gem install embulk-input-s3
 $ embulk gem install embulk-output-elasticsearch_ruby
 ```
 
-## Embulkの設定ファイル作成
+### Embulkの設定ファイル作成
 以下をconfig.ymlとして保存
 \<Bucket_Name>などは適宜自分の環境に合わせること
 
@@ -173,7 +172,7 @@ out:
   index_type: log
 ```
 
-## データの投入
+### データの投入
 
 ```bash
 $ embulk run ./config.yml

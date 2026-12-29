@@ -7,7 +7,6 @@ tags:
 - Elasticsearch
 - Docker
 - docker-machine
-description: '[Reindex API](https://www.elastic.co/guide/en/elasticsearch/reference/5.4/docs-reindex.html)が便利そうだったので検証してみました。'
 params:
   qiita_url: https://qiita.com/tsukapah/items/9cb26539bd59da983896
   qiita_id: 9cb26539bd59da983896
@@ -15,19 +14,19 @@ params:
 
 [Reindex API](https://www.elastic.co/guide/en/elasticsearch/reference/5.4/docs-reindex.html)が便利そうだったので検証してみました。
 
-# 検証環境
+## 検証環境
 + Mac OS X El Capitan(10.11.6)
 + Docker version 17.03.1-ce, build c6d412e
 + docker-machine version 0.10.0, build 76ed2a6
 + VirtualBox 5.1.14 r112924 (Qt5.6.2)
 
-# 検証開始
-## コンテナホストの起動
+## 検証開始
+### コンテナホストの起動
 ```bash
 $ docker-machine create elasticsearch --driver virtualbox
 ```
 
-## Elasticsearchコンテナの起動
+### Elasticsearchコンテナの起動
 
 ```bash
 $ eval $(docker-machine env elasticsearch)
@@ -60,7 +59,7 @@ $ curl $(docker-machine ip elasticsearch):9200
 }
 ```
 
-## インデックスの作成
+### インデックスの作成
 ひとまず細かい設定はしない状態のインデックスを作成してみます。
 
 ```bash
@@ -86,7 +85,7 @@ test1 0     r      UNASSIGNED
 インデックス *test1* が作成され、5つのプライマリシャードが作成できました。
 1ノードクラスタなのでレプリカシャードはUNASSIGNEDです。
 
-## データ投入
+### データ投入
 まずは1件データを投入してみたいと思うので、投入用のデータを作成します。
 
 ```json:test1data.json
@@ -131,7 +130,7 @@ $ curl $(docker-machine ip elasticsearch):9200/test1/ppap/AVx2XNnewZBo_GQ4tz7S?p
 
 入りました。これからこのインデックスを作り直したいと思います。
 
-# インデックステンプレートの作成
+## インデックステンプレートの作成
 
 作り直すインデックスにはインデックステンプレートを適用してみたいと思います。
 プライマリシャードを6つにしてみようと思います。
@@ -173,7 +172,7 @@ $ curl $(docker-machine ip elasticsearch):9200/_template?pretty
 }
 ```
 
-# インデックスの再作成
+## インデックスの再作成
 
 Reindexする処理内容をjsonで定義します。
 test1からtest2にインデックスを移し替えるので以下のようになります。
@@ -262,7 +261,7 @@ test2 0     r      UNASSIGNED
 
 test2インデックスが0〜5の6つのシャードで構成されていることが確認できました。
 
-# まとめ
+## まとめ
 便利！
 Elasticsearchはマッピングの設定やシャーディングの設定はインデックス作成時にしかできません。
 今回検証したReindex APIと[Index Aliases API](https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-aliases.html)を利用すればアプリケーションコードに変更を加えずに簡単にインデックスの作り直しができそうですね。

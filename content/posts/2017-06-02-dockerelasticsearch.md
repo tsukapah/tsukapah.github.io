@@ -7,7 +7,6 @@ tags:
 - Elasticsearch
 - Docker
 - docker-machine
-description: ※この記事は[個人ブログ](https://tech.tsukapah.com/elasticsearch-cluster-with-docker/)に移行しました
 params:
   qiita_url: https://qiita.com/tsukapah/items/1df305026f55cdc77b4b
   qiita_id: 1df305026f55cdc77b4b
@@ -19,19 +18,19 @@ Elasticsearchは公式でコンテナイメージを提供してくれている�
 [ドキュメント](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html)には`docker-compose.yml`も公開されていますが、docker-composeということはコンテナホストはひとつになるから可用性的にNGだなー、と感じました。(Swarm modeとか使うと解決できるのかな？)
 コンテナホストは複数台に分散したいと考えたので、検証してみました。
 
-# 検証環境
+## 検証環境
 + Mac OS X El Capitan(10.11.6)
 + docker-machine version 0.10.0, build 76ed2a6
 + VirtualBox 5.1.14 r112924 (Qt5.6.2)
 
-# ポイント
+## ポイント
 + docker-machineを利用してVirtualBox上に3つのコンテナホストを起動
 + 各コンテナホストに公式のコンテナイメージをデプロイ
 + Dockerのネットワークドライバはhostモードを利用する
 
-# 検証手順
-## コンテナホストの準備
-### コンテナホストの作成
+## 検証手順
+### コンテナホストの準備
+#### コンテナホストの作成
 VirtualBox上にコンテナホストを3つ起動します。
 
 ```bash
@@ -40,7 +39,7 @@ $ docker-machine create --driver virtualbox elasticsearch2
 $ docker-machine create --driver virtualbox elasticsearch3
 ```
 
-### コンテナホストのメモリマップ上限の引き上げ
+#### コンテナホストのメモリマップ上限の引き上げ
 [公式](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html)にも書いてある通り、設定しないとコンテナが起動しない(開発者モードなら起動するかも)ので設定します。
 
 ```bash
@@ -49,8 +48,8 @@ $ docker-machine ssh elasticsearch2 sudo sysctl -w vm.max_map_count=262144
 $ docker-machine ssh elasticsearch3 sudo sysctl -w vm.max_map_count=262144
 ```
 
-## Elaticsearchの起動〜動作確認
-### Elasticsearchコンテナの起動
+### Elaticsearchの起動〜動作確認
+#### Elasticsearchコンテナの起動
 
 Elasticが独自に公開しているコンテナレジストリよりイメージを取得して起動します。
 環境変数(`-e`)でパラメータを渡すとElasticsearchの設定を上書きできるのでいきなり起動できます。
@@ -132,7 +131,7 @@ $ docker run -d \
   docker.elastic.co/elasticsearch/elasticsearch:5.4.0
 ```
 
-### Clusterのステータスを確認する
+#### Clusterのステータスを確認する
 
 3台起動したのでクラスタのステータスを確認してみます。
 
@@ -166,7 +165,7 @@ $ curl $(docker-machine ip elasticsearch1):9200/_cluster/health?pretty
 + ノードの数が3
 + データノードの数が3
 
-### インデックスを作って確認してみる
+#### インデックスを作って確認してみる
 
 クラスタが組めてそうなのでインデックスを作ってみます。
 
@@ -205,7 +204,7 @@ green  open   test  0iOZud02QHqPMkcDemgdWg   5   1          0            0      
 
 3台目にもありました。バッチリ。
 
-# まとめ
+## まとめ
 
 以上で複数ホストにまたがった可用性のあるElasticsearchクラスタをコンテナで起動することができました。
 このあとは`cloud-aws`プラグインを使用してEC2上にデプロイする方法などを検証してみようかなーと思っています。(コンテナでもできるのかな？)

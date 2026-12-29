@@ -8,7 +8,6 @@ tags:
 - aws-cli
 - sqs
 - ElasticMQ
-description: ※当記事は[個人ブログ](https://tech.tsukapah.com/elasticmq/)に移行しました
 params:
   qiita_url: https://qiita.com/tsukapah/items/0ba64ac734e885f6e8e8
   qiita_id: 0ba64ac734e885f6e8e8
@@ -22,7 +21,7 @@ Amazon SQS-compatible interface ということで、Amazon SQSを使ったア�
 java6以降が入ってれば動くようです。
 今回はDockerで動かして、aws-cliで接続してみたいと思います。
 
-# Dockerfileの作成
+## Dockerfileの作成
 ```Dockerfile
 FROM java:8
 
@@ -31,7 +30,7 @@ EXPOSE 9324
 ENTRYPOINT ["java","-jar","/elasticmq/elasticmq-server-0.11.0.jar"]
 ```
 
-# コンテナイメージのビルド
+## コンテナイメージのビルド
 ```bash
 $ docker build -t tsukapah/elasticmq:0.11.0 .
 Sending build context to Docker daemon 2.048 kB
@@ -63,14 +62,14 @@ Removing intermediate container e283caeeb0b2
 Successfully built 3f6b0738e570
 ```
 
-# コンテナの起動
+## コンテナの起動
 ```bash
 docker run -d --name=elasticmq -p 9324:9324 tsukapah/elasticmq:0.11.0
 082c9ffb6c1048615b72fabf1440241f77f9decbf74adb142fae75b0bcacfd2c
 ```
 どうやら起動したみたいです。
 
-# aws-cliを使って接続してみる
+## aws-cliを使って接続してみる
 ```bash
 $ aws sqs list-queues --endpoint-url http://localhost:9324
 ```
@@ -83,7 +82,7 @@ $ aws sqs list-queues --endpoint-url http://localhost:9324
 You must specify a region. You can also configure your region by running "aws configure".
 ```
 
-## Queueの作成
+### Queueの作成
 ```bash
 $ aws sqs create-queue --queue-name test --endpoint-url http://localhost:9324
 {
@@ -92,7 +91,7 @@ $ aws sqs create-queue --queue-name test --endpoint-url http://localhost:9324
 ```
 お、どうやらできたっぽい。
 
-## Queueの確認
+### Queueの確認
 ```bash
 $ aws sqs list-queues --endpoint-url http://localhost:9324
 {
@@ -102,7 +101,7 @@ $ aws sqs list-queues --endpoint-url http://localhost:9324
 }
 ```
 
-## メッセージの投入
+### メッセージの投入
 ```bash
 $ aws sqs send-message --queue-url http://localhost:9324/queue/test --message-body "Information about the largest city in Any Region." --endpoint-url http://localhost:9324
 {
@@ -114,7 +113,7 @@ $ aws sqs send-message --queue-url http://localhost:9324/queue/test --message-bo
 入ったみたいです。
 `--queue-url`と`--endpoint-url`が冗長な感じで気持ち悪いですが、どっちも必要です。
 
-## メッセージの取得
+### メッセージの取得
 ```bash
 $ aws sqs receive-message --queue-url http://localhost:9324/queue/test --endpoint-url http://localhost:9324
 {

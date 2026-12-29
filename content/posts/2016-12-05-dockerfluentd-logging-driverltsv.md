@@ -7,7 +7,6 @@ tags:
 - nginx
 - Fluentd
 - Docker
-description: ※当記事は[個人ブログ](https://tech.tsukapah.com/docker-fluentd-logging-driver/)に移行しました
 params:
   qiita_url: https://qiita.com/tsukapah/items/7ebefb525a06aae61171
   qiita_id: 7ebefb525a06aae61171
@@ -21,11 +20,11 @@ Fluentd logging driver経由で受け取ったjsonの1オブジェクトに入�
 内容としては[Fluentdでも紹介されている](http://www.fluentd.org/guides/recipes/docker-logging)通り`fluent-plugin-parser`を使うだけです。
 
 
-#受取側のFluentdコンテナを用意
+## 受取側のFluentdコンテナを用意
 
 せっかくなので受信側もコンテナで用意します。
 
-##Fluentdの設定(fluent.conf)を作成
+### Fluentdの設定(fluent.conf)を作成
 ```fluent.conf
 <source>
   @type forward
@@ -47,15 +46,15 @@ Fluentd logging driverはデフォルトで`docker.`をタグプレフィック�
 今回はデフォルトのまま使います。
 ちゃんとやるならrewrite_tag_filterとかで`source`の値ごとにタグを別けてあげるべきなんでしょうが今回はそこは重要じゃないので省きます。
 
-##Fluentdコンテナを起動する
+### Fluentdコンテナを起動する
 ```bash
 $ docker run -d -p 24224:24224 --name fluentd -v $(pwd)/fluent.conf:/fluentd/etc/fluent.conf fluent/fluentd:latest
 d2ef7c0dd0baf70fb766f38ed4ec26127d8ea5bc5b26b46fb13a04b78c3f684a
 ```
 
-#ログを渡すNginxコンテナを用意
+## ログを渡すNginxコンテナを用意
 
-##Nginxの設定(nginx.conf)を作成
+### Nginxの設定(nginx.conf)を作成
 ```nginx.conf
 user  nginx;
 worker_processes  auto;
@@ -101,7 +100,7 @@ http {
 ログフォーマット以外はほぼデフォルトです。
 
 
-##Nginxコンテナの起動
+### Nginxコンテナの起動
 Docker Hubで公開されている公式のnginxイメージを使います。
 このイメージはデフォルトのアクセスログが標準出力、エラーログが標準エラー出力のシンボリックリンクになっているのでなにも考えないでもコンテナのログとして扱われます。
 Fluentd logging driverはデフォルトで`localhost:24224`を出力先に指定しています。
@@ -111,8 +110,8 @@ $ docker run -d --log-driver=fluentd --name nginx -p 80:80 -v $(pwd)/nginx.conf:
 59d3d85ac863763940f979c907dfc851c4fe381c87076f5d13611196e8847e5a
 ```
 
-#動作確認
-##Nginxコンテナにリクエストしてみる
+## 動作確認
+### Nginxコンテナにリクエストしてみる
 ```bash
 $ curl localhost
 <!DOCTYPE html>
@@ -123,7 +122,7 @@ $ curl localhost
 ...以下省略
 ```
 
-##Fluentdコンテナのログを確認してみる
+### Fluentdコンテナのログを確認してみる
 ```bash
 $ docker logs fluentd | tail -1
 2016-12-02 14:19:45 +0000 docker.59d3d85ac863: {"container_name":"/nginx","source":"stdout","log":"time:2016-12-02T14:19:45+00:00\tremote_addr:172.17.0.1\trequest_method:GET\trequest_length:73\trequest_uri:/\thttps:\turi:/index.html\tquery_string:-\tstatus:200\tbytes_sent:850\tbody_bytes_sent:612\treferer:-\tuseragent:curl/7.43.0\tforwardedfor:-\trequest_time:0.000\tupstream_response_time:-","container_id":"59d3d85ac863763940f979c907dfc851c4fe381c87076f5d13611196e8847e5a","remote_addr":"172.17.0.1","request_method":"GET","request_length":"73","request_uri":"/","https":"","uri":"/index.html","query_string":"-","status":"200","bytes_sent":"850","body_bytes_sent":"612","referer":"-","useragent":"curl/7.43.0","forwardedfor":"-","request_time":"0.000","upstream_response_time":"-"}
@@ -172,9 +171,9 @@ $ docker logs fluentd | tail -1 | cut -d " " -f5- | jq .
 
 これでいい感じに集計とかもできそうです。
 
-#Docker Composeにしてみる
+## Docker Composeにしてみる
 
-## `docker-compose.yml`作成
+### `docker-compose.yml`作成
 ここではイメージのタグを細かく指定しつつ、fluentdのタグをちょっといじってみました。
 
 ```docker-compose.yml
@@ -199,7 +198,7 @@ services:
         tag: "docker.nginx.{{.Name}}"
 ```
 
-## docker-composeで起動
+### docker-composeで起動
 
 ```bash
 $ docker-compose up -d
@@ -226,9 +225,9 @@ Creating testfluentd_fluentd_1
 Creating testfluentd_nginx_1
 ```
 
-## 確認
+### 確認
 
-### Nginxコンテナにリクエストしてみる
+#### Nginxコンテナにリクエストしてみる
 
 ```bash
 $ curl localhost
@@ -240,7 +239,7 @@ $ curl localhost
 ...以下省略
 ```
 
-### Fluentdコンテナのログを確認してみる
+#### Fluentdコンテナのログを確認してみる
 
 ```bash
 $ docker logs testfluentd_fluentd_1 | tail -1

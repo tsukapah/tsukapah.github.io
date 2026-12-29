@@ -7,7 +7,6 @@ tags:
 - AWS
 - limit
 - CodeDeploy
-description: ※こちらの記事は[個人ブログ](https://tech.tsukapah.com/limited-codedeploy/)に移行しました。
 params:
   qiita_url: https://qiita.com/tsukapah/items/5e72ac521a20b0619208
   qiita_id: 5e72ac521a20b0619208

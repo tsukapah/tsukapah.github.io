@@ -9,34 +9,33 @@ tags:
 - Bitbucket
 - CloudFront
 - BitbucketPipelines
-description: Amazon S3とCloudFrontを使用してスタティックなWebコンテンツを配信・運用しているんですが、
 params:
   qiita_url: https://qiita.com/tsukapah/items/48d6f2882fe1db4d3238
   qiita_id: 48d6f2882fe1db4d3238
 ---
 
-# はじめに
+## はじめに
 Amazon S3とCloudFrontを使用してスタティックなWebコンテンツを配信・運用しているんですが、
 「~~AWSのコンソールポチポチするのストレス~~更新時の運用を楽にしたいんじゃ！」というディレクターやデザイナーの要望に答えるためにBitbucket Pipelinesを使用して自動化してみました。
 スタティックなファイルのデプロイなので、PipelinesとしてもDeploymentsとしても入門レベルの内容だと思います。
 
-# 前提
+## 前提
 + S3+CloudFrontでコンテンツ配信できる環境が整っていること
 + BitBucketのGitリポジトリがあること
 
-# 手順
-## 1. IAMユーザの作成
+## 手順
+### 1. IAMユーザの作成
 Bitbucket Pipelinesがデプロイに使用するIAMユーザを作成します。
 IAMには`S3のオブジェクトを更新するのに必要`な権限と、`CloudFrontのInvalidationリクエストができる`権限が必要です。
 ポリシーそのものは適宜作成してください。
 
 ユーザを作成したら、アクセスキーの生成をしてキーペアを取得してください。
 
-## 2. BitBucketの設定
-### 2.1 Pipelinesの有効化
+### 2. BitBucketの設定
+#### 2.1 Pipelinesの有効化
 リポジトリの左メニューより　`設定` > PIPELINES `Setting` > `Enable Pipelines`を有効にします。
 
-### 2.2 環境変数の設定
+#### 2.2 環境変数の設定
 リポジトリの左メニューより　`設定` > PIPELINES `Environment variables`に進み、以下の環境変数を定義します。
 
 |Variable name|Value|Secured|
@@ -48,7 +47,7 @@ IAMには`S3のオブジェクトを更新するのに必要`な権限と、`Clo
 
 なんらかの理由でS3のバケットが変更になったり、CloudFrontのDistributionが変わったりした場合でもGitのコミットなしで変更できるようにキーペア以外も環境変数で定義してみました。
 
-### 2.3 Pipelineの定義
+#### 2.3 Pipelineの定義
 
 以下のファイルをリポジトリ直下にコミットします。
 

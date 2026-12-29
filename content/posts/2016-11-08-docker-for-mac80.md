@@ -6,7 +6,6 @@ draft: false
 tags:
 - Mac
 - Docker
-description: ※当故事は[個人ブログ](https://tech.tsukapah.com/docker-for-mac-port80/)に移行しました
 params:
   qiita_url: https://qiita.com/tsukapah/items/3f0660ad7a27a4585bf3
   qiita_id: 3f0660ad7a27a4585bf3

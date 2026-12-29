@@ -6,7 +6,6 @@ draft: false
 tags:
 - Elasticsearch
 - Kibana
-description: ※当記事は[個人ブログ](https://tech.tsukapah.com/new-migrate-kibana-settings/)に移行しました
 params:
   qiita_url: https://qiita.com/tsukapah/items/91cb093ddfa6ede10b02
   qiita_id: 91cb093ddfa6ede10b02
@@ -18,7 +17,7 @@ params:
 そもそもKibana自身に設定をexport/importできる機能があることに気がついたので、
 使ってみたいと思います。
 
-# 検証環境
+## 検証環境
 [これ](http://qiita.com/tsukapah/items/24bab0f5ab9bb4e12309)で用意。
 
 ```elasticsearch
@@ -37,8 +36,8 @@ params:
 ```
 ![Kibana Version](/images/a461fec4-1fce-277b-4988-713d488c4ed4.png)
 
-# 手順
-## Visualizeを作成する
+## 手順
+### Visualizeを作成する
 移行するものがないと始まらないのでとりあえずVisualizeを作成します。
 ちなみにすでにとあるWebサイトのアクセスログをサンプルとして入れてあるので、
 トップページの時系列アクセス数のグラフにしてみます。
@@ -77,7 +76,7 @@ params:
 今回は`TopPageHistgram`にしてみました。  
 これで無事Visualizeが保存できました。
 
-## Dashboardを作成する
+### Dashboardを作成する
 せっかくなのでDashboardも作っちゃいます。
 
 1. 上部メニューから`Dashboard`を選びます。  
@@ -94,7 +93,7 @@ params:
 今回は`WebSiteAccess`にしてみました。  
 これで無事Dashboardが保存できました。
 
-## Kibanaの設定をexportする
+### Kibanaの設定をexportする
 前置きが長くなりましたがいよいよ本題に入ります。
 
 1. 上部メニューから`Setting`を選びます。
@@ -131,7 +130,7 @@ params:
 ```
 これでKibanaの設定が(一部ですが)exportできました。
 
-## Kibanaの設定をimportする
+### Kibanaの設定をimportする
 本来は別のelasticスタックで試すのがいいんですが、(用意するのが面倒なので)Visualizationsを削除しちゃいます。
 先ほどexportした画面のままになっていると思うので、`TopPageHistgram`にチェックを入れて`Delete`ボタンを押します。
 ポップアップが出てほんとにいいか聞いてきますが、`OK`を押します。

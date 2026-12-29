@@ -8,7 +8,6 @@ tags:
 - CloudFormation
 - aws-cli
 - CodeDeploy
-description: こちらの記事は[個人ブログ](https://tech.tsukapah.com/cloudformation-codedeploy/)に移行しました
 params:
   qiita_url: https://qiita.com/tsukapah/items/598ef327ccc51b4955b6
   qiita_id: 598ef327ccc51b4955b6
@@ -20,7 +19,7 @@ CloudFormationでS3からAutoScalingGroupにデプロイする定義をしてみ
 
 PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待ってる間にびゃーっと書いたので間違いとかあったら指摘して下さい。
 
-# 前提
+## 前提
 デプロイ先のインスタンスには[CodeDeploy Agentのインストール](http://docs.aws.amazon.com/ja_jp/codedeploy/latest/userguide/how-to-run-agent.html)をしておいて下さい。
 また、S3からデプロイするので、適切にポリシーを定義したIAM Roleも割り当てておく必要があります。
 参考までに、こちらで適用したポリシーが以下です。
@@ -42,14 +41,14 @@ PackerでAMI作ってるの待ったり、CloudFormationのcreate-stack待って
 }
 ```
 
-## このCloudFormation TemplateでできるAWSリソース
+### このCloudFormation TemplateでできるAWSリソース
 + IAM Role
 + CodeDeploy:Application
 + CodeDeploy:DeploymentGroup
 
-# 手順
+## 手順
 
-## デプロイしたいものを用意する
+### デプロイしたいものを用意する
 デプロイしたいからCodeDeployを使うので、まずはデプロイするものを用意します。
 とりあえず以下の感じで試します。
 
@@ -63,7 +62,7 @@ $ tree
 1 directory, 2 files
 ```
 
-## デプロイを定義する
+### デプロイを定義する
 `appspec.yml`にはデプロイの定義を記載します。
 
 ```bash
@@ -78,7 +77,7 @@ appspec.ymlのあるディレクトリ以下を、/tmpにデプロイする定�
 きっと`/tmp/www/index.html`ができるはずです。
 特に前処理も後処理もしないのであればこれだけです。
 
-## デプロイするモジュールをアーカイブする
+### デプロイするモジュールをアーカイブする
 デプロイしたいものを一式アーカイブします。
 アーカイブの形式は、zip、tar、tar.gzのどれかです。
 
@@ -89,7 +88,7 @@ $ zip -r example.zip ./
   adding: www/index.html (stored 0%)
 ```
 
-## S3にアップロード
+### S3にアップロード
 アーカイブをS3にアップロードします。
 バケットは事前に作っておいて下さい。
 
@@ -98,7 +97,7 @@ $ aws s3 cp ./example.zip s3://examplebucket/
 upload: ./example.zip to s3://examplebucket/example.zip
 ```
 
-## templateを書く
+### templateを書く
 
 とりあえずパラメータで渡さずベタ書きしてみます。
 
@@ -161,7 +160,7 @@ upload: ./example.zip to s3://examplebucket/example.zip
 
 ```
 
-## validate-templateしてみる
+### validate-templateしてみる
 
 ```bash
 $ aws cloudformation validate-template --template-body "`cat template.json`"
@@ -175,7 +174,7 @@ $ aws cloudformation validate-template --template-body "`cat template.json`"
 ```
 IAM Roleを作るので`CAPABILITY_IAM`つけろよと注意してくれてますね。
 
-## stackを作成する
+### stackを作成する
 
 ```bash
 $ aws cloudformation create-stack \

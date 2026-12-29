@@ -7,7 +7,6 @@ tags:
 - Bash
 - Fluentd
 - Elasticsearch
-description: ※当記事は[個人ブログ](https://tech.tsukapah.com/bulk-import-with-bash/)に移行しました
 params:
   qiita_url: https://qiita.com/tsukapah/items/044b8d633da49314ed36
   qiita_id: 044b8d633da49314ed36
