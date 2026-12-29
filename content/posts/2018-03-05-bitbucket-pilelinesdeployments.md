@@ -8,7 +8,6 @@ tags:
 - S3
 - Bitbucket
 - CloudFront
-- BitbucketPipelines
 params:
   qiita_url: https://qiita.com/tsukapah/items/48d6f2882fe1db4d3238
   qiita_id: 48d6f2882fe1db4d3238

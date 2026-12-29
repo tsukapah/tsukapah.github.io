@@ -6,7 +6,7 @@ draft: false
 aliases:
 - /docker-fluentd-logging-driver/
 tags:
-- nginx
+- Nginx
 - Fluentd
 - Docker
 params:

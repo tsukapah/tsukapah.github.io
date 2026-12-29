@@ -10,7 +10,7 @@ tags:
 - CloudWatch
 - Docker
 - aws-cli
-- grafana
+- Grafana
 params:
   qiita_url: https://qiita.com/tsukapah/items/257c3744763dbc0accf4
   qiita_id: 257c3744763dbc0accf4
